@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>🗼 東京之旅 12/31–1/6</title>
+<meta name="theme-color" content="#F3B6C2">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="東京之旅">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pr:#F3B6C2;--prd:#d97a8f;--prbg:#fdf0f3;          /* 新年粉紅主色 */
+  --ac:#9FC9E8;--acd:#5e9ec9;                          /* 冬日藍 accent */
+  --bg:#FBF6F7;--wh:#fff;
+  --tx:#2f2a33;--mt:#8a7f8c;
+  --gn:#d1fae5;--gnd:#059669;
+  --ht:#fde8e8;--htd:#c0392b;
+  --sh:0 2px 14px rgba(170,90,110,.13);
+  --r:16px;--f:'Nunito','Hiragino Sans','Microsoft JhengHei',sans-serif;
+}
+body{font-family:var(--f);background:var(--bg);color:var(--tx);max-width:480px;margin:0 auto;padding-bottom:72px;min-height:100vh;-webkit-tap-highlight-color:transparent}
+a{color:#a3324d}
+.page{display:none}.page.active{display:block}
+
+/* ── Bottom nav ── */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--wh);border-top:2px solid var(--pr);display:flex;z-index:1000;box-shadow:0 -3px 16px rgba(170,90,110,.12)}
+.ntab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0 8px;cursor:pointer;font-size:9px;font-weight:800;color:var(--mt);gap:1px;border:none;background:none;font-family:var(--f)}
+.ntab .ic{font-size:17px;line-height:1}
+.ntab.active{color:#a3324d}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(135deg,var(--pr) 0%,var(--ac) 100%);padding:28px 20px 20px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'🗼⚡🛍️';position:absolute;font-size:80px;opacity:.08;bottom:-12px;right:-8px;letter-spacing:-10px;pointer-events:none}
+.hero h1{font-size:20px;font-weight:900;color:#5a1f30;line-height:1.35}
+.hero p{font-size:12px;color:#6d3a4a;margin-top:5px;font-weight:700}
+
+/* ── Info card ── */
+.ic2{background:var(--wh);border-radius:var(--r);padding:13px 15px;margin:11px 16px 0;box-shadow:var(--sh)}
+.ic2 h3{font-size:10px;font-weight:900;color:var(--mt);letter-spacing:.6px;margin-bottom:8px}
+.ir{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f3e6ea}
+.ir:last-child{border:none}
+.ir .lb{font-size:11px;color:var(--mt);font-weight:700;flex-shrink:0;padding-right:8px;line-height:1.5}
+.ir .vl{font-size:11px;font-weight:800;color:var(--tx);text-align:right;line-height:1.4}
+.ir .vl small{font-weight:600;color:var(--mt);display:block;font-size:10px}
+
+/* ── Area grid ── */
+.cgd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 16px 14px}
+.cc{background:var(--wh);border-radius:var(--r);padding:16px 10px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:transform .15s;border:2.5px solid var(--pr)}
+.cc:active{transform:scale(.95)}
+.cc .ce{font-size:28px;display:block;margin-bottom:5px}
+.cc .cn{font-size:13px;font-weight:900}
+.cc .cd{font-size:10px;color:var(--mt);margin-top:2px;font-weight:700}
+.cc.alt{border-color:var(--ac)}
+
+/* ── Page head ── */
+.ph{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--wh);border-bottom:1.5px solid #f3e6ea;position:sticky;top:0;z-index:50}
+.bk{background:var(--bg);border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0}
+.pt{font-size:15px;font-weight:900}
+
+/* ── Filter / search ── */
+.frow{background:var(--wh);user-select:none;position:relative}
+.frow:last-of-type{border-bottom:1.5px solid #f3e6ea}
+.frow::after{content:'';position:absolute;right:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(255,255,255,0),var(--wh));pointer-events:none}
+.ftabs{display:flex;gap:7px;padding:9px 26px 9px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+.ftabs::-webkit-scrollbar{display:none}
+.ftab{flex-shrink:0;padding:5px 12px;border-radius:16px;font-size:11px;font-weight:800;border:2px solid var(--pr);background:var(--wh);color:var(--tx);cursor:pointer;font-family:var(--f);white-space:nowrap}
+.ftab.on{background:var(--pr);color:#5a1f30;border-color:var(--prd)}
+.ftab.day{border-color:var(--ac)}
+.ftab.day.on{background:var(--ac);color:#14405e;border-color:var(--acd)}
+.ftab.want{border-color:#f5b7b1}
+.ftab.want.on{background:var(--ht);color:var(--htd);border-color:#e6a39c}
+.swrow{display:flex;gap:7px;padding:9px 16px 0}
+.si{flex:1;width:100%;padding:9px 15px;border-radius:16px;border:2px solid var(--pr);background:var(--wh);font-size:13px;font-family:var(--f);font-weight:700;color:var(--tx);outline:none}
+
+/* ── Cards ── */
+.cw{padding:10px 16px;display:flex;flex-direction:column;gap:9px}
+.card{background:var(--wh);border-radius:var(--r);padding:12px 13px 11px;box-shadow:var(--sh);transition:opacity .2s,transform .2s}
+.card.vs{opacity:.4;transform:scale(.982)}
+.card.wn{border-left:4px solid var(--htd)}
+.tgs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tg{font-size:9.5px;font-weight:900;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.tg.mg{background:#fef9c3;color:#78350f}
+.tg.wn2{background:#fee2e2;color:#991b1b}
+.tg.ig{background:#fce7f3;color:#9d174d}
+.tg.bk{background:#e0e7ff;color:#3730a3}
+.tg.ny{background:#ffedd5;color:#9a3412}
+.tg.cb{background:#fde2d0;color:#9a3412}
+.cnm{font-size:14px;font-weight:900;line-height:1.3}
+.cmt{font-size:10.5px;color:var(--mt);margin-top:3px;font-weight:700;line-height:1.5}
+.cno{font-size:11px;color:#5b4d5e;margin-top:4px;font-weight:700;line-height:1.45}
+.ca{display:flex;gap:7px;margin-top:10px}
+.ab{flex:1;white-space:nowrap;padding:7px 4px;border-radius:10px;border:2px solid #f3e6ea;background:var(--wh);font-size:11px;font-weight:900;font-family:var(--f);cursor:pointer;color:var(--mt);text-align:center;text-decoration:none}
+.ab.v.on{background:var(--gn);border-color:#6ee7b7;color:var(--gnd)}
+.ab.w.on{background:var(--ht);border-color:#f5b7b1;color:var(--htd)}
+.ab.gm{color:#a3324d;border-color:var(--pr)}
+.ab.mp{color:#14405e;border-color:var(--ac)}
+.ab.lk{color:#3730a3;border-color:#c7d2fe}
+
+/* ── Area map ── */
+.city-map-wrap{position:relative;border-bottom:2.5px solid var(--pr)}
+.city-map-el{width:100%;height:230px}
+.empty{text-align:center;padding:32px 20px;color:var(--mt)}
+.empty .ei{font-size:36px;margin-bottom:8px}
+.empty p{font-size:13px;font-weight:700}
+
+/* ── Full map ── */
+#page-map.active{display:flex;flex-direction:column;height:calc(100vh - 58px);height:calc(100dvh - 58px)}
+.map-pos{position:relative;flex:1;min-height:240px}
+#map-full{position:absolute;inset:0}
+.locbtn{position:absolute;bottom:14px;right:12px;z-index:800;width:42px;height:42px;border-radius:50%;border:2px solid var(--prd);background:var(--wh);font-size:18px;cursor:pointer;box-shadow:var(--sh)}
+.locbtn.on{background:#dbeafe;border-color:#2563eb}
+.emk{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--wh);border:2.5px solid var(--prd);font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.emk.want{border-color:var(--htd);background:#fff0f0}
+.emk.done{opacity:.38;border-color:#b8c4cc;filter:grayscale(1)}
+.emk.htl{border-color:#059669;background:#ecfdf5}
+.rmk{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#a3324d;color:#fff;font-size:13px;font-weight:900;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);font-family:var(--f)}
+
+/* ── Bottom sheet ── */
+.sheet{position:fixed;bottom:0;left:50%;transform:translate(-50%,110%);width:100%;max-width:480px;z-index:1100;transition:transform .22s ease-out;padding:0 8px 64px}
+.sheet.show{transform:translate(-50%,0)}
+.sheet-in{background:var(--wh);border-radius:18px 18px 14px 14px;box-shadow:0 -4px 24px rgba(0,0,0,.22);padding:10px 14px 13px;border:2px solid var(--pr);border-bottom:none;max-height:70vh;overflow:auto}
+.sheet-grab{width:40px;height:4px;border-radius:4px;background:#ecd5dc;margin:0 auto 8px}
+.sheet-x{position:absolute;top:14px;right:22px;width:26px;height:26px;border-radius:50%;border:none;background:var(--bg);font-size:12px;font-weight:900;color:var(--mt);cursor:pointer}
+
+/* ── Itinerary ── */
+.itin{padding:10px 16px}
+.dcard{background:var(--wh);border-radius:var(--r);margin-bottom:11px;box-shadow:var(--sh);overflow:hidden}
+.dhd{padding:12px 14px 10px;border-bottom:1.5px solid #f3e6ea;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ddate{font-size:10px;font-weight:900;color:var(--mt);letter-spacing:.5px}
+.dtheme{font-size:14px;font-weight:900;margin-top:2px}
+.dcity{font-size:10.5px;font-weight:700;color:var(--prd);margin-top:1px}
+.droute{flex-shrink:0;padding:6px 11px;border-radius:12px;border:2px solid var(--ac);background:#eef6fc;font-size:10.5px;font-weight:900;color:#14405e;cursor:pointer;font-family:var(--f)}
+.dopt{padding:9px 14px 12px;border-top:1.5px dashed #f3e6ea;font-size:10.5px;font-weight:700;color:var(--mt);line-height:1.5}
+.dopt b{color:var(--tx)}
+.tl{padding:11px 14px;display:flex;flex-direction:column}
+.step{display:flex;gap:9px;padding:6px 0;position:relative}
+.step::before{content:'';position:absolute;left:21px;top:27px;bottom:-6px;width:2px;background:#f3e6ea;z-index:0}
+.step:last-child::before{display:none}
+.sico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;z-index:1;border:2px solid var(--bg)}
+.sico.transport{background:#dbeafe}.sico.food{background:#fce7f3}.sico.activity{background:#f3e8ff}.sico.hotel{background:#d1fae5}.sico.shopping{background:#fef3c7}.sico.shrine{background:#ffe4e6}.sico.pokemon{background:#fef9c3}
+.sinfo{flex:1;padding-top:4px}
+.stime{font-size:9.5px;font-weight:900;color:var(--mt);margin-bottom:1px}
+.stitle{font-size:12.5px;font-weight:900;line-height:1.3}
+.ssub{font-size:10.5px;color:var(--mt);font-weight:600;margin-top:2px;line-height:1.4}
+.sbk{font-size:9.5px;font-weight:900;color:#fff;background:#a3324d;padding:2px 7px;border-radius:7px;display:inline-block;margin-top:3px}
+.sfx{font-size:9.5px;font-weight:700;color:var(--prd);display:inline-block;margin-top:2px}
+.step.done .stitle{text-decoration:line-through;color:var(--mt)}
+.step-cb{width:17px;height:17px;accent-color:#a3324d;cursor:pointer;flex-shrink:0;margin-top:7px}
+.splink{color:#a3324d;cursor:pointer;border-bottom:1.5px dotted var(--prd)}
+
+/* ── Todo ── */
+.tdgrp{background:var(--wh);border-radius:var(--r);padding:12px;margin:11px 16px 0;box-shadow:var(--sh)}
+.tdgrp h3{font-size:11px;font-weight:900;margin-bottom:8px}
+.td{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid #f3e6ea;align-items:flex-start}
+.td:last-child{border:none}
+.td input{width:17px;height:17px;accent-color:var(--gnd);margin-top:2px;flex-shrink:0}
+.td .tt{font-size:12px;font-weight:900;line-height:1.35}
+.td .tn{font-size:10.5px;font-weight:700;color:var(--mt);margin-top:2px;line-height:1.45}
+.td .tdl{font-size:9.5px;font-weight:900;color:#9a3412;background:#ffedd5;border-radius:7px;padding:1px 7px;display:inline-block;margin-top:3px}
+.td.ok .tt{text-decoration:line-through;color:var(--mt)}
+
+/* ── Luggage ── */
+.lp{padding:11px 16px 0}
+.lpr,.lsc{background:var(--wh);border-radius:var(--r);padding:12px;margin-bottom:11px;box-shadow:var(--sh)}
+.lpr h3,.lsc h3{font-size:10px;font-weight:900;color:var(--mt);letter-spacing:.5px;margin-bottom:8px}
+.pb{background:#f3e6ea;border-radius:16px;height:9px;overflow:hidden}
+.pf{background:linear-gradient(90deg,var(--prd),#a3324d);height:100%;border-radius:16px;transition:width .4s}
+.px{font-size:10px;font-weight:900;color:#a3324d;margin-top:4px;text-align:right}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ch{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:10px;border:2px solid #f3e6ea;background:var(--bg);cursor:pointer}
+.ch.ck{background:var(--gn);border-color:#6ee7b7}
+.ch input{width:15px;height:15px;accent-color:var(--gnd);flex-shrink:0;pointer-events:none}
+.ch label{font-size:11px;font-weight:700;line-height:1.3;pointer-events:none}
+
+/* ── Today card ── */
+.tdy{background:var(--wh);border-radius:var(--r);margin:11px 16px 0;box-shadow:var(--sh);padding:13px 15px;border:2.5px solid var(--ac)}
+.tdy .th{font-size:10px;font-weight:900;color:#3d6480;letter-spacing:.6px;margin-bottom:5px}
+.tdy .tt{font-size:15px;font-weight:900}
+.tdy .nx{font-size:11.5px;font-weight:700;color:#5b4d5e;margin-top:6px;line-height:1.5}
+.tdy .nx b{color:#a3324d}
+.tdy .wx{font-size:11px;font-weight:800;color:var(--mt);margin-top:4px}
+.cd2{font-size:24px;font-weight:900;color:#a3324d;text-align:center;padding:4px 0}
+.wxh{font-size:10px;font-weight:800;color:var(--mt);margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero"><h1>🗼 東京 TYO 之旅<br>12/31 – 1/6</h1><p>御殿場 · PokePark · Pokémon Center · 新年 🎍</p></div>
+  <div id="today-card"></div>
+  <div class="ic2"><h3>✈️ 航班（HK Express）</h3>
+    <div class="ir"><span class="lb">去程 12/30 (三)</span><span class="vl">UO624 · 23:55 起飛<small>HKG → 羽田 HND · 12/31 清晨到（以機票為準）</small></span></div>
+    <div class="ir"><span class="lb">回程 1/6 (三)</span><span class="vl">UO693 · 20:55 起飛<small>成田 NRT → HKG · 17:30 前上 Skyliner</small></span></div>
+  </div>
+  <div class="ic2"><h3>🏨 住宿</h3>
+    <div class="ir"><span class="lb">12/31–1/6</span><span class="vl">&amp;Here TOKYO UENO<small>台東区上野 2-11-18｜京成上野站行 5 分鐘 · 湯島站行 5 分鐘</small></span></div>
+    <div class="ir"><span class="lb">導航</span><span class="vl"><a href="https://www.google.com/maps/search/?api=1&query=%26Here+TOKYO+UENO" target="_blank">🧭 開 Google Maps</a></span></div>
+  </div>
+  <div class="ic2"><h3>📌 實用資訊</h3>
+    <div class="ir"><span class="lb">羽田 → 上野</span><span class="vl">京急直通都營淺草線，或單軌 + JR<small>約 45 分鐘｜凌晨到要等頭班車（約 5:30）</small></span></div>
+    <div class="ir"><span class="lb">上野 → 成田</span><span class="vl">京成 Skyliner 約 41 分鐘<small>⚠️ e-ticket 自 11/12 暫停，車站窗口 / 售票機買</small></span></div>
+    <div class="ir"><span class="lb">1 月天氣</span><span class="vl">約 2–10°C，乾燥<small>大褸 + 頸巾 + 潤膚</small></span></div>
+    <div class="ir"><span class="lb">新年注意</span><span class="vl">1/1 大部分店休息<small>百貨公司（高島屋等）1/1–1/2 休，1/3 初賣</small></span></div>
+    <div class="ir"><span class="lb">Tax-free</span><span class="vl">買嘢要帶護照<small>Chanel / Hermès / 藥妝都用得</small></span></div>
+  </div>
+  <div class="ic2"><h3>🆘 緊急 + 匯率</h3>
+    <div class="ir"><span class="lb">日本報警</span><span class="vl">110<small>救護 / 消防：119</small></span></div>
+    <div class="ir"><span class="lb">入境處熱線</span><span class="vl">+852 1868<small>港人海外求助 24hr</small></span></div>
+    <div class="ir"><span class="lb">匯率</span><span class="vl" id="fxrate">¥1000 ≈ HK$50<small>大約數，開網會自動更新</small></span></div>
+  </div>
+  <div class="cgd" id="area-grid"></div>
+</div>
+
+<!-- ITINERARY -->
+<div id="page-itin" class="page">
+  <div class="ph"><button class="bk" data-goto="home">←</button><span class="pt">📅 行程</span></div>
+  <div class="itin" id="itin-content"></div>
+</div>
+
+<!-- FULL MAP -->
+<div id="page-map" class="page">
+  <div class="ph"><button class="bk" data-goto="home">←</button><span class="pt">🗺️ 地圖</span></div>
+  <div class="frow"><div class="ftabs" id="map-cats"></div></div>
+  <div class="frow"><div class="ftabs" id="map-days"></div></div>
+  <div class="map-pos">
+    <div id="map-full"></div>
+    <button class="locbtn" id="locbtn">📍</button>
+  </div>
+</div>
+
+<!-- AREA PAGES（由 AREAS 生成） -->
+<div id="area-pages"></div>
+
+<!-- TODO -->
+<div id="page-todo" class="page">
+  <div class="ph"><button class="bk" data-goto="home">←</button><span class="pt">✅ 預約待辦</span></div>
+  <div id="todo-content" style="padding-bottom:12px"></div>
+</div>
+
+<!-- LUGGAGE -->
+<div id="page-luggage" class="page">
+  <div class="ph"><button class="bk" data-goto="home">←</button><span class="pt">🎒 行李 Checklist</span></div>
+  <div class="lp" id="lug-content"></div>
+</div>
+
+<div class="sheet" id="sheet"><div class="sheet-in" style="position:relative">
+  <div class="sheet-grab"></div>
+  <button class="sheet-x" id="sheet-x">✕</button>
+  <div id="sheet-body"></div>
+</div></div>
+
+<nav class="bnav">
+  <button class="ntab active" id="nav-home"    data-goto="home">   <span class="ic">🏠</span>首頁</button>
+  <button class="ntab"        id="nav-itin"    data-goto="itin">   <span class="ic">📅</span>行程</button>
+  <button class="ntab"        id="nav-map"     data-goto="map">    <span class="ic">🗺️</span>地圖</button>
+  <button class="ntab"        id="nav-todo"    data-goto="todo">   <span class="ic">✅</span>待辦</button>
+  <button class="ntab"        id="nav-luggage" data-goto="luggage"><span class="ic">🎒</span>行李</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// AREAS — 每區一頁，cats = filter tab
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const AREAS=[
+  {k:'harajuku',name:'原宿・表參道・澀谷',em:'⛩️',desc:'東郷神社 · Ring · Shibuya Sky',cats:['shrine','pokemon','food','shopping','activity']},
+  {k:'ebisu',name:'惠比壽・麻布・廣尾',em:'🥩',desc:'晚餐 · Bar',cats:['food','bar']},
+  {k:'shinjuku',name:'新宿・池袋・駒込',em:'🏙️',desc:'Mega Tokyo · BEAMS · LOCUST',cats:['pokemon','shopping','food','cafe','shrine']},
+  {k:'ginza',name:'銀座・日本橋・東京站',em:'💎',desc:'Tokyo DX · Chanel · Hermès',cats:['pokemon','shopping','food','cafe']},
+  {k:'ueno',name:'上野・淺草・晴空塔',em:'🏮',desc:'Hotel 附近 · 倒數 · 藥妝',cats:['shrine','pokemon','food','cafe','shopping']},
+  {k:'day',name:'近郊',em:'🗻',desc:'御殿場 · PokePark',cats:['shopping','pokemon']},
+];
+const CAT_EMOJI={food:'🍣',cafe:'🍰',bar:'🍸',shopping:'🛍️',activity:'🎯',shrine:'⛩️',pokemon:'⚡'};
+const CAT_LABEL={food:'🍣 食肆',cafe:'🍰 Cafe甜品',bar:'🍸 Bar',shopping:'🛍️ 購物',activity:'🎯 體驗',shrine:'⛩️ 神社',pokemon:'⚡ Pokémon'};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// DATA [name, addr, transport, note, tags, subcat, lat, lng, link]
+// tags: mustgo warn igreel book ny crab（space-sep）；座標係大約位置，導航用店名搜尋
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const D={
+harajuku:[
+  ['東郷神社','渋谷区神宮前1-5-3','原宿站 / 明治神宮前站 · 竹下通行 2 分鐘',
+   '⛩️ Sanrio 聯名御守！1/1 9:00 起開 Sanrio 專櫃，每款限 1 個，要排隊，好快賣晒｜平時都經常缺貨，去之前一日睇官網 stock 更新｜¥500–700','mustgo igreel ny','shrine',35.6707,139.7050,'https://togojinja.or.jp/informations'],
+  ['明治神宮','渋谷区代々木神園町1-1','原宿站',
+   '東京最多人初詣嘅神社，1/1 人潮極多，行東郷神社順路睇睇就得','ny','shrine',35.6764,139.6993,''],
+  ['CHERMSIDE SANDWICH 原宿竹下通り店','渋谷区神宮前1-6-8 2F','原宿站行 3 分鐘',
+   '爆紅 300g「MEAT BOX」三文治｜11:00–19:30｜唔使訂，要排隊｜¥2–3k','igreel','food',35.6712,139.7046,''],
+  ['麺散 MENCHIRASHI','渋谷区神宮前6-13-7（Cat Street 側）','明治神宮前站行 5 分鐘',
+   '讚岐烏冬，IG 最紅係 carbonara 烏冬｜唔收訂位，排 30 分鐘至 2 小時｜⚠️ 只收現金 / PayPay','igreel warn','food',35.6665,139.7045,''],
+  ['HUMAN MADE TOKYO','渋谷区神宮前6-25-10','明治神宮前站 / 原宿站',
+   'NIGO 品牌旗艦店（2026-09 新開）｜附近仲有 HUMAN MADE HARAJUKU（神宮前1-11-6）、OFFLINE STORE、澀谷 PARCO｜新年營業時間 12 月尾睇 humanmade.jp','igreel ny','shopping',35.6661,139.7040,'https://www.humanmade.jp/'],
+  ['育てるタオル 表參道 Showroom','港区北青山3-5-38 1F','表參道站 A2 出口行 2 分鐘',
+   '唯一直營店｜Bath towel 約 ¥4–6k｜11:00–19:00｜⚠️ 逢星期一休息（1/4 唔開）｜LOFT / 伊勢丹都有得買','igreel warn','shopping',35.6680,139.7120,''],
+  ['AIGIS 表參道店（情侶 Ring）','明治神宮前站 7 號出口行 30 秒','明治神宮前站',
+   '💍 自己整情侶 ring｜銀 ¥8,000/隻起（3mm），有 K10 / K18 揀｜刻字 ¥500/5 字｜做約 1.5 小時，全程約 2 小時｜即日攞走｜新年（約 12/31–1/3）休息','book','activity',35.6690,139.7045,'https://aigis-ring.com/pair-ring/'],
+  ['glänta 表參道店（情侶 Ring）','表參道站行 4 分鐘','表參道站',
+   '💍 銀 ring workshop｜¥4,180–4,980/隻，免費內側刻字｜45–60 分鐘｜即日攞走｜11:00–19:00','book','activity',35.6675,139.7100,'https://www.kochentertainment.com/glanta/shop/omotesando/'],
+  ['SHIBUYA SKY','渋谷スクランブルスクエア 45F–屋上','澀谷站直達',
+   '🌇 日落時段（1 月日落約 16:40，揀 16:00 前後入場）一開賣就爆｜官網講法唔一，早 14 或 28 日開賣，要自己 check｜12/31 開到 21:00、1/1 休、1/2 起正常｜落雨 / 大風天台會閂','mustgo igreel book ny','activity',35.6585,139.7022,'https://www.shibuya-scramble-square.com/sky/'],
+  ['Pokémon Center Shibuya','渋谷 PARCO 6F','澀谷站行 7 分鐘',
+   '同層有 Nintendo TOKYO｜新年營業時間跟 PARCO，臨去前 check','ny','pokemon',35.6622,139.6987,''],
+  ['しゃぶ禅 渋谷店 Shabu-Zen','渋谷区神山町10-8 B1F','神泉站 / 澀谷站行 10 分鐘',
+   '和牛涮涮鍋 / 壽喜燒放題｜¥6–8k｜17:00–23:00｜網上訂易','igreel book','food',35.6618,139.6943,'https://www.shabuzen.jp/shibuya/'],
+  ['MIYASHITA PARK','渋谷区神宮前6-20-10','澀谷站行 3 分鐘',
+   '天台公園 + 商場，有 luxury 同潮牌，去 Shibuya Sky 前後順路行','','shopping',35.6617,139.7020,''],
+],
+ebisu:[
+  ['Peter Luger Steak House Tokyo','惠比壽','惠比壽站行約 7 分鐘',
+   '🥩 紐約名牌牛扒館｜T-bone ¥22,000 + 服務費，晚餐約 ¥20–30k/位｜⚠️ 12/31–1/2 休息，1/3 17:00 先開｜1F bar lounge 唔使訂','igreel book ny','food',35.6440,139.7140,'https://www.tablecheck.com/en/shops/peterluger/reserve'],
+  ['スシエビスHana 恵比寿本店','渋谷区恵比寿西1-8-10','惠比壽站西口行 1 分鐘',
+   '🍣 花花綠綠嘅創意壽司居酒屋（香草 / 花壽司）｜約 ¥5–6k｜Tabelog / Hot Pepper 訂','igreel','food',35.6475,139.7090,''],
+  ['えびす よろにく Yoroniku','渋谷区恵比寿1-11-5 GEMS恵比寿 8F','惠比壽站',
+   '🔥 燒肉名店（Tabelog ~4.25）｜約 ¥15–25k｜⚠️ 12/31–1/4 休息，只可 1/5 或 1/6｜網上訂唔到，打電話 03-3440-4629 或 OMAKASE｜極難訂','igreel book warn ny','food',35.6478,139.7115,''],
+  ['TOKYO CONFIDENTIAL（Bar）','港区麻布十番 The V-City 9F（10F 天台望東京鐵塔）','麻布十番站',
+   '🍸 Holly Graham 雞尾酒 bar，入過 50Best Discovery｜cocktail 約 ¥2,500–3,500｜TableCheck 訂，早 2–4 星期','igreel book','bar',35.6555,139.7365,'https://www.tablecheck.com/en/tokyoconfidentialbar'],
+  ['麻布 kumasan','港区麻布十番 Grand Louvre B1F','麻布十番站行 2 分鐘',
+   '🐻 熊仔主題創作肉料理（例如「KumCDonald\'s」）｜晚餐 ¥30–40k + 10%｜⚠️ 得 6 個 counter 位 + 1 間房，極難訂','igreel book warn','food',35.6560,139.7370,'https://omakase.in/en/r/vd571413'],
+  ['焼肉割烹 ノ音 No-Oto','港区麻布十番2-9-5','麻布十番站行 3 分鐘',
+   '割烹式燒肉 course｜¥44,000（10 道）+ 10%｜⚠️ 逢星期一休（1/4 唔開）｜即日取消收全費｜Ikyu / Tabelog / 03-6453-8125','igreel book warn','food',35.6545,139.7355,'https://tabelog.com/en/tokyo/A1307/A130702/13282716/'],
+  ['広尾小野木 Hiroo Onogi','港区南麻布5-8-11 BARBIZON22 2F','廣尾站',
+   '創作日本料理配 wine｜晚餐 ¥15–20k｜早 3–4 星期訂｜新年可能休息','igreel book','food',35.6505,139.7215,'https://tabelog.com/tokyo/A1307/A130703/13180537/'],
+  ['USHIGORO S.（西麻布）','西麻布 Barbizon73 B1F','乃木坂 / 六本木站行約 10 分鐘',
+   '🔥 全包廂燒肉，有專人燒｜course ¥15,500 / 22,000 / 31,000 + 10%｜只接受預約｜銀座都有分店','igreel book','food',35.6610,139.7240,'https://www.tablecheck.com/en/ushigoro-s'],
+],
+shinjuku:[
+  ['Pokémon Center MEGA TOKYO','池袋 Sunshine City Alpa 2F','池袋站行 10 分鐘',
+   '⚡ 東京最大間 Pokémon Center｜去年 1/1 有開（11:00–19:00），今年臨去前 check','mustgo ny','pokemon',35.7290,139.7193,''],
+  ['駒込妙義神社','豊島区駒込3-16-16','駒込站行 5 分鐘（山手線）',
+   '⛩️ 勝負之神，IG 最紅係「勝守」同黑貓御守，御朱印每月唔同｜授與所：12/31 9–16 時；1/1 0–1 時 + 8–16 時；1/2 起 9–16 時','igreel ny','shrine',35.7365,139.7465,'https://myogi.tokyo/juyohin'],
+  ['BEAMS JAPAN 新宿','新宿区新宿3-32-6','新宿三丁目站 / 新宿站東口',
+   '日本工藝、手信、服裝，B1F–5F｜11:00–20:00｜去年 1/2 開始冬季 sale','igreel ny','shopping',35.6906,139.7019,'https://www.beams.co.jp/en/shop/j/'],
+  ['LOCUST＋ 新宿丸井本館 7F','新宿区新宿3-30-13 丸井本館 7F','新宿三丁目站',
+   '名牌全新貨折扣店（唔係 outlet / 二手），最多約 9 折 off｜新宿店只賣 luxury 品牌｜⚠️ 去年 1/4 先重開，所以排咗 1/4 朝','igreel ny','shopping',35.6915,139.7055,''],
+  ['伊勢丹 新宿店','新宿区新宿3-14-1','新宿三丁目站直達',
+   '👜 名牌、化妝品集中｜Chanel / Hermès 櫃位要上官網 check｜百貨公司新年通常 1/2 或 1/3 先開','ny','shopping',35.6917,139.7046,''],
+  ['HARBS LUMINE EST 新宿','新宿站 LUMINE EST B2F','新宿站直達',
+   '🍰 水果千層蛋糕｜蛋糕 + 飲品約 ¥2–3k｜要排隊｜池袋 LUMINE / PARCO 都有','igreel','cafe',35.6913,139.7006,''],
+  ['牛たん 荒 新宿西口店','新宿西口','JR 新宿站行 2 分鐘',
+   '仙台式牛舌｜晚餐約 ¥3–4k｜每日開，即日都訂到（03-5339-7203）｜PokePark 返嚟經新宿食就啱','igreel','food',35.6928,139.6986,'https://tabelog.com/en/tokyo/A1304/A130401/13118210/'],
+  ['新宿 かに月','新宿站附近','新宿站行 2 分鐘',
+   '🦀 活蟹會席，¥4,980 起｜地址同新年營業未核實，揀咗再 check','crab','food',null,null,''],
+  ['新宿 個室 蟹でら','新宿西口','新宿站西口',
+   '🦀 個室蟹會席，¥7,900 起｜地址同新年營業未核實','crab','food',null,null,''],
+],
+ginza:[
+  ['Pokémon Center TOKYO DX + Pokémon Café','中央区日本橋2-11-2 日本橋高島屋 S.C. 東館 5F','日本橋站直達 / 東京站行 7 分鐘',
+   '⚡ Café 一定要預約（31 日前 18:00 JST 開放）｜⚠️ 高島屋 1/1–1/2 全館休息，1/3 初賣（會好多人）','mustgo book ny','pokemon',35.6810,139.7740,'https://reserve.pokemon-cafe.jp'],
+  ['Pokémon Store 東京站','東京站一番街 B1 東京キャラクターストリート','東京站八重洲口',
+   '小店，貨種比 Pokémon Center 少，順路行','','pokemon',35.6800,139.7685,''],
+  ['すき焼き十二天 丸の内','丸の内ブリックスクエア 3F','二重橋前站行 3 分鐘 / 東京站行 5 分鐘',
+   '🥢 和牛壽喜燒｜晚餐約 ¥10–15k｜course ¥15,000 / 22,000｜建議訂位（03-6259-1595）｜廣尾有放題分店','igreel book ny','food',35.6795,139.7637,'https://selection.tabelog.com/tokyo/A1302/A130201/13243588/'],
+  ['AUXAMIS TOKYO','丸の內大廈 35F','東京站行 1 分鐘',
+   '🍷 法國菜 + 2 萬支 wine + 夜景｜晚餐 ¥10,800 / 14,800｜窗口位要早訂｜去年 1/1 休，1/2–1/3 有開','igreel book ny','food',35.6813,139.7640,'https://tabelog.com/en/tokyo/A1302/A130201/13004059/'],
+  ['HARBS 丸の內大廈','丸の內大廈 3F','東京站直達',
+   '🍰 水果千層蛋糕｜要排隊｜跟商場新年營業時間','igreel','cafe',35.6812,139.7641,''],
+  ['銀座 ちかみつ Chikamitsu','東銀座（本店）','東銀座站行 5 分鐘',
+   '🔥 Tabelog 燒肉百名店，全包廂｜招牌「人生を変えるヒレ」course ¥23,100｜¥12–23k｜早 3–4 星期訂｜並木通、六丁目有分店','igreel book','food',35.6695,139.7680,'https://ginza-chikamitsu.com/'],
+  ['Maison Hermès 銀座','中央区銀座5-4-1','銀座站行 2 分鐘',
+   '👜 Hermès 旗艦店｜去年 1/2 開始營業｜熱門袋款唔會擺出嚟，要問 sales','ny','shopping',35.6716,139.7637,''],
+  ['CHANEL 銀座','中央区銀座3-5-3','銀座站行 3 分鐘',
+   '👜 Chanel 旗艦店｜新年營業時間未查到，臨去前 check｜熱門款可能要排隊入店','ny','shopping',35.6735,139.7665,''],
+  ['銀座三越 / GINZA SIX','銀座4–6丁目','銀座站直達',
+   '百貨公司 + 名牌、化妝品｜1/3 先開初賣（百貨公司普遍 1/1–1/2 休）','ny','shopping',35.6705,139.7650,''],
+  ['UNIQLO TOKYO / 銀座','銀座一帶','銀座站',
+   '平價衫補貨，旗艦店款式多','','shopping',35.6718,139.7647,''],
+  ['銀座 個室 蟹料理 わだつみ','銀座','銀座站',
+   '🦀 全包廂蟹專門店，course ¥8,900 起｜地址同新年營業未核實','crab','food',null,null,''],
+  ['銀座 個室 蟹しき','銀座','銀座站',
+   '🦀 蟹盡 14 品 course ¥7,990｜地址同新年營業未核實','crab','food',null,null,''],
+  ['東京 京橋 蟹ひで','京橋','京橋站',
+   '🦀 蟹會席 ¥9,000 起｜地址同新年營業未核實','crab','food',null,null,''],
+  ['銀座 蟹 あかつき','銀座','銀座站',
+   '🦀 高級活蟹會席 ¥22,000（9 道）｜地址同新年營業未核實','crab','food',null,null,''],
+],
+ueno:[
+  ['湯島天滿宮','文京区湯島3-30-1','湯島站行 2 分鐘 · hotel 行 5 分鐘',
+   '⛩️ 有 Hello Kitty 御守同御朱印帳（全年有）｜12/31–1/1 通宵開，0 時到 3 時最多人，要等 2–3 小時｜1/2–1/3 約 6:00–21:00','igreel ny','shrine',35.7078,139.7680,''],
+  ['寛永寺 除夜の鐘（倒數）','上野公園 時鐘堂（精養軒旁）/ 根本中堂旁','hotel 行約 10 分鐘',
+   '🔔 12/31 23:40 法要，1/1 0:00 敲除夜之鐘｜近 hotel 嘅倒數選擇，唔使走遠','ny','shrine',35.7130,139.7720,''],
+  ['淺草寺','台東区浅草2-3-1','淺草站｜上野廣小路站搭銀座線約 5 分鐘',
+   '雷門、仲見世商店街｜1/1 初詣人極多，1/6 朝早去會舒服好多','ny','shrine',35.7148,139.7967,''],
+  ['江戸肉割烹 さゝや 淺草','台東区浅草1-35-3','淺草站',
+   '🥢 牛鍋 / 壽喜燒（2025-12 開）｜午餐約 ¥3k、晚餐約 ¥5k｜11:00–22:00｜⚠️ 12/31–1/1 休息｜TableCheck 訂易','igreel book ny','food',35.7135,139.7955,'https://www.tablecheck.com/en/nikukappo-sasaya-asakusa'],
+  ['牛たん日和 淺草橋','台東区浅草橋1-19-2','淺草橋站行 1 分鐘',
+   '12 小時低溫厚切牛舌、牛舌涮涮鍋｜午餐 <¥1k、晚餐約 ¥5–6k｜新年有休（日期未知）｜新橋有分店','igreel ny','food',35.6975,139.7865,'https://tabelog.com/en/tokyo/A1311/A131103/13310459/dtlrvwlst/'],
+  ['HARBS 上野 PARCO_ya','台東区上野3-24-6 PARCO_ya 2F','上野廣小路站 / 御徒町站',
+   '🍰 離 hotel 最近嘅 HARBS｜跟商場新年營業時間','igreel','cafe',35.7080,139.7735,''],
+  ['阿美橫町（藥妝 + 手信）','上野站 – 御徒町站之間','上野站 / 御徒町站',
+   '💊 藥妝店、零食、手信集中，離 hotel 好近｜每晚返 hotel 前都可以掃','','shopping',35.7101,139.7745,''],
+  ['Pokémon Center SKYTREE TOWN','東京ソラマチ 4F','押上站 / 東京晴空塔站',
+   '⚡ 去年元旦有開（初賣）｜同晴空塔一齊行','ny','pokemon',35.7101,139.8107,''],
+],
+day:[
+  ['御殿場 Premium Outlets','静岡県御殿場市深沢1312','東京站八重洲 / 新宿 Busta 搭高速巴士約 1 小時 40 分鐘',
+   '🗻 天晴可以望到富士山（朝早機會最大）｜冇 Chanel / Hermès，但有好多歐洲名牌同運動牌子｜12/31 巴士好多人，要預早訂座','mustgo book','shopping',35.3069,138.9660,'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'],
+  ['PokéPark KANTO（讀賣樂園）','稲城市 よみうりランド内','新宿 → 京王線 → 京王よみうりランド站 → Sky Shuttle 吊車約 10 分鐘',
+   '⚡ 已買 15:00 Pokémon Forest｜Forest 係約 500m 單程步道（約 110 級樓梯），行 60–90 分鐘，入場時段內要入，唔可以再入｜Sedge Town 有 Pokémon Center、表演、機動遊戲同食物｜1 月營業 11:00–19:00','mustgo','pokemon',35.6255,139.5175,''],
+],
+};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// TODO — 預約待辦（剔咗存喺呢部機）
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const TODO=[
+  {g:'🔴 最急',items:[
+    {id:'cafe',t:'Pokémon Café（1/3 場）',dl:'12/3 18:00 JST（香港 17:00）',n:'31 日前開放，一開即搶｜只可網上預約',lk:'https://reserve.pokemon-cafe.jp'},
+    {id:'kuma',t:'麻布 kumasan（如果想去）',dl:'下星期內',n:'得 6 個 counter 位',lk:'https://omakase.in/en/r/vd571413'},
+    {id:'yoro',t:'Yoroniku 惠比壽（如果想去）',dl:'下星期內',n:'只可 1/5 或 1/6｜電話 03-3440-4629 或 OMAKASE app',lk:''},
+    {id:'noto',t:'焼肉割烹 ノ音（如果想去）',dl:'下星期內',n:'星期一休，避開 1/4',lk:'https://tabelog.com/en/tokyo/A1307/A130702/13282716/'},
+  ]},
+  {g:'🟠 12 月第二個星期前',items:[
+    {id:'pl',t:'Peter Luger（1/3 晚）',dl:'12 月中前',n:'1/3 17:00 先重開',lk:'https://www.tablecheck.com/en/shops/peterluger/reserve'},
+    {id:'chika',t:'銀座 Chikamitsu',dl:'12 月中前',n:'',lk:'https://ginza-chikamitsu.com/'},
+    {id:'onogi',t:'廣尾小野木',dl:'12 月中前',n:'',lk:'https://tabelog.com/tokyo/A1307/A130703/13180537/'},
+    {id:'conf',t:'Tokyo Confidential（bar）',dl:'12 月中前',n:'',lk:'https://www.tablecheck.com/en/tokyoconfidentialbar'},
+    {id:'ushi',t:'USHIGORO S.',dl:'12 月中前',n:'',lk:'https://www.tablecheck.com/en/ushigoro-s'},
+    {id:'sky',t:'Shibuya Sky 日落時段（1/2）',dl:'約 12/5 或 12/19',n:'開賣日期講法唔一（早 28 或 14 日），上官網 check',lk:'https://www.shibuya-scramble-square.com/sky/'},
+    {id:'bus',t:'12/31 東京站 → 御殿場高速巴士',dl:'盡早',n:'除夕好多人｜回程都一齊訂',lk:'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'},
+  ]},
+  {g:'🟢 遲啲 / 揀咗先訂',items:[
+    {id:'ring',t:'情侶 Ring（AIGIS 或 glänta）',dl:'揀咗就訂',n:'新年休息，建議 1/5',lk:'https://aigis-ring.com/pair-ring/'},
+    {id:'crab',t:'蟹料理（揀一間）',dl:'揀咗再查',n:'候選喺「新宿」同「銀座」頁，標 🦀',lk:''},
+    {id:'juni',t:'十二天 / Auxamis / Shabuzen / Sasaya',dl:'想去先訂',n:'',lk:''},
+  ]},
+  {g:'📝 出發前',items:[
+    {id:'pp',t:'PokePark 15:00 Forest 飛',dl:'✅ 已買',n:'臨去前 check 1/4 有冇特別營業時間',lk:''},
+    {id:'ny',t:'12 月中 check 新年營業',dl:'12/15 前後',n:'Human Made、Pokémon Center、Chanel、伊勢丹、HARBS、餐廳 Tabelog 公告',lk:''},
+    {id:'togo',t:'東郷神社 Sanrio stock',dl:'12/31',n:'睇官網最新 stock 公告',lk:'https://togojinja.or.jp/informations'},
+    {id:'sl',t:'Skyliner 飛',dl:'1/6 前',n:'e-ticket 暫停中，京成上野站窗口 / 售票機買',lk:'https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/index.php'},
+    {id:'suica',t:'Suica（iPhone Wallet）',dl:'出發前',n:'',lk:''},
+  ]},
+];
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// LUGGAGE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const LUGGAGE={
+  '🛂 證件':['護照（tax-free 要用）','機票 / 行程單','信用卡 + 日元現金','Suica','eSIM / WiFi'],
+  '🧴 護膚':['洗面巾巾','Cotton pad','Cotton stick','Make up remover（卸妝）','Cleaning（洗面）','Toner','Eye cream（眼霜）','Serum（精華）','Cream（面霜）','潤唇膏（冬天乾）','Sunscreen（防曬）'],
+  '💄 化妝':['Foundation（粉底）','Powder（粉餅）','Concealer + Brush（遮瑕 + 掃）','Cheek（胭脂）','Eyeshadow（眼影）','Eyepen + Eyeliner（眼線）','Eyebrow（眉筆）'],
+  '💇 頭髮':['Hair oil（髮油）','Ribbon（絲帶）','Hair assy（髮飾）'],
+  '🧣 保暖':['大褸','頸巾','手套','暖包','保暖內衣'],
+  '📦 其他':['Tissue','Wet tissue','Sleep wear（睡衣）','轉插（日本兩腳扁插）','尿袋 / 充電線','摺袋（shopping 用）','行李磅'],
+};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// ITINERARY — step 有 geo 先會出現喺動線；opt = 當日可揀（唔排死）
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const HOTEL=[35.7090,139.7713];
+const ITIN=[
+  {iso:'2026-12-31',date:'12/31 (四)',city:'✈️→🗻 羽田→御殿場',theme:'🛬 抵達・御殿場 Outlets・倒數',steps:[
+    {tm:'清晨',tp:'transport',ti:'抵達羽田 HND',sub:'UO624｜京急直通都營淺草線 / 單軌 + JR 去上野，約 45 分鐘'},
+    {tm:'早上',tp:'hotel',ti:'&Here TOKYO UENO 寄存行李',sub:'未 check-in 先寄存',geo:HOTEL},
+    {tm:'早上',tp:'transport',ti:'上野 → 東京站八重洲，搭高速巴士',sub:'約 1 小時 40 分鐘｜要預早訂座'},
+    {tm:'中午–下晝',tp:'shopping',ti:'御殿場 Premium Outlets',sub:'天晴望富士山｜回程巴士建議 17:00 前',fx:true,geo:[35.3069,138.9660],ref:'御殿場 Premium Outlets'},
+    {tm:'晚上',tp:'food',ti:'返上野食晚餐',sub:'見「上野」頁',fx:true},
+    {tm:'23:40',tp:'shrine',ti:'（睇體力）寛永寺除夜の鐘',sub:'上野公園，hotel 行約 10 分鐘｜0:00 敲鐘',fx:true,geo:[35.7130,139.7720],ref:'寛永寺 除夜の鐘（倒數）'},
+  ],opt:'晚餐：阿美橫町一帶隨便食｜倒數另一選擇：湯島天滿宮（hotel 行 5 分鐘，但 0 時要排 2–3 小時）'},
+  {iso:'2027-01-01',date:'1/1 (五) 元旦',city:'⛩️ 原宿 → 池袋 → 駒込',theme:'🎍 神社日・Sanrio 御守・Mega Tokyo',steps:[
+    {tm:'08:30',tp:'shrine',ti:'東郷神社 Sanrio 御守',sub:'9:00 開專櫃，早啲去排隊｜每款限 1 個',geo:[35.6707,139.7050],ref:'東郷神社'},
+    {tm:'10:00',tp:'shrine',ti:'明治神宮',sub:'人極多，睇睇就得',fx:true,geo:[35.6764,139.6993],ref:'明治神宮'},
+    {tm:'10:30',tp:'shopping',ti:'（可選）HUMAN MADE / CHERMSIDE',sub:'1/1 有冇開未知，冇開就 1/5 補',fx:true,geo:[35.6661,139.7040],ref:'HUMAN MADE TOKYO'},
+    {tm:'12:30',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'山手線去池袋｜Sunshine City 食午餐',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
+    {tm:'15:00',tp:'shrine',ti:'駒込妙義神社',sub:'授與所 16:00 閂，唔好遲',geo:[35.7365,139.7465],ref:'駒込妙義神社'},
+    {tm:'傍晚',tp:'shrine',ti:'湯島天滿宮（Kitty 御守）',sub:'hotel 行 5 分鐘｜如果倒數已經去咗就跳過',fx:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
+  ],opt:'⚠️ 1/1 好多餐廳休息，食連鎖店 / 商場美食廣場最穩陣'},
+  {iso:'2027-01-02',date:'1/2 (六)',city:'🏙️ 新宿 → 澀谷',theme:'🛍️ BEAMS 新年 sale・Shibuya Sky 日落',steps:[
+    {tm:'11:00',tp:'shopping',ti:'BEAMS JAPAN 新宿',sub:'去年 1/2 開始冬季 sale',geo:[35.6906,139.7019],ref:'BEAMS JAPAN 新宿'},
+    {tm:'下晝',tp:'shopping',ti:'新宿行街',sub:'伊勢丹 / LUMINE 有冇開要 check',fx:true,geo:[35.6917,139.7046],ref:'伊勢丹 新宿店'},
+    {tm:'14:30',tp:'pokemon',ti:'Pokémon Center Shibuya + Nintendo TOKYO',sub:'澀谷 PARCO 6F',geo:[35.6622,139.6987],ref:'Pokémon Center Shibuya'},
+    {tm:'16:00',tp:'activity',ti:'SHIBUYA SKY 日落',sub:'要預約時段',bk:false,geo:[35.6585,139.7022],ref:'SHIBUYA SKY'},
+    {tm:'晚上',tp:'food',ti:'晚餐（未定）',sub:'Shabu-Zen / 新宿蟹料理 / 牛たん 荒',fx:true},
+  ],opt:'可揀：<b>HARBS LUMINE EST</b>、<b>MIYASHITA PARK</b>、<b>しゃぶ禅</b>、<b>新宿 かに月 / 蟹でら</b>'},
+  {iso:'2027-01-03',date:'1/3 (日)',city:'💎 日本橋 → 東京站 → 銀座',theme:'⚡ Tokyo DX + Café・銀座名牌',steps:[
+    {tm:'10:00',tp:'pokemon',ti:'Pokémon Center TOKYO DX',sub:'高島屋 1/3 初賣，會好多人',geo:[35.6810,139.7740],ref:'Pokémon Center TOKYO DX + Pokémon Café'},
+    {tm:'預約時間',tp:'food',ti:'Pokémon Café',sub:'12/3 18:00 JST 開放預約',fx:true},
+    {tm:'下晝',tp:'pokemon',ti:'東京站 Pokémon Store',sub:'Character Street',fx:true,geo:[35.6800,139.7685],ref:'Pokémon Store 東京站'},
+    {tm:'下晝',tp:'shopping',ti:'銀座：Hermès / Chanel / 三越 / GINZA SIX',sub:'帶護照 tax-free',fx:true,geo:[35.6716,139.7637],ref:'Maison Hermès 銀座'},
+    {tm:'17:00+',tp:'food',ti:'晚餐（未定）',sub:'Peter Luger（惠比壽，1/3 重開）/ 銀座蟹料理 / Chikamitsu',fx:true},
+  ],opt:'可揀：<b>十二天</b>、<b>AUXAMIS</b>、<b>HARBS 丸の內</b>、<b>銀座 Chikamitsu</b>、<b>わだつみ / 蟹しき / 蟹ひで / あかつき</b>'},
+  {iso:'2027-01-04',date:'1/4 (一)',city:'⚡ 新宿 → 讀賣樂園',theme:'⚡ LOCUST・PokéPark KANTO',steps:[
+    {tm:'11:00',tp:'shopping',ti:'LOCUST＋ 新宿丸井本館 7F',sub:'去年 1/4 重開',geo:[35.6915,139.7055],ref:'LOCUST＋ 新宿丸井本館 7F'},
+    {tm:'13:30',tp:'transport',ti:'新宿 → 京王よみうりランド',sub:'京王線約 25–35 分鐘（可能要喺調布轉車）+ 吊車 10 分鐘｜14:15 前到吊車站'},
+    {tm:'15:00',tp:'pokemon',ti:'PokéPark KANTO · Pokémon Forest',sub:'入場時段內要入｜行 60–90 分鐘，後半段天開始黑',bk:true,geo:[35.6255,139.5175],ref:'PokéPark KANTO（讀賣樂園）'},
+    {tm:'17:00',tp:'pokemon',ti:'Sedge Town',sub:'Pokémon Center、表演、食嘢｜19:00 閂',geo:[35.6255,139.5175]},
+    {tm:'晚上',tp:'food',ti:'返新宿食晚餐',sub:'牛たん 荒 新宿西口（即日訂到）',fx:true,geo:[35.6928,139.6986],ref:'牛たん 荒 新宿西口店'},
+  ],opt:'⚠️ 星期一休：ノ音、育てるタオル'},
+  {iso:'2027-01-05',date:'1/5 (二)',city:'💍 原宿 → 表參道 → 惠比壽',theme:'💍 情侶 Ring・表參道 shopping',steps:[
+    {tm:'11:00',tp:'activity',ti:'情侶 Ring workshop',sub:'AIGIS（約 2 小時）或 glänta（約 1 小時）',fx:true,geo:[35.6690,139.7045],ref:'AIGIS 表參道店（情侶 Ring）'},
+    {tm:'午餐',tp:'food',ti:'Menchirashi / CHERMSIDE',sub:'兩間都要排隊',fx:true,geo:[35.6665,139.7045],ref:'麺散 MENCHIRASHI'},
+    {tm:'下晝',tp:'shopping',ti:'育てるタオル / HUMAN MADE / 表參道行街',sub:'',fx:true,geo:[35.6680,139.7120],ref:'育てるタオル 表參道 Showroom'},
+    {tm:'晚上',tp:'food',ti:'惠比壽晚餐',sub:'Yoroniku（1/5 起先開）/ Sushi Ebisu Hana / Peter Luger',fx:true,geo:[35.6475,139.7090],ref:'スシエビスHana 恵比寿本店'},
+    {tm:'夜',tp:'food',ti:'（可選）Tokyo Confidential bar',sub:'麻布十番',fx:true,geo:[35.6555,139.7365],ref:'TOKYO CONFIDENTIAL（Bar）'},
+  ],opt:'晚餐可揀：<b>Yoroniku</b>、<b>Hana</b>、<b>kumasan</b>、<b>ノ音</b>、<b>小野木</b>、<b>USHIGORO S.</b>'},
+  {iso:'2027-01-06',date:'1/6 (三)',city:'🏮 晴空塔 → 淺草 → 上野 → 成田',theme:'🛫 最後一日・手信',steps:[
+    {tm:'09:30',tp:'hotel',ti:'Check-out，寄存行李',sub:'',geo:HOTEL},
+    {tm:'10:00',tp:'pokemon',ti:'Pokémon Center SKYTREE TOWN',sub:'東京ソラマチ 4F',geo:[35.7101,139.8107],ref:'Pokémon Center SKYTREE TOWN'},
+    {tm:'12:00',tp:'shrine',ti:'淺草寺 + 午餐',sub:'さゝや 牛鍋（要訂）',fx:true,geo:[35.7148,139.7967],ref:'淺草寺'},
+    {tm:'14:30',tp:'shopping',ti:'阿美橫町 藥妝 + 手信',sub:'',fx:true,geo:[35.7101,139.7745],ref:'阿美橫町（藥妝 + 手信）'},
+    {tm:'17:00',tp:'hotel',ti:'攞行李 → 京成上野站',sub:'行 5 分鐘',geo:HOTEL},
+    {tm:'17:30',tp:'transport',ti:'Skyliner → 成田',sub:'約 41 分鐘｜窗口 / 售票機買飛'},
+    {tm:'20:55',tp:'transport',ti:'UO693 起飛',sub:'NRT → HKG',bk:true},
+  ],opt:'可揀：<b>HARBS 上野</b>、<b>牛たん日和 淺草橋</b>'},
+];
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// STATE（localStorage namespace = tyo）
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const P='tyo';
+let curPage='home';
+const curCats={},curQ={};
+AREAS.forEach(a=>{curCats[a.k]=new Set();curQ[a.k]=''});
+let stepDone={};
+let mapCats=new Set(),mapWant=false,mapHide=false,mapDay=null;
+
+function lsg(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+const getV=()=>lsg(P+'v'),getW=()=>lsg(P+'w');
+function togV(n){const s=getV();s[n]=!s[n];lss(P+'v',s);refreshAfterState(n)}
+function togW(n){const s=getW();s[n]=!s[n];lss(P+'w',s);refreshAfterState(n)}
+function refreshAfterState(name){
+  if(D[curPage])renderArea(curPage);
+  refreshMarker(name);
+  if(sheetName===name)openSheet(name,false);
+}
+
+const SPOTS=[];
+Object.entries(D).forEach(([area,items])=>items.forEach(it=>SPOTS.push({area,it})));
+function findSpot(name){return SPOTS.find(s=>s.it[0]===name)||null}
+
+const TM={mustgo:'<span class="tg mg">⭐ MUST GO</span>',warn:'<span class="tg wn2">⚠️ 注意</span>',igreel:'<span class="tg ig">📱 IG 推介</span>',book:'<span class="tg bk">📅 要預約</span>',ny:'<span class="tg ny">🎍 新年留意</span>',crab:'<span class="tg cb">🦀 蟹料理</span>'};
+const mkTags=tags=>(tags||'').split(' ').filter(Boolean).map(x=>TM[x]||'').join('');
+const has=(it,t)=>(it[4]||'').split(' ').includes(t);
+
+function sortItems(items){
+  const v=getV(),w=getW();
+  return [...items].sort((a,b)=>((w[b[0]]?1:0)-(w[a[0]]?1:0))||((has(b,'mustgo')?1:0)-(has(a,'mustgo')?1:0))||((v[a[0]]?1:0)-(v[b[0]]?1:0)));
+}
+function filterItems(items,q,cats){
+  return items.filter(it=>{
+    const[n,,,note,,sc]=it;
+    const qok=!q||n.toLowerCase().includes(q)||(note||'').toLowerCase().includes(q);
+    const cok=cats.size===0||cats.has(sc)||(cats.has('crab')&&has(it,'crab'));
+    return qok&&cok;
+  });
+}
+
+// card HTML（list 同 bottom sheet 共用）
+function cardHTML(it,inSheet){
+  const[name,addr,tr,note,tags,,lat,lng,link]=it;
+  const v=getV()[name],w=getW()[name];
+  const tH=mkTags(tags);
+  const meta=[];
+  if(addr)meta.push('📍 '+addr);
+  if(tr)meta.push('🚇 '+tr);
+  const enc=encodeURIComponent(name);
+  const q=encodeURIComponent(name.replace(/（.*?）/g,'')+' 東京');
+  return`${tH?`<div class="tgs">${tH}</div>`:''}
+    <div class="cnm">${name}</div>
+    ${meta.length?`<div class="cmt">${meta.join('&nbsp;·&nbsp;')}</div>`:''}
+    ${note?`<div class="cno">${note}</div>`:''}
+    <div class="ca">
+      <button class="ab v${v?' on':''}" data-tog="v" data-nm="${enc}">${v?'✅ 去過':'○ 去過'}</button>
+      <button class="ab w${w?' on':''}" data-tog="w" data-nm="${enc}">${w?'❤️ 想去':'🤍 想去'}</button>
+      <a class="ab gm" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank">🧭 導航</a>
+      ${link?`<a class="ab lk" href="${link}" target="_blank">🔗 網站</a>`:''}
+      ${(lat&&lng&&!inSheet)?`<button class="ab mp" data-flyto="${enc}">🗺️</button>`:''}
+    </div>`;
+}
+
+function buildAreaPages(){
+  document.getElementById('area-grid').innerHTML=AREAS.map(a=>
+    `<div class="cc" data-goto="${a.k}"><span class="ce">${a.em}</span><div class="cn">${a.name}</div><div class="cd">${a.desc}</div></div>`).join('')+
+    `<div class="cc alt" data-goto="todo"><span class="ce">✅</span><div class="cn">預約待辦</div><div class="cd">連結 + deadline</div></div>`+
+    `<div class="cc alt" data-goto="luggage"><span class="ce">🎒</span><div class="cn">行李清單</div><div class="cd">Checklist</div></div>`;
+  document.getElementById('area-pages').innerHTML=AREAS.map(a=>{
+    const cats=[...a.cats];
+    if(D[a.k].some(it=>has(it,'crab')))cats.push('crab');
+    return`<div id="page-${a.k}" class="page">
+      <div class="ph"><button class="bk" data-goto="home">←</button><span class="pt">${a.em} ${a.name}</span></div>
+      <div class="city-map-wrap"><div id="map-${a.k}" class="city-map-el"></div></div>
+      <div class="frow"><div class="ftabs" id="tabs-${a.k}">${cats.map(c=>`<button class="ftab" data-cat="${c}" data-area="${a.k}">${c==='crab'?'🦀 蟹料理':CAT_LABEL[c]}</button>`).join('')}</div></div>
+      <div class="swrow"><input class="si" id="si-${a.k}" placeholder="🔍 搜尋${a.name}..."></div>
+      <div class="cw" id="cards-${a.k}"></div>
+    </div>`;}).join('');
+  AREAS.forEach(a=>{
+    document.getElementById('si-'+a.k).addEventListener('input',e=>{curQ[a.k]=e.target.value.trim().toLowerCase();renderArea(a.k)});
+  });
+  document.getElementById('map-cats').innerHTML=Object.keys(CAT_LABEL).map(c=>`<button class="ftab" data-mcat="${c}">${CAT_LABEL[c]}</button>`).join('');
+  document.getElementById('map-days').innerHTML=`<button class="ftab want" data-mwant="1">❤️ 想去</button><button class="ftab want" data-mhide="1">🚫 藏去過</button>`+
+    ITIN.map((d,i)=>`<button class="ftab day" data-mday="${i}">${d.date.split(' ')[0]}</button>`).join('');
+}
+
+function renderArea(area){
+  const el=document.getElementById('cards-'+area);if(!el)return;
+  const f=sortItems(filterItems(D[area],curQ[area],curCats[area]));
+  el.innerHTML=f.length?f.map(it=>{
+    const v=getV()[it[0]],w=getW()[it[0]];
+    return`<div class="card${v?' vs':''}${w?' wn':''}">${cardHTML(it,false)}</div>`;
+  }).join(''):`<div class="empty"><div class="ei">🔍</div><p>搵唔到...</p></div>`;
+  syncAreaMap(area);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// MAPS — OSM tiles（CARTO 而家要 API key）+ emoji markers
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function tiles(){return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19})}
+function mkIcon(it){
+  const[name,,,,,sc]=it;
+  let cls='emk';
+  if(getW()[name])cls+=' want';
+  if(getV()[name])cls+=' done';
+  return L.divIcon({className:'',html:`<div class="${cls}">${has(it,'crab')?'🦀':(CAT_EMOJI[sc]||'📍')}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+}
+const hotelIcon=()=>L.divIcon({className:'',html:'<div class="emk htl">🏨</div>',iconSize:[30,30],iconAnchor:[15,15]});
+const MK={};
+function regMarker(name,mk){(MK[name]=MK[name]||[]).push(mk)}
+function refreshMarker(name){
+  const s=findSpot(name);if(!s)return;
+  (MK[name]||[]).forEach(mk=>mk.setIcon(mkIcon(s.it)));
+  applyMapFilter();
+}
+
+const AREA_MAPS={},AREA_MK={};
+function initAreaMap(area){
+  if(AREA_MAPS[area]){setTimeout(()=>AREA_MAPS[area].invalidateSize(),60);return;}
+  const items=D[area].filter(it=>it[6]&&it[7]);
+  if(!items.length)return;
+  const m=L.map('map-'+area,{scrollWheelZoom:false});
+  tiles().addTo(m);
+  AREA_MK[area]={};
+  const grp=[];
+  items.forEach(it=>{
+    const mk=L.marker([it[6],it[7]],{icon:mkIcon(it)}).addTo(m);
+    mk.on('click',()=>openSheet(it[0],true));
+    AREA_MK[area][it[0]]=mk;regMarker(it[0],mk);
+    grp.push([it[6],it[7]]);
+  });
+  if(area==='ueno'){L.marker(HOTEL,{icon:hotelIcon(),zIndexOffset:500}).bindPopup('<b>&Here TOKYO UENO</b>').addTo(m);grp.push(HOTEL);}
+  grp.length>1?m.fitBounds(grp,{padding:[30,30],maxZoom:15}):m.setView(grp[0],14);
+  AREA_MAPS[area]=m;
+  setTimeout(()=>m.invalidateSize(),60);
+}
+function syncAreaMap(area){
+  const m=AREA_MAPS[area];if(!m)return;
+  const visible=new Set(filterItems(D[area],curQ[area],curCats[area]).map(it=>it[0]));
+  Object.entries(AREA_MK[area]||{}).forEach(([name,mk])=>visible.has(name)?mk.addTo(m):m.removeLayer(mk));
+}
+
+let FM=null,FM_MK={},routeLayer=null,meDot=null,meRing=null,geoWatch=null;
+// 市區 marker（唔計近郊）→ 初始視野
+const cityPts=()=>SPOTS.filter(s=>s.area!=='day'&&s.it[6]).map(s=>[s.it[6],s.it[7]]).concat([HOTEL]);
+function initFullMap(){
+  if(FM){setTimeout(()=>FM.invalidateSize(),60);return;}
+  FM=L.map('map-full',{zoomControl:true});
+  tiles().addTo(FM);
+  SPOTS.forEach(({it})=>{
+    if(!(it[6]&&it[7]))return;
+    const mk=L.marker([it[6],it[7]],{icon:mkIcon(it)}).addTo(FM);
+    mk.on('click',()=>openSheet(it[0],true));
+    FM_MK[it[0]]=mk;regMarker(it[0],mk);
+  });
+  L.marker(HOTEL,{icon:hotelIcon(),zIndexOffset:500})
+   .bindPopup('<b>&Here TOKYO UENO</b><br><small>上野 2-11-18｜京成上野站行 5 分鐘</small>').addTo(FM);
+  FM.fitBounds(cityPts(),{padding:[26,26],maxZoom:14});
+  setTimeout(()=>{FM.invalidateSize();if(mapDay===null)FM.fitBounds(cityPts(),{padding:[26,26],maxZoom:14});},120);
+}
+function applyMapFilter(){
+  if(!FM)return;
+  const v=getV(),w=getW();
+  Object.entries(FM_MK).forEach(([name,mk])=>{
+    const s=findSpot(name);if(!s)return;
+    let show=true;
+    if(mapCats.size>0&&!mapCats.has(s.it[5]))show=false;
+    if(mapWant&&!w[name])show=false;
+    if(mapHide&&v[name])show=false;
+    show?mk.addTo(FM):FM.removeLayer(mk);
+  });
+}
+function showRoute(dayIdx){
+  if(routeLayer){FM.removeLayer(routeLayer);routeLayer=null;}
+  document.querySelectorAll('#map-days .ftab[data-mday]').forEach(b=>b.classList.toggle('on',+b.dataset.mday===dayIdx&&mapDay!==null));
+  if(dayIdx===null||mapDay===null)return;
+  const pts=ITIN[dayIdx].steps.filter(s=>s.geo).map((s,i)=>({geo:s.geo,ti:s.ti,n:i+1}));
+  if(!pts.length)return;
+  const lg=L.layerGroup();
+  L.polyline(pts.map(p=>p.geo),{color:'#a3324d',weight:3.5,dashArray:'7 7',opacity:.85}).addTo(lg);
+  pts.forEach(p=>L.marker(p.geo,{icon:L.divIcon({className:'',html:`<div class="rmk">${p.n}</div>`,iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).bindPopup(`<b>${p.n}. ${p.ti}</b>`).addTo(lg));
+  lg.addTo(FM);routeLayer=lg;
+  FM.fitBounds(pts.map(p=>p.geo),{padding:[44,44],maxZoom:15});
+}
+function toggleLocate(){
+  const btn=document.getElementById('locbtn');
+  if(geoWatch!==null){
+    navigator.geolocation.clearWatch(geoWatch);geoWatch=null;
+    if(meDot){FM.removeLayer(meDot);meDot=null;}
+    if(meRing){FM.removeLayer(meRing);meRing=null;}
+    btn.classList.remove('on');return;
+  }
+  if(!navigator.geolocation){alert('裝置唔支援定位');return;}
+  btn.classList.add('on');
+  let first=true;
+  geoWatch=navigator.geolocation.watchPosition(p=>{
+    const ll=[p.coords.latitude,p.coords.longitude];
+    if(!meDot){
+      meDot=L.circleMarker(ll,{radius:8,color:'#fff',weight:2.5,fillColor:'#2563eb',fillOpacity:1}).addTo(FM);
+      meRing=L.circle(ll,{radius:p.coords.accuracy,color:'#2563eb',weight:1,fillColor:'#2563eb',fillOpacity:.12}).addTo(FM);
+    }else{meDot.setLatLng(ll);meRing.setLatLng(ll);meRing.setRadius(p.coords.accuracy);}
+    if(first){FM.setView(ll,15);first=false;}
+  },e=>{
+    btn.classList.remove('on');geoWatch=null;
+    alert('攞唔到位置：'+(e.code===1?'未授權定位':'訊號弱'));
+  },{enableHighAccuracy:true,maximumAge:5000});
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// TODAY CARD + 天氣 (open-meteo) + 匯率 (frankfurter)
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const TRIP=ITIN.map(d=>d.iso);
+const WXE={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',61:'🌧️',63:'🌧️',65:'⛈️',71:'🌨️',73:'🌨️',75:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',95:'⛈️'};
+let WX={};
+function fmtD(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function wxStr(d){const w=WX[d];return w?`${WXE[w.code]||'🌡️'} ${w.tmin}–${w.tmax}°C · ☔ ${w.pop??'?'}%`:''}
+function renderToday(){
+  const el=document.getElementById('today-card');if(!el)return;
+  const today=fmtD(new Date());
+  const di=TRIP.indexOf(today);
+  if(today<TRIP[0]){
+    const days=Math.round((new Date(TRIP[0])-new Date(today))/864e5);
+    el.innerHTML=`<div class="tdy"><div class="th">⏳ COUNTDOWN</div><div class="cd2">🛫 仲有 ${days} 日出發！</div>
+      <div class="ca"><button class="ab lk" data-goto="todo">✅ 睇預約待辦</button></div></div>`;
+  }else if(di>=0){
+    const d=ITIN[di];
+    stepDone=lsg(P+'step');
+    const ni=d.steps.findIndex((s,i)=>!stepDone[d.iso+'_'+i]);
+    const nx=ni>=0?d.steps[ni]:null;
+    el.innerHTML=`<div class="tdy"><div class="th">📍 今日 · DAY ${di+1} · ${d.date}</div><div class="tt">${d.theme}</div>
+      ${nx?`<div class="nx">⏭️ 下一站：<b>${nx.tm} ${nx.ti}</b>${nx.sub?'<br>'+nx.sub:''}</div>`:'<div class="nx">✅ 今日全部搞掂！</div>'}
+      ${WX[today]?`<div class="wx">今日天氣：${wxStr(today)}</div>`:''}
+      <div class="ca"><button class="ab" data-goto="itin">📅 今日行程</button>
+      ${d.steps.some(s=>s.geo)?`<button class="ab mp" data-route="${di}">🗺️ 今日動線</button>`:''}</div></div>`;
+  }else{
+    el.innerHTML=`<div class="tdy"><div class="th">📒 RECORD</div><div class="tt">旅程完結 — 留底做回憶 ✨</div></div>`;
+  }
+}
+async function loadWX(){
+  try{
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.71&longitude=139.77&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo');
+    const j=await r.json();
+    j.daily.time.forEach((t,i)=>{WX[t]={code:j.daily.weather_code[i],tmax:Math.round(j.daily.temperature_2m_max[i]),tmin:Math.round(j.daily.temperature_2m_min[i]),pop:j.daily.precipitation_probability_max[i]}});
+    renderToday();
+    if(curPage==='itin')renderItin();
+  }catch{}
+}
+async function loadFX(){
+  try{
+    const r=await fetch('https://api.frankfurter.app/latest?from=JPY&to=HKD');
+    const j=await r.json();
+    const el=document.getElementById('fxrate');
+    if(el&&j.rates&&j.rates.HKD)el.innerHTML=`¥1000 ≈ HK$${(j.rates.HKD*1000).toFixed(1)}<small>live rate · ${j.date}</small>`;
+  }catch{}
+}
+
+// ── Bottom sheet ──
+let sheetName=null;
+function openSheet(name,fly){
+  const s=findSpot(name);if(!s)return;
+  sheetName=name;
+  document.getElementById('sheet-body').innerHTML=cardHTML(s.it,true);
+  document.getElementById('sheet').classList.add('show');
+  if(fly===true&&FM&&curPage==='map'&&s.it[6])FM.panTo([s.it[6],s.it[7]]);
+}
+function closeSheet(){sheetName=null;document.getElementById('sheet').classList.remove('show')}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// ITINERARY / TODO / LUGGAGE render
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const SI={transport:'✈️',food:'🍣',activity:'🎯',hotel:'🏨',shopping:'🛍️',shrine:'⛩️',pokemon:'⚡'};
+function renderItin(){
+  const el=document.getElementById('itin-content');if(!el)return;
+  stepDone=lsg(P+'step');
+  el.innerHTML=ITIN.map((d,di)=>`<div class="dcard">
+    <div class="dhd"><div><div class="ddate">${d.date}</div><div class="dtheme">${d.theme}</div><div class="dcity">${d.city}</div>
+    ${WX[d.iso]?`<div class="wxh">${wxStr(d.iso)}</div>`:''}</div>
+    ${d.steps.some(s=>s.geo)?`<button class="droute" data-route="${di}">🗺️ 動線</button>`:''}</div>
+    <div class="tl">${d.steps.map((s,i)=>{
+      const k=d.iso+'_'+i,done=stepDone[k];
+      return`<div class="step${done?' done':''}">
+        <input type="checkbox" class="step-cb" data-sk="${k}" ${done?'checked':''}>
+        <div class="sico ${s.tp}">${SI[s.tp]||'📍'}</div>
+        <div class="sinfo"><div class="stime">${s.tm}</div><div class="stitle">${s.ref?`<span class="splink" data-spot="${encodeURIComponent(s.ref)}">${s.ti} ›</span>`:s.ti}</div>
+        ${s.sub?`<div class="ssub">${s.sub}</div>`:''}
+        ${s.bk?'<span class="sbk">已確認</span>':''}${s.fx?'<span class="sfx">⚡ 彈性安排</span>':''}</div>
+      </div>`;}).join('')}</div>
+    ${d.opt?`<div class="dopt">💡 ${d.opt}</div>`:''}
+  </div>`).join('');
+}
+function renderTodo(){
+  const el=document.getElementById('todo-content');if(!el)return;
+  const ck=lsg(P+'todo');
+  el.innerHTML=TODO.map(g=>`<div class="tdgrp"><h3>${g.g}</h3>${g.items.map(x=>`
+    <div class="td${ck[x.id]?' ok':''}"><input type="checkbox" data-td="${x.id}" ${ck[x.id]?'checked':''}>
+      <div style="flex:1"><div class="tt">${x.t}</div>
+      ${x.n?`<div class="tn">${x.n}</div>`:''}
+      <span class="tdl">⏰ ${x.dl}</span>
+      ${x.lk?` <a href="${x.lk}" target="_blank" style="font-size:10.5px;font-weight:900">🔗 去訂</a>`:''}</div></div>`).join('')}</div>`).join('');
+}
+function renderLug(){
+  const el=document.getElementById('lug-content');if(!el)return;
+  const ck=lsg(P+'lug');
+  const all=Object.values(LUGGAGE).flat();
+  const done=all.filter(x=>ck[x]).length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  el.innerHTML=`<div class="lpr"><h3>📦 執行李進度</h3><div class="pb"><div class="pf" style="width:${pct}%"></div></div><div class="px">${done}/${all.length} · ${pct}%</div></div>`+
+  Object.entries(LUGGAGE).map(([cat,items])=>`<div class="lsc"><h3>${cat}</h3><div class="cg">${
+    items.map(x=>`<div class="ch${ck[x]?' ck':''}" data-lug="${x}"><input type="checkbox" ${ck[x]?'checked':''} tabindex="-1"><label>${x}</label></div>`).join('')
+  }</div></div>`).join('');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// NAV + EVENTS
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function goto(p){
+  curPage=p;
+  closeSheet();
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  const pg=document.getElementById('page-'+p);if(pg)pg.classList.add('active');
+  document.querySelectorAll('.ntab').forEach(e=>e.classList.remove('active'));
+  const nt=document.getElementById('nav-'+p);if(nt)nt.classList.add('active');
+  window.scrollTo(0,0);
+  if(D[p]){renderArea(p);initAreaMap(p);}
+  if(p==='map'){initFullMap();applyMapFilter();}
+  if(p==='itin')renderItin();
+  if(p==='todo')renderTodo();
+  if(p==='luggage')renderLug();
+  if(p==='home')renderToday();
+}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-goto]');if(g){goto(g.dataset.goto);return;}
+  const ft=e.target.closest('.ftab[data-area]');
+  if(ft){
+    const a=ft.dataset.area,c=ft.dataset.cat,s=curCats[a];
+    s.has(c)?s.delete(c):(s.clear(),s.add(c));
+    document.querySelectorAll(`#tabs-${a} .ftab`).forEach(b=>b.classList.toggle('on',s.has(b.dataset.cat)));
+    renderArea(a);return;
+  }
+  const mc=e.target.closest('.ftab[data-mcat]');
+  if(mc){const c=mc.dataset.mcat;mapCats.has(c)?mapCats.delete(c):mapCats.add(c);mc.classList.toggle('on',mapCats.has(c));applyMapFilter();return;}
+  const mw=e.target.closest('.ftab[data-mwant]');
+  if(mw){mapWant=!mapWant;mw.classList.toggle('on',mapWant);applyMapFilter();return;}
+  const mh=e.target.closest('.ftab[data-mhide]');
+  if(mh){mapHide=!mapHide;mh.classList.toggle('on',mapHide);applyMapFilter();return;}
+  const md=e.target.closest('.ftab[data-mday]');
+  if(md){const d=+md.dataset.mday;mapDay=(mapDay===d)?null:d;showRoute(mapDay===null?null:d);return;}
+  const dr=e.target.closest('[data-route]');
+  if(dr){goto('map');mapDay=+dr.dataset.route;showRoute(mapDay);return;}
+  const sp=e.target.closest('[data-spot]');
+  if(sp){openSheet(decodeURIComponent(sp.dataset.spot),false);return;}
+  const tg=e.target.closest('[data-tog]');
+  if(tg){const name=decodeURIComponent(tg.dataset.nm);tg.dataset.tog==='v'?togV(name):togW(name);return;}
+  const fy=e.target.closest('[data-flyto]');
+  if(fy){
+    const name=decodeURIComponent(fy.dataset.flyto);
+    const s=findSpot(name);
+    goto('map');
+    if(s&&s.it[6]){FM.setView([s.it[6],s.it[7]],16);openSheet(name,false);}
+    return;
+  }
+  if(e.target.closest('#sheet-x')){closeSheet();return;}
+  if(e.target.closest('#locbtn')){toggleLocate();return;}
+  const ch=e.target.closest('.ch[data-lug]');
+  if(ch){const ck=lsg(P+'lug');const k=ch.dataset.lug;ck[k]=!ck[k];lss(P+'lug',ck);renderLug();return;}
+  const td=e.target.closest('[data-td]');
+  if(td){const ck=lsg(P+'todo');ck[td.dataset.td]=td.checked;lss(P+'todo',ck);renderTodo();return;}
+  const cb=e.target.closest('.step-cb');
+  if(cb){stepDone[cb.dataset.sk]=cb.checked;lss(P+'step',stepDone);renderItin();return;}
+});
+
+// ── init ──
+buildAreaPages();
+renderToday();
+loadWX();
+loadFX();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

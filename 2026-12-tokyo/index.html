@@ -135,7 +135,10 @@ a{color:#a3324d}
 .dtheme{font-size:14px;font-weight:900;margin-top:2px}
 .dcity{font-size:10.5px;font-weight:700;color:var(--prd);margin-top:1px}
 .droute{flex-shrink:0;padding:6px 11px;border-radius:12px;border:2px solid var(--ac);background:#eef6fc;font-size:10.5px;font-weight:900;color:#14405e;cursor:pointer;font-family:var(--f)}
-.dopt{padding:9px 14px 12px;border-top:1.5px dashed #f3e6ea;font-size:10.5px;font-weight:700;color:var(--mt);line-height:1.5}
+.dopt{padding:9px 14px 12px;border-top:1.5px dashed #f3e6ea;font-size:10.5px;font-weight:700;color:#9a3412;line-height:1.5;background:#fff7ed}
+.opth{font-size:13px;font-weight:900;margin:4px 2px 8px}
+.opth small{font-size:10px;color:var(--htd);margin-left:4px}
+.ifr{position:sticky;top:55px;z-index:40}
 .dopt b{color:var(--tx)}
 .tl{padding:11px 14px;display:flex;flex-direction:column}
 .step{display:flex;gap:9px;padding:6px 0;position:relative}
@@ -220,6 +223,7 @@ a{color:#a3324d}
 <!-- ITINERARY -->
 <div id="page-itin" class="page">
   <div class="ph"><button class="bk" data-goto="home">←</button><span class="pt">📅 行程</span></div>
+  <div class="frow ifr"><div class="ftabs" id="itin-days"></div></div>
   <div class="itin" id="itin-content"></div>
 </div>
 
@@ -380,9 +384,7 @@ ginza:[
 ],
 ueno:[
   ['湯島天滿宮','文京区湯島3-30-1','湯島站行 2 分鐘 · hotel 行 5 分鐘',
-   '⛩️ 有 Hello Kitty 御守同御朱印帳（全年有）｜12/31–1/1 通宵開，0 時到 3 時最多人，要等 2–3 小時｜1/2–1/3 約 6:00–21:00','igreel ny','shrine',35.7078,139.7680,''],
-  ['寛永寺 除夜の鐘（倒數）','上野公園 時鐘堂（精養軒旁）/ 根本中堂旁','hotel 行約 10 分鐘',
-   '🔔 12/31 23:40 法要，1/1 0:00 敲除夜之鐘｜近 hotel 嘅倒數選擇，唔使走遠','ny','shrine',35.7130,139.7720,''],
+   '🎆 倒數就喺度！12/31–1/1 通宵開，大晦日晚起有屋台｜0 時到 3 時最多人，參拜要排 2–3 小時，想 0 時前參拜就 23:00 前到｜有 Hello Kitty 御守同御朱印帳（全年有）｜1/2–1/3 約 6:00–21:00','mustgo igreel ny','shrine',35.7078,139.7680,''],
   ['淺草寺','台東区浅草2-3-1','淺草站｜上野廣小路站搭銀座線約 5 分鐘',
    '雷門、仲見世商店街｜1/1 初詣人極多，1/6 朝早去會舒服好多','ny','shrine',35.7148,139.7967,''],
   ['江戸肉割烹 さゝや 淺草','台東区浅草1-35-3','淺草站',
@@ -460,44 +462,47 @@ const ITIN=[
     {tm:'早上',tp:'transport',ti:'上野 → 東京站八重洲，搭高速巴士',sub:'約 1 小時 40 分鐘｜要預早訂座'},
     {tm:'中午–下晝',tp:'shopping',ti:'御殿場 Premium Outlets',sub:'天晴望富士山｜回程巴士建議 17:00 前',fx:true,geo:[35.3069,138.9660],ref:'御殿場 Premium Outlets'},
     {tm:'晚上',tp:'food',ti:'返上野食晚餐',sub:'見「上野」頁',fx:true},
-    {tm:'23:40',tp:'shrine',ti:'（睇體力）寛永寺除夜の鐘',sub:'上野公園，hotel 行約 10 分鐘｜0:00 敲鐘',fx:true,geo:[35.7130,139.7720],ref:'寛永寺 除夜の鐘（倒數）'},
-  ],opt:'晚餐：阿美橫町一帶隨便食｜倒數另一選擇：湯島天滿宮（hotel 行 5 分鐘，但 0 時要排 2–3 小時）'},
+    {tm:'23:00',tp:'shrine',ti:'🎆 湯島天滿宮倒數',sub:'hotel 行 5 分鐘｜0 時前後最多人，排 2–3 小時｜有屋台',bk:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
+  ],opt:'⚠️ 倒數排完隊可能 2–3 點先返 hotel，1/1 朝早東郷神社要早起',
+  pick:['御殿場 Premium Outlets','阿美橫町（藥妝 + 手信）','HARBS 上野 PARCO_ya','湯島天滿宮']},
   {iso:'2027-01-01',date:'1/1 (五) 元旦',city:'⛩️ 原宿 → 池袋 → 駒込',theme:'🎍 神社日・Sanrio 御守・Mega Tokyo',steps:[
     {tm:'08:30',tp:'shrine',ti:'東郷神社 Sanrio 御守',sub:'9:00 開專櫃，早啲去排隊｜每款限 1 個',geo:[35.6707,139.7050],ref:'東郷神社'},
     {tm:'10:00',tp:'shrine',ti:'明治神宮',sub:'人極多，睇睇就得',fx:true,geo:[35.6764,139.6993],ref:'明治神宮'},
     {tm:'10:30',tp:'shopping',ti:'（可選）HUMAN MADE / CHERMSIDE',sub:'1/1 有冇開未知，冇開就 1/5 補',fx:true,geo:[35.6661,139.7040],ref:'HUMAN MADE TOKYO'},
     {tm:'12:30',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'山手線去池袋｜Sunshine City 食午餐',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
     {tm:'15:00',tp:'shrine',ti:'駒込妙義神社',sub:'授與所 16:00 閂，唔好遲',geo:[35.7365,139.7465],ref:'駒込妙義神社'},
-    {tm:'傍晚',tp:'shrine',ti:'湯島天滿宮（Kitty 御守）',sub:'hotel 行 5 分鐘｜如果倒數已經去咗就跳過',fx:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
-  ],opt:'⚠️ 1/1 好多餐廳休息，食連鎖店 / 商場美食廣場最穩陣'},
+    {tm:'傍晚',tp:'shrine',ti:'（倒數時未買到）湯島天滿宮 Kitty 御守',sub:'hotel 行 5 分鐘',fx:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
+  ],opt:'⚠️ 1/1 好多餐廳休息，食連鎖店 / 商場美食廣場最穩陣｜晴空塔 Pokémon Center 1/1 都有開，係後備',
+  pick:['東郷神社','明治神宮','HUMAN MADE TOKYO','CHERMSIDE SANDWICH 原宿竹下通り店','Pokémon Center MEGA TOKYO','駒込妙義神社','Pokémon Center SKYTREE TOWN']},
   {iso:'2027-01-02',date:'1/2 (六)',city:'🏙️ 新宿 → 澀谷',theme:'🛍️ BEAMS 新年 sale・Shibuya Sky 日落',steps:[
     {tm:'11:00',tp:'shopping',ti:'BEAMS JAPAN 新宿',sub:'去年 1/2 開始冬季 sale',geo:[35.6906,139.7019],ref:'BEAMS JAPAN 新宿'},
     {tm:'下晝',tp:'shopping',ti:'新宿行街',sub:'伊勢丹 / LUMINE 有冇開要 check',fx:true,geo:[35.6917,139.7046],ref:'伊勢丹 新宿店'},
     {tm:'14:30',tp:'pokemon',ti:'Pokémon Center Shibuya + Nintendo TOKYO',sub:'澀谷 PARCO 6F',geo:[35.6622,139.6987],ref:'Pokémon Center Shibuya'},
     {tm:'16:00',tp:'activity',ti:'SHIBUYA SKY 日落',sub:'要預約時段',bk:false,geo:[35.6585,139.7022],ref:'SHIBUYA SKY'},
     {tm:'晚上',tp:'food',ti:'晚餐（未定）',sub:'Shabu-Zen / 新宿蟹料理 / 牛たん 荒',fx:true},
-  ],opt:'可揀：<b>HARBS LUMINE EST</b>、<b>MIYASHITA PARK</b>、<b>しゃぶ禅</b>、<b>新宿 かに月 / 蟹でら</b>'},
+  ],pick:['BEAMS JAPAN 新宿','伊勢丹 新宿店','HARBS LUMINE EST 新宿','Pokémon Center Shibuya','SHIBUYA SKY','MIYASHITA PARK','しゃぶ禅 渋谷店 Shabu-Zen','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
   {iso:'2027-01-03',date:'1/3 (日)',city:'💎 日本橋 → 東京站 → 銀座',theme:'⚡ Tokyo DX + Café・銀座名牌',steps:[
     {tm:'10:00',tp:'pokemon',ti:'Pokémon Center TOKYO DX',sub:'高島屋 1/3 初賣，會好多人',geo:[35.6810,139.7740],ref:'Pokémon Center TOKYO DX + Pokémon Café'},
     {tm:'預約時間',tp:'food',ti:'Pokémon Café',sub:'12/3 18:00 JST 開放預約',fx:true},
     {tm:'下晝',tp:'pokemon',ti:'東京站 Pokémon Store',sub:'Character Street',fx:true,geo:[35.6800,139.7685],ref:'Pokémon Store 東京站'},
     {tm:'下晝',tp:'shopping',ti:'銀座：Hermès / Chanel / 三越 / GINZA SIX',sub:'帶護照 tax-free',fx:true,geo:[35.6716,139.7637],ref:'Maison Hermès 銀座'},
     {tm:'17:00+',tp:'food',ti:'晚餐（未定）',sub:'Peter Luger（惠比壽，1/3 重開）/ 銀座蟹料理 / Chikamitsu',fx:true},
-  ],opt:'可揀：<b>十二天</b>、<b>AUXAMIS</b>、<b>HARBS 丸の內</b>、<b>銀座 Chikamitsu</b>、<b>わだつみ / 蟹しき / 蟹ひで / あかつき</b>'},
+  ],pick:['Pokémon Center TOKYO DX + Pokémon Café','Pokémon Store 東京站','Maison Hermès 銀座','CHANEL 銀座','銀座三越 / GINZA SIX','UNIQLO TOKYO / 銀座','すき焼き十二天 丸の内','AUXAMIS TOKYO','HARBS 丸の內大廈','銀座 ちかみつ Chikamitsu','Peter Luger Steak House Tokyo','銀座 個室 蟹料理 わだつみ','銀座 個室 蟹しき','東京 京橋 蟹ひで','銀座 蟹 あかつき']},
   {iso:'2027-01-04',date:'1/4 (一)',city:'⚡ 新宿 → 讀賣樂園',theme:'⚡ LOCUST・PokéPark KANTO',steps:[
     {tm:'11:00',tp:'shopping',ti:'LOCUST＋ 新宿丸井本館 7F',sub:'去年 1/4 重開',geo:[35.6915,139.7055],ref:'LOCUST＋ 新宿丸井本館 7F'},
     {tm:'13:30',tp:'transport',ti:'新宿 → 京王よみうりランド',sub:'京王線約 25–35 分鐘（可能要喺調布轉車）+ 吊車 10 分鐘｜14:15 前到吊車站'},
     {tm:'15:00',tp:'pokemon',ti:'PokéPark KANTO · Pokémon Forest',sub:'入場時段內要入｜行 60–90 分鐘，後半段天開始黑',bk:true,geo:[35.6255,139.5175],ref:'PokéPark KANTO（讀賣樂園）'},
     {tm:'17:00',tp:'pokemon',ti:'Sedge Town',sub:'Pokémon Center、表演、食嘢｜19:00 閂',geo:[35.6255,139.5175]},
     {tm:'晚上',tp:'food',ti:'返新宿食晚餐',sub:'牛たん 荒 新宿西口（即日訂到）',fx:true,geo:[35.6928,139.6986],ref:'牛たん 荒 新宿西口店'},
-  ],opt:'⚠️ 星期一休：ノ音、育てるタオル'},
+  ],opt:'⚠️ 星期一休：ノ音、育てるタオル',
+  pick:['LOCUST＋ 新宿丸井本館 7F','PokéPark KANTO（讀賣樂園）','伊勢丹 新宿店','HARBS LUMINE EST 新宿','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
   {iso:'2027-01-05',date:'1/5 (二)',city:'💍 原宿 → 表參道 → 惠比壽',theme:'💍 情侶 Ring・表參道 shopping',steps:[
     {tm:'11:00',tp:'activity',ti:'情侶 Ring workshop',sub:'AIGIS（約 2 小時）或 glänta（約 1 小時）',fx:true,geo:[35.6690,139.7045],ref:'AIGIS 表參道店（情侶 Ring）'},
     {tm:'午餐',tp:'food',ti:'Menchirashi / CHERMSIDE',sub:'兩間都要排隊',fx:true,geo:[35.6665,139.7045],ref:'麺散 MENCHIRASHI'},
     {tm:'下晝',tp:'shopping',ti:'育てるタオル / HUMAN MADE / 表參道行街',sub:'',fx:true,geo:[35.6680,139.7120],ref:'育てるタオル 表參道 Showroom'},
     {tm:'晚上',tp:'food',ti:'惠比壽晚餐',sub:'Yoroniku（1/5 起先開）/ Sushi Ebisu Hana / Peter Luger',fx:true,geo:[35.6475,139.7090],ref:'スシエビスHana 恵比寿本店'},
     {tm:'夜',tp:'food',ti:'（可選）Tokyo Confidential bar',sub:'麻布十番',fx:true,geo:[35.6555,139.7365],ref:'TOKYO CONFIDENTIAL（Bar）'},
-  ],opt:'晚餐可揀：<b>Yoroniku</b>、<b>Hana</b>、<b>kumasan</b>、<b>ノ音</b>、<b>小野木</b>、<b>USHIGORO S.</b>'},
+  ],pick:['AIGIS 表參道店（情侶 Ring）','glänta 表參道店（情侶 Ring）','麺散 MENCHIRASHI','CHERMSIDE SANDWICH 原宿竹下通り店','育てるタオル 表參道 Showroom','HUMAN MADE TOKYO','スシエビスHana 恵比寿本店','えびす よろにく Yoroniku','Peter Luger Steak House Tokyo','麻布 kumasan','焼肉割烹 ノ音 No-Oto','広尾小野木 Hiroo Onogi','USHIGORO S.（西麻布）','TOKYO CONFIDENTIAL（Bar）']},
   {iso:'2027-01-06',date:'1/6 (三)',city:'🏮 晴空塔 → 淺草 → 上野 → 成田',theme:'🛫 最後一日・手信',steps:[
     {tm:'09:30',tp:'hotel',ti:'Check-out，寄存行李',sub:'',geo:HOTEL},
     {tm:'10:00',tp:'pokemon',ti:'Pokémon Center SKYTREE TOWN',sub:'東京ソラマチ 4F',geo:[35.7101,139.8107],ref:'Pokémon Center SKYTREE TOWN'},
@@ -506,7 +511,7 @@ const ITIN=[
     {tm:'17:00',tp:'hotel',ti:'攞行李 → 京成上野站',sub:'行 5 分鐘',geo:HOTEL},
     {tm:'17:30',tp:'transport',ti:'Skyliner → 成田',sub:'約 41 分鐘｜窗口 / 售票機買飛'},
     {tm:'20:55',tp:'transport',ti:'UO693 起飛',sub:'NRT → HKG',bk:true},
-  ],opt:'可揀：<b>HARBS 上野</b>、<b>牛たん日和 淺草橋</b>'},
+  ],pick:['Pokémon Center SKYTREE TOWN','淺草寺','江戸肉割烹 さゝや 淺草','牛たん日和 淺草橋','阿美橫町（藥妝 + 手信）','HARBS 上野 PARCO_ya']},
 ];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -526,6 +531,7 @@ function togV(n){const s=getV();s[n]=!s[n];lss(P+'v',s);refreshAfterState(n)}
 function togW(n){const s=getW();s[n]=!s[n];lss(P+'w',s);refreshAfterState(n)}
 function refreshAfterState(name){
   if(D[curPage])renderArea(curPage);
+  if(curPage==='itin')renderItin();
   refreshMarker(name);
   if(sheetName===name)openSheet(name,false);
 }
@@ -743,7 +749,7 @@ function renderToday(){
     el.innerHTML=`<div class="tdy"><div class="th">📍 今日 · DAY ${di+1} · ${d.date}</div><div class="tt">${d.theme}</div>
       ${nx?`<div class="nx">⏭️ 下一站：<b>${nx.tm} ${nx.ti}</b>${nx.sub?'<br>'+nx.sub:''}</div>`:'<div class="nx">✅ 今日全部搞掂！</div>'}
       ${WX[today]?`<div class="wx">今日天氣：${wxStr(today)}</div>`:''}
-      <div class="ca"><button class="ab" data-goto="itin">📅 今日行程</button>
+      <div class="ca"><button class="ab" data-goto="itin" data-day="${di}">📅 今日行程</button>
       ${d.steps.some(s=>s.geo)?`<button class="ab mp" data-route="${di}">🗺️ 今日動線</button>`:''}</div></div>`;
   }else{
     el.innerHTML=`<div class="tdy"><div class="th">📒 RECORD</div><div class="tt">旅程完結 — 留底做回憶 ✨</div></div>`;
@@ -782,10 +788,20 @@ function closeSheet(){sheetName=null;document.getElementById('sheet').classList.
 // ITINERARY / TODO / LUGGAGE render
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const SI={transport:'✈️',food:'🍣',activity:'🎯',hotel:'🏨',shopping:'🛍️',shrine:'⛩️',pokemon:'⚡'};
+// 行程頁：一次睇一日（日子 tab）＝ 固定行程 timeline ＋「呢日附近可以揀」選項 card
+let curDay=Math.max(0,ITIN.findIndex(d=>d.iso===fmtD(new Date())));
+let optCat='all';
 function renderItin(){
   const el=document.getElementById('itin-content');if(!el)return;
   stepDone=lsg(P+'step');
-  el.innerHTML=ITIN.map((d,di)=>`<div class="dcard">
+  document.getElementById('itin-days').innerHTML=ITIN.map((d,i)=>`<button class="ftab day${i===curDay?' on':''}" data-iday="${i}">${d.date.split(' ')[0]}</button>`).join('');
+  const d=ITIN[curDay],di=curDay;
+  const picks=(d.pick||[]).map(n=>findSpot(n)).filter(Boolean).map(s=>s.it);
+  const cats=[...new Set(picks.map(it=>has(it,'crab')?'crab':it[5]))];
+  if(optCat!=='all'&&!cats.includes(optCat))optCat='all';
+  const shown=sortItems(picks.filter(it=>optCat==='all'||(optCat==='crab'?has(it,'crab'):it[5]===optCat&&!has(it,'crab'))));
+  const w=getW();
+  el.innerHTML=`<div class="dcard">
     <div class="dhd"><div><div class="ddate">${d.date}</div><div class="dtheme">${d.theme}</div><div class="dcity">${d.city}</div>
     ${WX[d.iso]?`<div class="wxh">${wxStr(d.iso)}</div>`:''}</div>
     ${d.steps.some(s=>s.geo)?`<button class="droute" data-route="${di}">🗺️ 動線</button>`:''}</div>
@@ -798,8 +814,11 @@ function renderItin(){
         ${s.sub?`<div class="ssub">${s.sub}</div>`:''}
         ${s.bk?'<span class="sbk">已確認</span>':''}${s.fx?'<span class="sfx">⚡ 彈性安排</span>':''}</div>
       </div>`;}).join('')}</div>
-    ${d.opt?`<div class="dopt">💡 ${d.opt}</div>`:''}
-  </div>`).join('');
+    ${d.opt?`<div class="dopt">${d.opt}</div>`:''}
+  </div>
+  ${picks.length?`<div class="opth">💡 呢日附近可以揀 <small>${picks.filter(it=>w[it[0]]).length} 個 ❤️</small></div>
+  <div class="ftabs" style="padding:0 0 8px">${['all',...cats].map(c=>`<button class="ftab${c===optCat?' on':''}" data-ocat="${c}">${c==='all'?'全部 '+picks.length:c==='crab'?'🦀 蟹料理':CAT_LABEL[c]}</button>`).join('')}</div>
+  <div style="display:flex;flex-direction:column;gap:9px">${shown.map(it=>`<div class="card${getV()[it[0]]?' vs':''}${w[it[0]]?' wn':''}">${cardHTML(it,false)}</div>`).join('')}</div>`:''}`;
 }
 function renderTodo(){
   const el=document.getElementById('todo-content');if(!el)return;
@@ -843,7 +862,11 @@ function goto(p){
 }
 
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-goto]');if(g){goto(g.dataset.goto);return;}
+  const g=e.target.closest('[data-goto]');if(g){if(g.dataset.day)curDay=+g.dataset.day;goto(g.dataset.goto);return;}
+  const idy=e.target.closest('.ftab[data-iday]');
+  if(idy){curDay=+idy.dataset.iday;optCat='all';renderItin();window.scrollTo(0,0);return;}
+  const oc=e.target.closest('.ftab[data-ocat]');
+  if(oc){optCat=oc.dataset.ocat;renderItin();return;}
   const ft=e.target.closest('.ftab[data-area]');
   if(ft){
     const a=ft.dataset.area,c=ft.dataset.cat,s=curCats[a];

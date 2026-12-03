@@ -410,7 +410,7 @@ ebisu:[
 ],
 shinjuku:[
   ['Pokémon Center MEGA TOKYO','池袋 Sunshine City Alpa 2F','池袋站行 10 分鐘',
-   '⚡ 東京最大間 Pokémon Center｜📍 店舖限定 pin｜去年 1/1 有開（11:00–19:00），今年臨去前 check','mustgo ny','pokemon',35.7290,139.7193,''],
+   '⚡ 東京最大間 Pokémon Center｜📍 店舖限定 pin｜排咗 12/31 去（去年 12/31 10:00–18:00），今年臨去前 check','mustgo ny','pokemon',35.7290,139.7193,''],
   ['駒込妙義神社','豊島区駒込3-16-16','駒込站行 5 分鐘（山手線）',
    '⛩️ 勝負之神，IG 最紅係「勝守」同黑貓御守，御朱印每月唔同｜授與所：12/31 9–16 時；1/1 0–1 時 + 8–16 時；1/2 起 9–16 時','igreel ny','shrine',35.7365,139.7465,'https://myogi.tokyo/juyohin'],
   ['BEAMS JAPAN 新宿','新宿区新宿3-32-6','新宿三丁目站 / 新宿站東口',
@@ -522,7 +522,7 @@ ueno:[
 ],
 day:[
   ['御殿場 Premium Outlets','静岡県御殿場市深沢1312','東京站八重洲 / 新宿 Busta 搭高速巴士約 1 小時 40 分鐘',
-   '🗻 天晴可以望到富士山（朝早機會最大）｜冇 Chanel / Hermès，但有好多歐洲名牌同運動牌子｜12/31 巴士好多人，要預早訂座','mustgo book','shopping',35.3069,138.9660,'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'],
+   '🗻 排咗 1/1 初賣去｜去年 1/1 9:00–20:00，福袋 + NEW YEAR SALE｜天晴可以望到富士山｜冇 Chanel / Hermès，但有好多歐洲名牌同運動牌子｜元旦巴士好多人，要預早訂座','mustgo book','shopping',35.3069,138.9660,'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'],
   ['PokéPark KANTO（讀賣樂園）','稲城市 よみうりランド内','新宿 → 京王線 → 京王よみうりランド站 → Sky Shuttle 吊車約 10 分鐘',
    '⚡ 已買 15:00 Pokémon Forest｜Forest 係約 500m 單程步道（約 110 級樓梯），行 60–90 分鐘，入場時段內要入，唔可以再入｜Sedge Town 有 Pokémon Center、表演、機動遊戲同食物｜1 月營業 11:00–19:00','mustgo','pokemon',35.6255,139.5175,''],
   ['豐洲市場 壽司大','江東区豊洲6-5-1 水産仲卸棟 3F','百合海鷗線 市場前站行 3 分鐘',
@@ -551,7 +551,7 @@ const TODO=[
     {id:'conf',t:'Tokyo Confidential（bar）',dl:'12 月中前',n:'',lk:'https://www.tablecheck.com/en/tokyoconfidentialbar'},
     {id:'ushi',t:'USHIGORO S.',dl:'12 月中前',n:'',lk:'https://www.tablecheck.com/en/ushigoro-s'},
     {id:'sky',t:'Shibuya Sky 日落時段（1/2）',dl:'約 12/5 或 12/19',n:'開賣日期講法唔一（早 28 或 14 日），上官網 check',lk:'https://www.shibuya-scramble-square.com/sky/'},
-    {id:'bus',t:'12/31 東京站 → 御殿場高速巴士',dl:'盡早',n:'除夕好多人｜回程都一齊訂',lk:'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'},
+    {id:'bus',t:'1/1 東京站 → 御殿場高速巴士',dl:'盡早',n:'元旦初賣好多人｜回程都一齊訂',lk:'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'},
   ]},
   {g:'🟢 遲啲 / 揀咗先訂',items:[
     {id:'ring',t:'情侶 Ring（AIGIS 或 glänta）',dl:'揀咗就訂',n:'新年休息，建議 1/5',lk:'https://aigis-ring.com/pair-ring/'},
@@ -585,23 +585,25 @@ const LUGGAGE={
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const HOTEL=[35.7090,139.7713];
 const ITIN=[
-  {iso:'2026-12-31',date:'12/31 (四)',city:'✈️→🗻 羽田→御殿場',theme:'🛬 抵達・御殿場 Outlets・倒數',steps:[
+  {iso:'2026-12-31',date:'12/31 (四)',city:'⛩️ 羽田 → 神田 → 駒込 → 池袋',theme:'🛬 抵達・神社・Mega Tokyo・倒數',steps:[
     {tm:'清晨',tp:'transport',ti:'抵達羽田 HND',sub:'UO624｜京急直通都營淺草線 / 單軌 + JR 去上野，約 45 分鐘'},
     {tm:'早上',tp:'hotel',ti:'&Here TOKYO UENO 寄存行李',sub:'未 check-in 先寄存',geo:HOTEL},
-    {tm:'早上',tp:'transport',ti:'上野 → 東京站八重洲，搭高速巴士',sub:'約 1 小時 40 分鐘｜要預早訂座'},
-    {tm:'中午–下晝',tp:'shopping',ti:'御殿場 Premium Outlets',sub:'天晴望富士山｜回程巴士建議 17:00 前',fx:true,geo:[35.3069,138.9660],ref:'御殿場 Premium Outlets'},
-    {tm:'晚上',tp:'food',ti:'返上野食晚餐',sub:'見「上野」頁',fx:true},
-    {tm:'23:00',tp:'shrine',ti:'🎆 湯島天滿宮倒數',sub:'hotel 行 5 分鐘｜0 時前後最多人，排 2–3 小時｜有屋台',bk:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
-  ],opt:'⚠️ 倒數排完隊可能 2–3 點先返 hotel，1/1 朝早東郷神社要早起',
-  pick:['御殿場 Premium Outlets','阿美橫町（藥妝 + 手信）','一頭買焼肉 玄 浅草本店','HARBS 上野 PARCO_ya','湯島天滿宮']},
-  {iso:'2027-01-01',date:'1/1 (五) 元旦',city:'⛩️ 神田 → 駒込 → 池袋',theme:'🎍 神社日・妙義神社・Mega Tokyo',steps:[
-    {tm:'08:30',tp:'shrine',ti:'神田明神',sub:'hotel 行約 20 分鐘｜朝早人少，10 點後極多',geo:[35.7020,139.7680],ref:'神田明神'},
-    {tm:'10:30',tp:'shrine',ti:'駒込妙義神社',sub:'勝守、黑貓御守｜授與所 1/1 8:00–16:00',geo:[35.7365,139.7465],ref:'駒込妙義神社'},
-    {tm:'12:00',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'山手線去池袋｜去年 1/1 11:00–19:00｜Sunshine City 食午餐',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
+    {tm:'09:00',tp:'shrine',ti:'神田明神',sub:'hotel 行約 20 分鐘｜大晦日日間未算多人',geo:[35.7020,139.7680],ref:'神田明神'},
+    {tm:'10:30',tp:'shrine',ti:'駒込妙義神社',sub:'勝守、黑貓御守｜授與所 12/31 9:00–16:00',geo:[35.7365,139.7465],ref:'駒込妙義神社'},
+    {tm:'12:00',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'山手線去池袋｜去年 12/31 10:00–18:00｜Sunshine City 食午餐',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
     {tm:'下晝',tp:'shopping',ti:'（可選）#Workman Girl 池袋',sub:'同 Mega Tokyo 同一個商場',fx:true,geo:[35.7290,139.7190],ref:'#Workman Girl 池袋'},
-    {tm:'傍晚',tp:'shrine',ti:'（倒數時未買到）湯島天滿宮 Kitty 御守',sub:'hotel 行 5 分鐘',fx:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
-  ],opt:'⚠️ 1/1 好多餐廳休息，食連鎖店 / 商場美食廣場最穩陣｜晴空塔 Pokémon Center 1/1 都有開，係後備',
-  pick:['神田明神','駒込妙義神社','Pokémon Center MEGA TOKYO','#Workman Girl 池袋','鶏の穴','湯島天滿宮','Pokémon Center SKYTREE TOWN']},
+    {tm:'15:00',tp:'hotel',ti:'返 hotel check-in，瞓一陣',sub:'紅眼機 + 夜晚倒數，要叉電',fx:true,geo:HOTEL},
+    {tm:'晚上',tp:'food',ti:'上野 / 淺草食晚餐',sub:'燒肉玄全年無休｜阿美橫町',fx:true},
+    {tm:'23:00',tp:'shrine',ti:'🎆 湯島天滿宮倒數',sub:'hotel 行 5 分鐘｜0 時前後最多人，排 2–3 小時｜有屋台',bk:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
+  ],opt:'⚠️ 12/31 好多店提早閂門｜倒數排完隊可能 2–3 點先返 hotel，1/1 唔使早起',
+  pick:['神田明神','駒込妙義神社','Pokémon Center MEGA TOKYO','#Workman Girl 池袋','鶏の穴','阿美橫町（藥妝 + 手信）','一頭買焼肉 玄 浅草本店','HARBS 上野 PARCO_ya','湯島天滿宮']},
+  {iso:'2027-01-01',date:'1/1 (五) 元旦',city:'🗻 上野 → 御殿場',theme:'🎍 御殿場 Outlets 初賣',steps:[
+    {tm:'09:30',tp:'transport',ti:'上野 → 東京站八重洲，搭高速巴士',sub:'約 1 小時 40 分鐘｜元旦班次要預早訂座'},
+    {tm:'11:30',tp:'shopping',ti:'御殿場 Premium Outlets 初賣',sub:'去年 1/1 9:00–20:00｜福袋 + NEW YEAR SALE｜天晴望富士山',geo:[35.3069,138.9660],ref:'御殿場 Premium Outlets'},
+    {tm:'17:00',tp:'transport',ti:'回程巴士',sub:'初賣日東名高速可能塞車，預鬆時間'},
+    {tm:'晚上',tp:'food',ti:'返上野 / 淺草食晚餐',sub:'1/1 東京好多餐廳休息，燒肉玄全年無休',fx:true},
+  ],opt:'⚠️ 初賣日好多人，熱門福袋朝早已經排長龍；倒數完晏啲起身，唔使搶頭位',
+  pick:['御殿場 Premium Outlets','一頭買焼肉 玄 浅草本店']},
   {iso:'2027-01-02',date:'1/2 (六)',city:'🏙️ 新宿 → 澀谷',theme:'🛍️ BEAMS 新年 sale・Shibuya Sky 日落',steps:[
     {tm:'11:00',tp:'shopping',ti:'BEAMS JAPAN 新宿',sub:'去年 1/2 開始冬季 sale',geo:[35.6906,139.7019],ref:'BEAMS JAPAN 新宿'},
     {tm:'下晝',tp:'shopping',ti:'新宿行街',sub:'伊勢丹 / LUMINE 有冇開要 check',fx:true,geo:[35.6917,139.7046],ref:'伊勢丹 新宿店'},
@@ -645,7 +647,7 @@ const ITIN=[
   ],pick:['Pokémon Center SKYTREE TOWN','淺草寺','神田明神','CU（淺草）','江戸肉割烹 さゝや 淺草','一頭買焼肉 玄 浅草本店','牛たん日和 淺草橋','焼肉一心たん助 上野本店（牛舌放題）','阿美橫町（藥妝 + 手信）','HARBS 上野 PARCO_ya','炭焼 TORI8','豐洲市場 壽司大']},
 ];
 
-const CREDITS=[{"f":"hero","t":"Tokyo Tower, Minato City.jpg","by":"David Kernan","lic":"CC BY 4.0","lu":"https://creativecommons.org/licenses/by/4.0","p":"https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg"},{"f":"d1231","t":"Gotemba premium outlets1.jpg","by":"","lic":"CC BY-SA 3.0","lu":"https://creativecommons.org/licenses/by-sa/3.0","p":"https://commons.wikimedia.org/wiki/File:Gotemba_premium_outlets1.jpg"},{"f":"d0101","t":"Kanda Myojin Zuishin-mon 3.jpg","by":"Zairon","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Kanda_Myojin_Zuishin-mon_3.jpg"},{"f":"d0102","t":"Tokyo Shibuya Scramble Crossing 2018-10-09.jpg","by":"Benh LIEU SONG (Flickr)","lic":"CC BY-SA 2.0","lu":"https://creativecommons.org/licenses/by-sa/2.0","p":"https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"},{"f":"d0103","t":"Ginza 4-Chome Crossing 2021-04-28.jpg","by":"Asanagi","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Ginza_4-Chome_Crossing_2021-04-28.jpg"},{"f":"d0104","t":"Yomiuriland-20100411.jpg","by":"Rsa","lic":"CC BY-SA 3.0","lu":"http://creativecommons.org/licenses/by-sa/3.0/","p":"https://commons.wikimedia.org/wiki/File:Yomiuriland-20100411.jpg"},{"f":"d0105","t":"Meiji-jingu Torii 1.jpg","by":"Zairon","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Meiji-jingu_Torii_1.jpg"},{"f":"d0106","t":"Kaminarimon Gate of Sensoji Temple.JPG","by":"そらみみ (Soramimi)","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Kaminarimon_Gate_of_Sensoji_Temple.JPG"},{"f":"a-harajuku","t":"Marion Crêpes in Harajuku Takeshita.jpg","by":"Syced","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Marion_Cr%C3%AApes_in_Harajuku_Takeshita.jpg"},{"f":"a-ebisu","t":"Illuminations in Ebisu Garden Place 2.jpg","by":"Syced","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Illuminations_in_Ebisu_Garden_Place_2.jpg"},{"f":"a-shinjuku","t":"Buildings with colorful neon street signs at blue hour, Shinjuku, Tokyo.jpg","by":"Basile Morin","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Buildings_with_colorful_neon_street_signs_at_blue_hour,_Shinjuku,_Tokyo.jpg"},{"f":"a-ginza","t":"Illuminated street corner at blue hour - facade of the building Fujiya in Ginza Chuo-ku Tokyo Japan.jpg","by":"Basile Morin","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Illuminated_street_corner_at_blue_hour_-_facade_of_the_building_Fujiya_in_Ginza_Chuo-ku_Tokyo_Japan.jpg"},{"f":"a-ueno","t":"Ameyoko Shopping Streets, Ueno (53416667926).jpg","by":"Stephen Kelly from San Francisco, CA, USA","lic":"CC BY 2.0","lu":"https://creativecommons.org/licenses/by/2.0","p":"https://commons.wikimedia.org/wiki/File:Ameyoko_Shopping_Streets,_Ueno_(53416667926).jpg"},{"f":"a-day","t":"Mount Fuji from Lake Yamanaka.JPG","by":"Alpsdake","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka.JPG"}];
+const CREDITS=[{"f":"hero","t":"Tokyo Tower, Minato City.jpg","by":"David Kernan","lic":"CC BY 4.0","lu":"https://creativecommons.org/licenses/by/4.0","p":"https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg"},{"f":"d0101","t":"Gotemba premium outlets1.jpg","by":"","lic":"CC BY-SA 3.0","lu":"https://creativecommons.org/licenses/by-sa/3.0","p":"https://commons.wikimedia.org/wiki/File:Gotemba_premium_outlets1.jpg"},{"f":"d1231","t":"Kanda Myojin Zuishin-mon 3.jpg","by":"Zairon","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Kanda_Myojin_Zuishin-mon_3.jpg"},{"f":"d0102","t":"Tokyo Shibuya Scramble Crossing 2018-10-09.jpg","by":"Benh LIEU SONG (Flickr)","lic":"CC BY-SA 2.0","lu":"https://creativecommons.org/licenses/by-sa/2.0","p":"https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"},{"f":"d0103","t":"Ginza 4-Chome Crossing 2021-04-28.jpg","by":"Asanagi","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Ginza_4-Chome_Crossing_2021-04-28.jpg"},{"f":"d0104","t":"Yomiuriland-20100411.jpg","by":"Rsa","lic":"CC BY-SA 3.0","lu":"http://creativecommons.org/licenses/by-sa/3.0/","p":"https://commons.wikimedia.org/wiki/File:Yomiuriland-20100411.jpg"},{"f":"d0105","t":"Meiji-jingu Torii 1.jpg","by":"Zairon","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Meiji-jingu_Torii_1.jpg"},{"f":"d0106","t":"Kaminarimon Gate of Sensoji Temple.JPG","by":"そらみみ (Soramimi)","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Kaminarimon_Gate_of_Sensoji_Temple.JPG"},{"f":"a-harajuku","t":"Marion Crêpes in Harajuku Takeshita.jpg","by":"Syced","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Marion_Cr%C3%AApes_in_Harajuku_Takeshita.jpg"},{"f":"a-ebisu","t":"Illuminations in Ebisu Garden Place 2.jpg","by":"Syced","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Illuminations_in_Ebisu_Garden_Place_2.jpg"},{"f":"a-shinjuku","t":"Buildings with colorful neon street signs at blue hour, Shinjuku, Tokyo.jpg","by":"Basile Morin","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Buildings_with_colorful_neon_street_signs_at_blue_hour,_Shinjuku,_Tokyo.jpg"},{"f":"a-ginza","t":"Illuminated street corner at blue hour - facade of the building Fujiya in Ginza Chuo-ku Tokyo Japan.jpg","by":"Basile Morin","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Illuminated_street_corner_at_blue_hour_-_facade_of_the_building_Fujiya_in_Ginza_Chuo-ku_Tokyo_Japan.jpg"},{"f":"a-ueno","t":"Ameyoko Shopping Streets, Ueno (53416667926).jpg","by":"Stephen Kelly from San Francisco, CA, USA","lic":"CC BY 2.0","lu":"https://creativecommons.org/licenses/by/2.0","p":"https://commons.wikimedia.org/wiki/File:Ameyoko_Shopping_Streets,_Ueno_(53416667926).jpg"},{"f":"a-day","t":"Mount Fuji from Lake Yamanaka.JPG","by":"Alpsdake","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka.JPG"}];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 顯示 helper：資料入面嘅 emoji 一律喺顯示時剔走，用 icon / 色點代替

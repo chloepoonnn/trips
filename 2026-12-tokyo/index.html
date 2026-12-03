@@ -789,7 +789,7 @@ function renderItin(){
 function buildAreaPages(){
   document.getElementById('area-pages').innerHTML=AREAS.map(a=>`<div id="page-${a.k}" class="page">
     <div class="top bar"><button class="back" data-goto="home" aria-label="返回">${ic('back')}</button><h1>${esc(a.name)}</h1></div>
-    <div class="acover ph" ${bg('a-'+a.k)}>${D[a.k].length} 個地方 · ${esc(a.desc)}</div>
+    <div class="acover ph" ${bg('a-'+a.k)}><span>${D[a.k].length} 個地方 · ${esc(a.desc)}</span></div>
     <div style="height:10px"></div><div class="amap" id="map-${a.k}"></div>
     <label class="search">${ic('search')}<input id="si-${a.k}" type="search" enterkeyhint="search" placeholder="搜尋店名或內容"></label>
     <div class="chips" id="tabs-${a.k}"></div>

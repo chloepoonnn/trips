@@ -176,6 +176,44 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
 .ntab svg{width:24px;height:24px}
 .ntab.active{color:var(--ac)}
 
+/* ── 相片 hero（首頁倒數 / 行程封面 / 地區封面）── */
+.ph{position:relative;overflow:hidden;background:#2A2629 center/cover no-repeat;color:#fff}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62))}
+.ph>*{position:relative;z-index:1}
+.hero.ph{min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.hero.ph .k,.hero.ph .nx .m{color:rgba(255,255,255,.82)}
+.hero.ph .btn{background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero.ph .btn.pri{background:#fff;color:var(--ac)}
+.cover{height:190px;margin:4px 16px 0;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.cover .no{font-size:12px;font-weight:600;letter-spacing:1.5px;opacity:.85}
+.cover h2{font-size:23px;font-weight:700;line-height:1.25;letter-spacing:-.3px;margin-top:4px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.acover{height:120px;margin:12px 16px 0;border-radius:var(--r);display:flex;align-items:flex-end;padding:12px 14px;font-size:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.acover::after{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.72))}
+.cred{font-size:11px;color:var(--mt);margin:6px 20px 0;text-align:right}
+.cred a{text-decoration:underline}
+
+/* ── 車票 ── */
+.tickets{display:flex;flex-direction:column;gap:10px}
+.ticket{display:flex;background:var(--sf);border-radius:14px;position:relative;min-height:96px;transition:transform 120ms var(--ease)}
+.ticket:active{transform:scale(.98)}
+.ticket .stub{width:92px;flex-shrink:0;border-radius:14px 0 0 14px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 11px}
+.ticket .stub b{font-size:22px;font-weight:700;letter-spacing:-.5px;line-height:1;font-variant-numeric:tabular-nums}
+.ticket .stub span{font-size:12px;font-weight:600;margin-top:3px;opacity:.9}
+.ticket .body{flex:1;min-width:0;padding:11px 14px 11px 18px;border-left:2px dashed var(--ln);position:relative}
+.ticket::before,.ticket::after{content:'';position:absolute;left:84px;width:16px;height:16px;border-radius:50%;background:var(--bg);z-index:2}
+.ticket::before{top:-8px}.ticket::after{bottom:-8px}
+.tk-no{font-size:11px;font-weight:600;letter-spacing:1.4px;color:var(--mt)}
+.route{display:flex;align-items:center;gap:6px;margin-top:4px;min-width:0}
+.route .st{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%}
+.route .ln{flex:1;min-width:18px;height:2px;background:repeating-linear-gradient(90deg,var(--tx) 0 6px,transparent 6px 10px);position:relative;opacity:.55}
+.route .ln::after{content:'';position:absolute;right:-1px;top:-3px;border-left:6px solid var(--tx);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.tk-th{font-size:13px;color:var(--mt);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip{margin:10px 16px 0;background:var(--sf);border-radius:14px;padding:12px 16px}
+.strip .lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:1.4px;color:var(--mt)}
+.strip .route .st{font-size:19px;max-width:45%}
+.strip .via{font-size:13px;color:var(--mt);margin-top:4px}
+.thumb{width:52px;height:52px;border-radius:10px;flex-shrink:0;background:#ddd center/cover no-repeat}
+
 .empty{text-align:center;color:var(--mt);padding:28px 16px;font-size:14px}
 @media (hover:hover) and (pointer:fine){.row:hover{background:#FAF9F7}.chip:hover{border-color:#CFCAC4}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important}}
@@ -187,7 +225,7 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
 <div id="page-home" class="page active">
   <div class="top"><h1>東京</h1><div class="sub">12/31（四）– 1/6（三）· 上野 &amp;Here</div></div>
   <div id="today-card"></div>
-  <div class="sec"><h2>7 日行程</h2><div class="box" id="home-days"></div></div>
+  <div class="sec"><h2>7 日行程</h2><div class="tickets" id="home-days"></div></div>
   <div class="sec"><h2>按地區睇</h2><div class="box" id="home-areas"></div></div>
   <div class="sec"><h2>旅程資料</h2>
     <details class="info"><summary>航班<svg class="i"><use href="#i-chev"/></svg></summary><div class="kv">
@@ -214,6 +252,7 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
       <div><span>入境處熱線</span><span>+852 1868</span></div>
       <div><span>匯率</span><span id="fxrate">¥1000 ≈ HK$50<small>開網自動更新</small></span></div>
     </div></details>
+    <details class="info"><summary>相片來源<svg class="i"><use href="#i-chev"/></svg></summary><div class="kv" id="credits"></div></details>
   </div>
 </div>
 
@@ -322,6 +361,8 @@ harajuku:[
    '同層有 Nintendo TOKYO｜新年營業時間跟 PARCO，臨去前 check','ny','pokemon',35.6622,139.6987,''],
   ['しゃぶ禅 渋谷店 Shabu-Zen','渋谷区神山町10-8 B1F','神泉站 / 澀谷站行 10 分鐘',
    '和牛涮涮鍋 / 壽喜燒放題｜¥6–8k｜17:00–23:00｜網上訂易','igreel book','food',35.6618,139.6943,'https://www.shabuzen.jp/shibuya/'],
+  ['SHIBUYA109 渋谷','渋谷区道玄坂2-29-1','澀谷站行 3 分鐘',
+   '👗 日系女裝商場，10 樓都係平價潮流｜約 10:00–21:00｜新年初賣（福袋）日子要 check 官網','igreel ny','shopping',35.6595,139.6987,'https://www.shibuya109.jp/'],
   ['MIYASHITA PARK','渋谷区神宮前6-20-10','澀谷站行 3 分鐘',
    '天台公園 + 商場，有 luxury 同潮牌，去 Shibuya Sky 前後順路行','','shopping',35.6617,139.7020,''],
   ['Hakki Matcha','渋谷区神宮前1-21-10','原宿站 / 明治神宮前站',
@@ -378,6 +419,8 @@ shinjuku:[
    '名牌全新貨折扣店（唔係 outlet / 二手），最多約 9 折 off｜新宿店只賣 luxury 品牌｜⚠️ 去年 1/4 先重開，所以排咗 1/4 朝','igreel ny','shopping',35.6915,139.7055,''],
   ['伊勢丹 新宿店','新宿区新宿3-14-1','新宿三丁目站直達',
    '👜 名牌、化妝品集中｜Chanel / Hermès 櫃位要上官網 check｜百貨公司新年通常 1/2 或 1/3 先開','ny','shopping',35.6917,139.7046,''],
+  ['LUMINE EST 新宿','新宿站東口直結','新宿站直達',
+   '👗 新宿站上面嘅商場，女裝、雜貨同 HARBS 都喺度｜新年初賣日子要 check 官網','igreel ny','shopping',35.6913,139.7006,''],
   ['HARBS LUMINE EST 新宿','新宿站 LUMINE EST B2F','新宿站直達',
    '🍰 水果千層蛋糕｜蛋糕 + 飲品約 ¥2–3k｜要排隊｜池袋 LUMINE / PARCO 都有','igreel','cafe',35.6913,139.7006,''],
   ['牛たん 荒 新宿西口店','新宿西口','JR 新宿站行 2 分鐘',
@@ -564,7 +607,7 @@ const ITIN=[
     {tm:'14:30',tp:'pokemon',ti:'Pokémon Center Shibuya + Nintendo TOKYO',sub:'澀谷 PARCO 6F',geo:[35.6622,139.6987],ref:'Pokémon Center Shibuya'},
     {tm:'16:00',tp:'activity',ti:'SHIBUYA SKY 日落',sub:'要預約時段',bk:false,geo:[35.6585,139.7022],ref:'SHIBUYA SKY'},
     {tm:'晚上',tp:'food',ti:'晚餐（未定）',sub:'Shabu-Zen / 新宿蟹料理 / 牛たん 荒',fx:true},
-  ],pick:['BEAMS JAPAN 新宿','伊勢丹 新宿店','HARBS LUMINE EST 新宿','Pokémon Center Shibuya','SHIBUYA SKY','MIYASHITA PARK','しゃぶ禅 渋谷店 Shabu-Zen','FREAK\'S STORE 渋谷','Matcha Passport','COVERT COFFEE ROASTERY','陽ノ鳥 Hinotori','風雲児 新宿本店','AFURI 新宿 LUMINE 1','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
+  ],pick:['BEAMS JAPAN 新宿','LUMINE EST 新宿','伊勢丹 新宿店','SHIBUYA109 渋谷','HARBS LUMINE EST 新宿','Pokémon Center Shibuya','SHIBUYA SKY','MIYASHITA PARK','しゃぶ禅 渋谷店 Shabu-Zen','FREAK\'S STORE 渋谷','Matcha Passport','COVERT COFFEE ROASTERY','陽ノ鳥 Hinotori','風雲児 新宿本店','AFURI 新宿 LUMINE 1','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
   {iso:'2027-01-03',date:'1/3 (日)',city:'💎 日本橋 → 東京站 → 銀座',theme:'⚡ Tokyo DX + Café・銀座名牌',steps:[
     {tm:'07:30',tp:'shrine',ti:'（可選）小網神社 財運',sub:'朝早排 10–20 分鐘，遲啲要 1 小時以上',fx:true,geo:[35.6830,139.7795],ref:'小網神社'},
     {tm:'10:00',tp:'pokemon',ti:'Pokémon Center TOKYO DX',sub:'高島屋 1/3 初賣，會好多人',geo:[35.6810,139.7740],ref:'Pokémon Center TOKYO DX + Pokémon Café'},
@@ -580,7 +623,7 @@ const ITIN=[
     {tm:'17:00',tp:'pokemon',ti:'Sedge Town',sub:'Pokémon Center、表演、食嘢｜19:00 閂',geo:[35.6255,139.5175]},
     {tm:'晚上',tp:'food',ti:'返新宿食晚餐',sub:'牛たん 荒 新宿西口（即日訂到）',fx:true,geo:[35.6928,139.6986],ref:'牛たん 荒 新宿西口店'},
   ],opt:'⚠️ 星期一休：ノ音、育てるタオル',
-  pick:['LOCUST＋ 新宿丸井本館 7F','PokéPark KANTO（讀賣樂園）','COVERT COFFEE ROASTERY','風雲児 新宿本店','AFURI 新宿 LUMINE 1','陽ノ鳥 Hinotori','焼肉やっちゃん 神田店','伊勢丹 新宿店','HARBS LUMINE EST 新宿','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
+  pick:['LOCUST＋ 新宿丸井本館 7F','PokéPark KANTO（讀賣樂園）','COVERT COFFEE ROASTERY','風雲児 新宿本店','AFURI 新宿 LUMINE 1','陽ノ鳥 Hinotori','焼肉やっちゃん 神田店','LUMINE EST 新宿','伊勢丹 新宿店','HARBS LUMINE EST 新宿','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
   {iso:'2027-01-05',date:'1/5 (二)',city:'💍 原宿 → 表參道 → 惠比壽',theme:'💍 情侶 Ring・表參道 shopping',steps:[
     {tm:'11:00',tp:'activity',ti:'情侶 Ring workshop',sub:'AIGIS（約 2 小時）或 glänta（約 1 小時）',fx:true,geo:[35.6690,139.7045],ref:'AIGIS 表參道店（情侶 Ring）'},
     {tm:'午餐',tp:'food',ti:'Menchirashi / CHERMSIDE',sub:'兩間都要排隊',fx:true,geo:[35.6665,139.7045],ref:'麺散 MENCHIRASHI'},
@@ -599,6 +642,7 @@ const ITIN=[
   ],pick:['Pokémon Center SKYTREE TOWN','淺草寺','神田明神','CU（淺草）','江戸肉割烹 さゝや 淺草','一頭買焼肉 玄 浅草本店','牛たん日和 淺草橋','焼肉一心たん助 上野本店（牛舌放題）','阿美橫町（藥妝 + 手信）','HARBS 上野 PARCO_ya','炭焼 TORI8','豐洲市場 壽司大']},
 ];
 
+const CREDITS=[{"f":"hero","t":"Tokyo Tower, Minato City.jpg","by":"David Kernan","lic":"CC BY 4.0","lu":"https://creativecommons.org/licenses/by/4.0","p":"https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg"},{"f":"d1231","t":"Gotemba premium outlets1.jpg","by":"","lic":"CC BY-SA 3.0","lu":"https://creativecommons.org/licenses/by-sa/3.0","p":"https://commons.wikimedia.org/wiki/File:Gotemba_premium_outlets1.jpg"},{"f":"d0101","t":"Meiji-jingu Torii 1.jpg","by":"Zairon","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Meiji-jingu_Torii_1.jpg"},{"f":"d0102","t":"Tokyo Shibuya Scramble Crossing 2018-10-09.jpg","by":"Benh LIEU SONG (Flickr)","lic":"CC BY-SA 2.0","lu":"https://creativecommons.org/licenses/by-sa/2.0","p":"https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg"},{"f":"d0103","t":"Ginza 4-Chome Crossing 2021-04-28.jpg","by":"Asanagi","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Ginza_4-Chome_Crossing_2021-04-28.jpg"},{"f":"d0104","t":"Yomiuriland-20100411.jpg","by":"Rsa","lic":"CC BY-SA 3.0","lu":"http://creativecommons.org/licenses/by-sa/3.0/","p":"https://commons.wikimedia.org/wiki/File:Yomiuriland-20100411.jpg"},{"f":"d0105","t":"Harajuku - Omotesando 01 (15555117880).jpg","by":"Joe Mabel on Flickr as Joe Mabel from Seattle, US","lic":"CC BY-SA 3.0","lu":"https://creativecommons.org/licenses/by-sa/3.0","p":"https://commons.wikimedia.org/wiki/File:Harajuku_-_Omotesando_01_(15555117880).jpg"},{"f":"d0106","t":"Kaminarimon Gate of Sensoji Temple.JPG","by":"そらみみ (Soramimi)","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Kaminarimon_Gate_of_Sensoji_Temple.JPG"},{"f":"a-harajuku","t":"Marion Crêpes in Harajuku Takeshita.jpg","by":"Syced","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Marion_Cr%C3%AApes_in_Harajuku_Takeshita.jpg"},{"f":"a-ebisu","t":"Illuminations in Ebisu Garden Place 2.jpg","by":"Syced","lic":"CC0","lu":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","p":"https://commons.wikimedia.org/wiki/File:Illuminations_in_Ebisu_Garden_Place_2.jpg"},{"f":"a-shinjuku","t":"Buildings with colorful neon street signs at blue hour, Shinjuku, Tokyo.jpg","by":"Basile Morin","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Buildings_with_colorful_neon_street_signs_at_blue_hour,_Shinjuku,_Tokyo.jpg"},{"f":"a-ginza","t":"Illuminated street corner at blue hour - facade of the building Fujiya in Ginza Chuo-ku Tokyo Japan.jpg","by":"Basile Morin","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Illuminated_street_corner_at_blue_hour_-_facade_of_the_building_Fujiya_in_Ginza_Chuo-ku_Tokyo_Japan.jpg"},{"f":"a-ueno","t":"Ameyoko Shopping Streets, Ueno (53416667926).jpg","by":"Stephen Kelly from San Francisco, CA, USA","lic":"CC BY 2.0","lu":"https://creativecommons.org/licenses/by/2.0","p":"https://commons.wikimedia.org/wiki/File:Ameyoko_Shopping_Streets,_Ueno_(53416667926).jpg"},{"f":"a-day","t":"Mount Fuji from Lake Yamanaka.JPG","by":"Alpsdake","lic":"CC BY-SA 4.0","lu":"https://creativecommons.org/licenses/by-sa/4.0","p":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Yamanaka.JPG"}];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 顯示 helper：資料入面嘅 emoji 一律喺顯示時剔走，用 icon / 色點代替
@@ -672,6 +716,16 @@ function catChips(items,cur,attr,extra=''){
 // 首頁
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const TRIP=ITIN.map(d=>d.iso);
+// 相片（img/ 入面 1200 / 480 闊 webp）同車票路線
+const dayImg=d=>'d'+d.iso.slice(5).replace('-','');
+const bg=(n,w=1200)=>`style="background-image:url('img/${n}-${w}.webp')"`;
+function stations(city){const s=clean(city).split(/\s*→\s*/).filter(Boolean);return{from:s[0]||'',to:s[s.length-1]||'',via:s.slice(1,-1)}}
+const routeHTML=r=>`<div class="route"><span class="st">${esc(r.from)}</span><span class="ln"></span><span class="st">${esc(r.to)}</span></div>`;
+const dayNo=i=>'DAY '+String(i+1).padStart(2,'0');
+function renderCredits(){
+  const lbl=f=>f==='hero'?'東京夜景':f.startsWith('a-')?(AREAS.find(a=>'a-'+a.k===f)||{}).name:md(ITIN.find(d=>dayImg(d)===f)||{date:f});
+  document.getElementById('credits').innerHTML=CREDITS.map(c=>`<div><span>${esc(lbl(c.f))}</span><span><a href="${esc(c.p)}" target="_blank">${esc(c.by||'Wikimedia Commons')}</a><small>${c.lu?`<a href="${esc(c.lu)}" target="_blank">${esc(c.lic)}</a>`:esc(c.lic)}</small></span></div>`).join('');
+}
 function fmtD(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 function renderHome(){
   const today=fmtD(new Date()),di=TRIP.indexOf(today);
@@ -680,25 +734,24 @@ function renderHome(){
     const days=Math.round((new Date(TRIP[0])-new Date(today))/864e5);
     const ck=lsg(P+'todo');
     const nx=TODO.flatMap(g=>g.items).find(x=>!ck[x.id]);
-    el.innerHTML=`<div class="hero"><div class="k">出發倒數</div><div class="big">${days}<small>日</small></div>
+    el.innerHTML=`<div class="hero ph" ${bg('hero')}><div class="k">出發倒數</div><div class="big">${days}<small>日</small></div>
       ${nx?`<div class="nx">下一件要做：<b>${esc(clean(nx.t))}</b><div class="m">${esc(clean(nx.dl))}${nx.n?' · '+esc(clean(nx.n)):''}</div></div>`:''}
       <div class="btns"><button class="btn pri" data-goto="todo">預約待辦</button><button class="btn" data-goto="itin" data-day="0">睇行程</button></div></div>`;
   }else if(di>=0){
     const d=ITIN[di],sd=lsg(P+'step');
     const ni=d.steps.findIndex((s,i)=>!sd[d.iso+'_'+i]),nx=ni>=0?d.steps[ni]:null;
-    el.innerHTML=`<div class="hero"><div class="k">今日 · 第 ${di+1} 日 · ${esc(md(d))}（${esc(wk(d))}）</div><div class="big" style="font-size:24px">${esc(clean(d.theme))}</div>
+    el.innerHTML=`<div class="hero ph" ${bg(dayImg(d))}><div class="k">今日 · 第 ${di+1} 日 · ${esc(md(d))}（${esc(wk(d))}）</div><div class="big" style="font-size:24px">${esc(clean(d.theme))}</div>
       ${nx?`<div class="nx">下一站：<b>${esc(nx.tm)} ${esc(clean(nx.ti))}</b>${nx.sub?`<div class="m">${esc(clean(nx.sub))}</div>`:''}</div>`:'<div class="nx">今日全部完成</div>'}
       ${WX[today]?`<div class="nx"><div class="m">${wxStr(today)}</div></div>`:''}
       <div class="btns"><button class="btn pri" data-goto="itin" data-day="${di}">今日行程</button><button class="btn" data-route="${di}">${ic('route')}路線</button></div></div>`;
   }else{
     el.innerHTML=`<div class="hero"><div class="k">旅程完結</div><div class="big" style="font-size:24px">留底做回憶</div></div>`;
   }
-  document.getElementById('home-days').innerHTML=ITIN.map((d,i)=>`<div class="row" data-goto="itin" data-day="${i}">
-    <div class="lead"><b>${esc(md(d))}</b>${esc(wk(d))}</div>
-    <div class="main"><div class="t">${esc(clean(d.theme))}</div><div class="d">${esc(clean(d.city))}</div></div>
-    <span class="chev">${ic('chev')}</span></div>`).join('');
+  document.getElementById('home-days').innerHTML=ITIN.map((d,i)=>`<div class="ticket" data-goto="itin" data-day="${i}">
+    <div class="stub ph" ${bg(dayImg(d),480)}><b>${esc(md(d))}</b><span>${esc(wk(d))}</span></div>
+    <div class="body"><div class="tk-no">${dayNo(i)}</div>${routeHTML(stations(d.city))}<div class="tk-th">${esc(clean(d.theme))}</div></div></div>`).join('');
   document.getElementById('home-areas').innerHTML=AREAS.map(a=>`<div class="row" data-goto="${a.k}">
-    <div class="main"><div class="t">${esc(a.name)}</div><div class="d">${D[a.k].length} 個地方 · ${esc(a.desc)}</div></div>
+    <span class="thumb" ${bg('a-'+a.k,480)}></span><div class="main"><div class="t">${esc(a.name)}</div><div class="d">${D[a.k].length} 個地方 · ${esc(a.desc)}</div></div>
     <span class="chev">${ic('chev')}</span></div>`).join('');
 }
 
@@ -713,7 +766,9 @@ function renderItin(){
   const shown=sortItems(picks.filter(it=>matchCat(it,optCat)));
   const wn=picks.filter(it=>getW()[it[0]]).length;
   document.getElementById('itin-content').innerHTML=`
-    <div class="dayhd"><h2>${esc(clean(d.theme))}</h2><div class="c">${esc(clean(d.city))}${WX[d.iso]?' · '+wxStr(d.iso):''}</div></div>
+    <div class="cover ph" ${bg(dayImg(d))}><div class="no">${dayNo(curDay)} · ${esc(md(d))}（${esc(wk(d))}）</div><h2>${esc(clean(d.theme))}</h2></div>
+    <div class="strip"><div class="lbl"><span>出發</span><span>終點</span></div>${routeHTML(stations(d.city))}
+      ${stations(d.city).via.length||WX[d.iso]?`<div class="via">${stations(d.city).via.length?'經 '+esc(stations(d.city).via.join('、')):''}${stations(d.city).via.length&&WX[d.iso]?' · ':''}${WX[d.iso]?wxStr(d.iso):''}</div>`:''}</div>
     ${d.opt?`<div class="warn">${esc(clean(d.opt))}</div>`:''}
     <div class="sec" style="margin-top:14px"><h2 style="display:flex;justify-content:space-between;align-items:center">固定行程${d.steps.some(s=>s.geo)?`<button data-route="${curDay}" style="display:flex;align-items:center;gap:4px;color:var(--ac);font-size:13px;font-weight:600">${ic('route')}睇路線</button>`:''}</h2>
     <div class="box">${d.steps.map((s,i)=>{
@@ -734,7 +789,8 @@ function renderItin(){
 function buildAreaPages(){
   document.getElementById('area-pages').innerHTML=AREAS.map(a=>`<div id="page-${a.k}" class="page">
     <div class="top bar"><button class="back" data-goto="home" aria-label="返回">${ic('back')}</button><h1>${esc(a.name)}</h1></div>
-    <div style="height:12px"></div><div class="amap" id="map-${a.k}"></div>
+    <div class="acover ph" ${bg('a-'+a.k)}>${D[a.k].length} 個地方 · ${esc(a.desc)}</div>
+    <div style="height:10px"></div><div class="amap" id="map-${a.k}"></div>
     <label class="search">${ic('search')}<input id="si-${a.k}" type="search" enterkeyhint="search" placeholder="搜尋店名或內容"></label>
     <div class="chips" id="tabs-${a.k}"></div>
     <div class="sec" style="margin-top:0"><div class="box" id="cards-${a.k}"></div></div></div>`).join('');
@@ -967,6 +1023,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 curDay=Math.max(0,TRIP.indexOf(fmtD(new Date())));
 buildAreaPages();
 renderHome();
+renderCredits();
 loadWX();loadFX();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>

@@ -526,6 +526,8 @@ ginza:[
 ueno:[
   ['湯島天滿宮','文京区湯島3-30-1','湯島站行 2 分鐘 · hotel 行 5 分鐘',
    '🎆 倒數就喺度！12/31–1/1 通宵開，大晦日晚起有屋台｜0 時到 3 時最多人，參拜要排 2–3 小時，想 0 時前參拜就 23:00 前到｜有 Hello Kitty 御守同御朱印帳（全年有）｜1/2–1/3 約 6:00–21:00','mustgo igreel ny','shrine',35.7078,139.7680,''],
+  ['上野 不忍池ボート場（天鵝船 / 踩鴨仔）','台東区上野公園 不忍池','hotel 行約 5–8 分鐘 · 京成上野站',
+   '🦢 踩天鵝船、腳踏船或者扒艇，就喺 hotel 隔籬｜9:30–17:30｜⚠️ 12/31–1/3 休息，1/4 起先有得踩｜扒艇 1 小時 ¥600（之後每 30 分鐘 ¥300），天鵝船價錢未確認｜03-3828-9502','','activity',35.7135,139.7705,'https://www.tokyo-park.or.jp/park/ueno/facility/'],
   ['淺草寺','台東区浅草2-3-1','淺草站｜上野廣小路站搭銀座線約 5 分鐘',
    '雷門、仲見世商店街｜1/1 初詣人極多，1/6 朝早去會舒服好多','ny','shrine',35.7148,139.7967,''],
   ['江戸肉割烹 さゝや 淺草','台東区浅草1-35-3','淺草站',
@@ -592,6 +594,7 @@ const TODO=[
   ]},
   {g:'📝 出發前',items:[
     {id:'pp',t:'PokePark 15:00 Forest 飛',dl:'✅ 已買',n:'臨去前 check 1/4 有冇特別營業時間',lk:''},
+    {id:'miffylight',t:'12/8 後睇東品川 Miffy 燈飾實景，決定 1/3 晚去唔去',dl:'12/8 後',n:'IG 搜「東品川海上公園 イルミネーション」',lk:''},
     {id:'ny',t:'12 月中 check 新年營業',dl:'12/15 前後',n:'Human Made、Pokémon Center、Chanel、伊勢丹、HARBS、餐廳 Tabelog 公告',lk:''},
     {id:'togo',t:'東郷神社 Sanrio stock',dl:'12/31',n:'睇官網最新 stock 公告',lk:'https://togojinja.or.jp/informations'},
     {id:'sl',t:'Skyliner 飛',dl:'1/6 前',n:'e-ticket 暫停中，京成上野站窗口 / 售票機買',lk:'https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/index.php'},
@@ -670,13 +673,14 @@ const ITIN=[
   ],pick:['鮨國（築地 海膽專門）','築地場外市場','東郷神社','明治神宮','Pokémon Center Shibuya','AIGIS 表參道店（情侶 Ring）','glänta 表參道店（情侶 Ring）','櫻井焙茶研究所','ADERERROR Tokyo Space','DICE&DICE 東京','nanamica DAIKANYAMA','MASONO','Hakki Matcha','HASUMI TOKYO（Tokyo Matcha Club）','Wasachi','AFURI 原宿','AFURI 恵比寿','炭焼 TORI8','豐洲市場 壽司大','豐洲市場 大和壽司','麺散 MENCHIRASHI','CHERMSIDE SANDWICH 原宿竹下通り店','育てるタオル 表參道 Showroom','HUMAN MADE TOKYO','スシエビスHana 恵比寿本店','えびす よろにく Yoroniku','Peter Luger Steak House Tokyo','麻布 kumasan','焼肉割烹 ノ音 No-Oto','広尾小野木 Hiroo Onogi','USHIGORO S.（西麻布）','TOKYO CONFIDENTIAL（Bar）']},
   {iso:'2027-01-06',date:'1/6 (三)',city:'🏮 晴空塔 → 淺草 → 上野 → 成田',theme:'🛫 最後一日・手信',steps:[
     {tm:'09:30',tp:'hotel',ti:'Check-out，寄存行李',sub:'',geo:HOTEL},
+    {tm:'09:30',tp:'activity',ti:'（可選）不忍池踩天鵝船',sub:'hotel 隔籬｜9:30 開｜踩 30 分鐘就夠，之後去晴空塔',fx:true,geo:[35.7135,139.7705],ref:'上野 不忍池ボート場（天鵝船 / 踩鴨仔）'},
     {tm:'10:00',tp:'pokemon',ti:'（順路）Pokémon Center SKYTREE TOWN',sub:'東京ソラマチ 4F｜店舖限定 pin，行到先入',fx:true,geo:[35.7101,139.8107],ref:'Pokémon Center SKYTREE TOWN'},
     {tm:'12:00',tp:'shrine',ti:'淺草寺 + 午餐',sub:'さゝや 牛鍋（要訂）',fx:true,geo:[35.7148,139.7967],ref:'淺草寺'},
     {tm:'14:30',tp:'shopping',ti:'阿美橫町 藥妝 + 手信',sub:'',fx:true,geo:[35.7101,139.7745],ref:'阿美橫町（藥妝 + 手信）'},
     {tm:'17:00',tp:'hotel',ti:'攞行李 → 京成上野站',sub:'行 5 分鐘',geo:HOTEL},
     {tm:'17:30',tp:'transport',ti:'Skyliner → 成田',sub:'約 41 分鐘｜窗口 / 售票機買飛'},
     {tm:'20:55',tp:'transport',ti:'UO693 起飛',sub:'NRT → HKG',bk:true},
-  ],pick:['Pokémon Center SKYTREE TOWN','淺草寺','神田明神','築地場外市場','月島もんじゃ もへじ 上野分店','CU（淺草）','江戸肉割烹 さゝや 淺草','一頭買焼肉 玄 浅草本店','牛たん日和 淺草橋','焼肉一心たん助 上野本店（牛舌放題）','阿美橫町（藥妝 + 手信）','HARBS 上野 PARCO_ya','炭焼 TORI8','豐洲市場 壽司大']},
+  ],pick:['上野 不忍池ボート場（天鵝船 / 踩鴨仔）','Pokémon Center SKYTREE TOWN','淺草寺','神田明神','築地場外市場','月島もんじゃ もへじ 上野分店','CU（淺草）','江戸肉割烹 さゝや 淺草','一頭買焼肉 玄 浅草本店','牛たん日和 淺草橋','焼肉一心たん助 上野本店（牛舌放題）','阿美橫町（藥妝 + 手信）','HARBS 上野 PARCO_ya','炭焼 TORI8','豐洲市場 壽司大']},
 ];
 
 // ── Miffy 店 + PARCO（2026-12-03 加，23 區外嘅吉祥寺唔放）──

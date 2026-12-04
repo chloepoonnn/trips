@@ -1,5 +1,5 @@
 // 離線 cache：network-first，斷網 fallback 上次 cache（日本街頭訊號弱用）
-const C='tyo-v1';
+const C='tyo-v2';
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html'])));
   self.skipWaiting();

@@ -227,6 +227,21 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
 .br-row .go svg{width:15px;height:15px}
 .dist{font-size:12px;font-weight:600;color:var(--tx);background:var(--sf2);border-radius:6px;padding:4px 7px;line-height:1;white-space:nowrap}
 
+/* ── 想買 ── */
+.shf{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.shf .f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mt)}
+.shf input,.shf select{height:44px;border:1px solid var(--ln);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;color:var(--tx);background:var(--sf);width:100%;min-width:0}
+.shf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:12px;border:1px solid var(--ln);font-size:15px;font-weight:500;color:var(--tx)}
+.seg input:checked+span{background:var(--tx);color:#fff;border-color:var(--tx)}
+.seg input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.addb{width:34px;height:34px;border-radius:50%;background:var(--acbg);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.addb svg{width:18px;height:18px}
+.tf{font-size:12.5px;color:var(--ok);margin:-2px 4px 8px}
+
 .empty{text-align:center;color:var(--mt);padding:28px 16px;font-size:14px}
 @media (hover:hover) and (pointer:fine){.row:hover{background:#FAF9F7}.chip:hover{border-color:#CFCAC4}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:0ms!important}}
@@ -261,7 +276,7 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
       <div><span>1/1</span><span>大部分店休息<small>神社、連鎖店、部分商場有開</small></span></div>
       <div><span>百貨公司</span><span>1/1–1/2 休，1/3 初賣<small>高島屋、三越等</small></span></div>
       <div><span>天氣</span><span>約 2–10°C，乾燥</span></div>
-      <div><span>Tax-free</span><span>買嘢帶護照</span></div>
+      <div><span>Tax-free</span><span>買嘢帶護照<small>2026-11 起改「先付稅、離境退」：店舖照收含稅價，1/6 成田出境時海關確認貨品再退稅，要預多啲時間；免稅貨要手提定寄艙未核實，臨走 check</small></span></div>
     </div></details>
     <details class="info"><summary>緊急 + 匯率<svg class="i"><use href="#i-chev"/></svg></summary><div class="kv">
       <div><span>日本報警</span><span>110<small>救護 / 消防 119</small></span></div>
@@ -304,6 +319,13 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
   <div class="sec" style="margin-top:0"><div class="box" id="near-list"></div></div>
 </div>
 
+<!-- 想買 -->
+<div id="page-shop" class="page">
+  <div class="top"><h1>想買</h1><div class="sub" id="shop-sub"></div>
+    <div class="btns" style="margin-top:12px"><button class="btn pri" data-shnew>＋ 加想買</button><button class="btn" data-shset>同步設定</button></div></div>
+  <div id="shop-content"></div>
+</div>
+
 <!-- LUGGAGE -->
 <div id="page-luggage" class="page">
   <div class="top bar"><button class="back" data-goto="home" aria-label="返回"><svg class="i"><use href="#i-back"/></svg></button><h1>行李</h1><div class="sub" id="lug-sub"></div><div class="prog"><i id="lug-bar"></i></div></div>
@@ -318,6 +340,7 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
   <button class="ntab" id="nav-itin" data-goto="itin"><svg class="i"><use href="#i-cal"/></svg>行程</button>
   <button class="ntab" id="nav-near" data-goto="near"><svg class="i"><use href="#i-loc"/></svg>附近</button>
   <button class="ntab" id="nav-map" data-goto="map"><svg class="i"><use href="#i-map"/></svg>地圖</button>
+  <button class="ntab" id="nav-shop" data-goto="shop"><svg class="i"><use href="#i-cart"/></svg>想買</button>
   <button class="ntab" id="nav-todo" data-goto="todo"><svg class="i"><use href="#i-todo"/></svg>待辦</button>
 </nav>
 
@@ -339,7 +362,9 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
   <symbol id="i-train" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="13" rx="3"/><path d="M5.5 10.5h13M9 20l1.5-3.5M15 20l-1.5-3.5"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
   <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></symbol>
-  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.1l1.6-6.3H6.6"/><circle cx="10" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-route"viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
 </svg>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -570,6 +595,7 @@ day:[
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const TODO=[
   {g:'🔴 最急',items:[
+    {id:'sky',t:'Shibuya Sky 日落時段（1/2）',dl:'12/5（聽日）',n:'開賣日期講法唔一（早 28 或 14 日），今晚上官網 check',lk:'https://www.shibuya-scramble-square.com/sky/'},
     {id:'cafe',t:'Pokémon Café（1/3 場）',dl:'12/3 18:00 JST（香港 17:00）',n:'31 日前開放，一開即搶｜只可網上預約',lk:'https://reserve.pokemon-cafe.jp'},
     {id:'kuma',t:'麻布 kumasan（如果想去）',dl:'下星期內',n:'得 6 個 counter 位',lk:'https://omakase.in/en/r/vd571413'},
     {id:'yoro',t:'Yoroniku 惠比壽（如果想去）',dl:'下星期內',n:'只可 1/5 或 1/6｜電話 03-3440-4629 或 OMAKASE app',lk:''},
@@ -578,13 +604,12 @@ const TODO=[
     {id:'noto',t:'焼肉割烹 ノ音（如果想去）',dl:'下星期內',n:'星期一休，避開 1/4',lk:'https://tabelog.com/en/tokyo/A1307/A130702/13282716/'},
   ]},
   {g:'🟠 12 月第二個星期前',items:[
-    {id:'pl',t:'Peter Luger（一定要食）',dl:'而家',n:'只可 1/3 或 1/5 晚（12/31–1/2 休，1/3 17:00 重開；12/12–1/11 平日冇午市）｜建議 1/5 惠比壽晚餐｜TableCheck 訂',lk:'https://www.tablecheck.com/en/shops/peterluger/reserve'},
+    {id:'pl',t:'Peter Luger（一定要食）',dl:'而家',n:'已排 1/5 惠比壽晚餐（12/31–1/2 休，1/3 17:00 重開；12/12–1/11 平日冇午市）｜TableCheck 訂',lk:'https://www.tablecheck.com/en/shops/peterluger/reserve'},
     {id:'chika',t:'銀座 Chikamitsu',dl:'12 月中前',n:'',lk:'https://ginza-chikamitsu.com/'},
     {id:'onogi',t:'廣尾小野木',dl:'12 月中前',n:'',lk:'https://tabelog.com/tokyo/A1307/A130703/13180537/'},
     {id:'conf',t:'Tokyo Confidential（bar）',dl:'12 月中前',n:'',lk:'https://www.tablecheck.com/en/tokyoconfidentialbar'},
     {id:'ushi',t:'USHIGORO S.',dl:'12 月中前',n:'',lk:'https://www.tablecheck.com/en/ushigoro-s'},
-    {id:'sky',t:'Shibuya Sky 日落時段（1/2）',dl:'約 12/5 或 12/19',n:'開賣日期講法唔一（早 28 或 14 日），上官網 check',lk:'https://www.shibuya-scramble-square.com/sky/'},
-    {id:'bus',t:'1/1 東京站 → 御殿場高速巴士',dl:'盡早',n:'元旦初賣好多人｜回程都一齊訂',lk:'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'},
+    {id:'bus',t:'1/1 東京站 → 御殿場高速巴士',dl:'盡早',n:'揀 11:00 左右班次（倒數夜瞓得遲）｜元旦初賣好多人｜回程都一齊訂',lk:'https://www.bushikaku.net/search/tokyo_shizuoka/tokyo_gotembaoutlet/'},
   ]},
   {g:'🟢 遲啲 / 揀咗先訂',items:[
     {id:'ring',t:'情侶 Ring（AIGIS 或 glänta）',dl:'揀咗就訂',n:'新年休息，建議 1/5',lk:'https://aigis-ring.com/pair-ring/'},
@@ -632,8 +657,8 @@ const ITIN=[
   ],opt:'⚠️ 12/31 好多店提早閂門｜倒數排完隊可能 2–3 點先返 hotel，1/1 唔使早起',
   pick:['神田明神','駒込妙義神社','Pokémon Center MEGA TOKYO','#Workman Girl 池袋','鶏の穴','阿美橫町（藥妝 + 手信）','月島もんじゃ もへじ 上野分店','一頭買焼肉 玄 浅草本店','HARBS 上野 PARCO_ya','湯島天滿宮']},
   {iso:'2027-01-01',date:'1/1 (五) 元旦',city:'🗻 上野 → 御殿場',theme:'🎍 御殿場 Outlets 初賣',steps:[
-    {tm:'09:30',tp:'transport',ti:'上野 → 東京站八重洲，搭高速巴士',sub:'約 1 小時 40 分鐘｜元旦班次要預早訂座'},
-    {tm:'11:30',tp:'shopping',ti:'御殿場 Premium Outlets 初賣',sub:'去年 1/1 9:00–20:00｜福袋 + NEW YEAR SALE｜天晴望富士山',geo:[35.3069,138.9660],ref:'御殿場 Premium Outlets'},
+    {tm:'11:00',tp:'transport',ti:'上野 → 東京站八重洲，搭高速巴士',sub:'倒數夜瞓得遲，揀 11:00 左右班次｜約 1 小時 40 分鐘｜元旦班次要預早訂座'},
+    {tm:'12:45',tp:'shopping',ti:'御殿場 Premium Outlets 初賣',sub:'去年 1/1 9:00–20:00｜福袋 + NEW YEAR SALE｜天晴望富士山',geo:[35.3069,138.9660],ref:'御殿場 Premium Outlets'},
     {tm:'17:00',tp:'transport',ti:'回程巴士',sub:'初賣日東名高速可能塞車，預鬆時間'},
     {tm:'晚上',tp:'food',ti:'返上野 / 淺草食晚餐',sub:'1/1 東京好多餐廳休息，燒肉玄全年無休',fx:true},
   ],opt:'⚠️ 初賣日好多人，熱門福袋朝早已經排長龍；倒數完晏啲起身，唔使搶頭位',
@@ -641,19 +666,19 @@ const ITIN=[
   {iso:'2027-01-02',date:'1/2 (六)',city:'🏙️ 新宿 → 澀谷',theme:'🛍️ BEAMS 新年 sale・Shibuya Sky 日落',steps:[
     {tm:'11:00',tp:'shopping',ti:'BEAMS JAPAN 新宿',sub:'去年 1/2 開始冬季 sale',geo:[35.6906,139.7019],ref:'BEAMS JAPAN 新宿'},
     {tm:'下晝',tp:'shopping',ti:'新宿行街',sub:'伊勢丹 / LUMINE 有冇開要 check',fx:true,geo:[35.6917,139.7046],ref:'伊勢丹 新宿店'},
-    {tm:'14:30',tp:'pokemon',ti:'（順路）Pokémon Center Shibuya + Nintendo TOKYO',sub:'澀谷 PARCO 6F｜店舖限定 pin，行到先入',fx:true,geo:[35.6622,139.6987],ref:'Pokémon Center Shibuya'},
     {tm:'16:00',tp:'activity',ti:'SHIBUYA SKY 日落',sub:'要預約時段',bk:false,geo:[35.6585,139.7022],ref:'SHIBUYA SKY'},
     {tm:'晚上',tp:'food',ti:'晚餐（未定）',sub:'Shabu-Zen / 新宿蟹料理 / 牛たん 荒',fx:true},
-  ],pick:['BEAMS JAPAN 新宿','LUMINE EST 新宿','伊勢丹 新宿店','SHIBUYA109 渋谷','HARBS LUMINE EST 新宿','Pokémon Center Shibuya','SHIBUYA SKY','MIYASHITA PARK','しゃぶ禅 渋谷店 Shabu-Zen','FREAK\'S STORE 渋谷','Matcha Passport','COVERT COFFEE ROASTERY','陽ノ鳥 Hinotori','風雲児 新宿本店','AFURI 新宿 LUMINE 1','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
+  ],opt:'⚠️ 渋谷 PARCO 1/1–1/2 休館（未完全確認），Pokémon Center Shibuya / Nintendo TOKYO 改 1/5 順路',
+  pick:['BEAMS JAPAN 新宿','LUMINE EST 新宿','伊勢丹 新宿店','SHIBUYA109 渋谷','HARBS LUMINE EST 新宿','SHIBUYA SKY','MIYASHITA PARK','しゃぶ禅 渋谷店 Shabu-Zen','FREAK\'S STORE 渋谷','Matcha Passport','COVERT COFFEE ROASTERY','陽ノ鳥 Hinotori','風雲児 新宿本店','AFURI 新宿 LUMINE 1','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
   {iso:'2027-01-03',date:'1/3 (日)',city:'💎 日本橋 → 東京站 → 銀座',theme:'⚡ Tokyo DX + Café・銀座名牌',steps:[
     {tm:'07:30',tp:'shrine',ti:'（可選）小網神社 財運',sub:'朝早排 10–20 分鐘，遲啲要 1 小時以上',fx:true,geo:[35.6830,139.7795],ref:'小網神社'},
     {tm:'10:00',tp:'pokemon',ti:'Pokémon Center TOKYO DX',sub:'高島屋 1/3 初賣，會好多人',geo:[35.6810,139.7740],ref:'Pokémon Center TOKYO DX + Pokémon Café'},
     {tm:'預約時間',tp:'food',ti:'（搶到先去）Pokémon Café',sub:'12/3 18:00 JST 開放預約｜搶唔到就喺隔籬 Tokyo DX 買嘢，唔使預約',fx:true},
     {tm:'下晝',tp:'pokemon',ti:'（順路）東京站 Pokémon Store',sub:'Character Street｜行到先入',fx:true,geo:[35.6800,139.7685],ref:'Pokémon Store 東京站'},
     {tm:'下晝',tp:'shopping',ti:'銀座：Hermès / Chanel / 三越 / GINZA SIX',sub:'帶護照 tax-free',fx:true,geo:[35.6716,139.7637],ref:'Maison Hermès 銀座'},
-    {tm:'17:00+',tp:'food',ti:'晚餐（未定）',sub:'Peter Luger（惠比壽，1/3 重開）/ 銀座蟹料理 / Chikamitsu',fx:true},
+    {tm:'17:00+',tp:'food',ti:'銀座蟹料理晚餐',sub:'わだつみ / 蟹しき / きた福 / しゃぶ葉 松葉蟹放題 揀一間｜唔食蟹就 Chikamitsu',fx:true},
     {tm:'20:00',tp:'activity',ti:'（可選）東品川 Miffy 燈飾',sub:'去之前睇 IG 實景先決定｜銀座 → 濱松町（山手線）→ 單軌電車 天王洲アイル，約 20 分鐘｜17:00–21:00 點燈｜海邊凍',fx:true,geo:[35.6169,139.7491],ref:'東品川海上公園 ミッフィーはなのひろば イルミネーション'},
-  ],pick:['Pokémon Center TOKYO DX + Pokémon Café','Pokémon Store 東京站','Maison Hermès 銀座','CHANEL 銀座','銀座三越 / GINZA SIX','UNIQLO TOKYO / 銀座（Uniqlo U 全系列）','Workman Colors 銀座','小網神社','IPPUKU & MATCHA 日本橋','MATCHAMON TOFROM 八重洲','BONGEN COFFEE 日本橋','DOLCE TACUBO GINZA','QUOLOFUNE 銀座蜂蜜カステラ（黒船）','Mixology Salon（GINZA SIX 13F）','焼肉やっちゃん 神田店','すき焼き十二天 丸の内','AUXAMIS TOKYO','HARBS 丸の內大廈','銀座 ちかみつ Chikamitsu','Peter Luger Steak House Tokyo','銀座 個室 蟹料理 わだつみ','銀座 個室 蟹しき','東京 京橋 蟹ひで','銀座 蟹 あかつき','銀座 きた福','しゃぶ葉 マロニエゲート銀座2店（松葉蟹放題）','東品川海上公園 ミッフィーはなのひろば イルミネーション']},
+  ],pick:['Pokémon Center TOKYO DX + Pokémon Café','Pokémon Store 東京站','Maison Hermès 銀座','CHANEL 銀座','銀座三越 / GINZA SIX','UNIQLO TOKYO / 銀座（Uniqlo U 全系列）','Workman Colors 銀座','小網神社','IPPUKU & MATCHA 日本橋','MATCHAMON TOFROM 八重洲','BONGEN COFFEE 日本橋','DOLCE TACUBO GINZA','QUOLOFUNE 銀座蜂蜜カステラ（黒船）','Mixology Salon（GINZA SIX 13F）','焼肉やっちゃん 神田店','すき焼き十二天 丸の内','AUXAMIS TOKYO','HARBS 丸の內大廈','銀座 ちかみつ Chikamitsu','銀座 個室 蟹料理 わだつみ','銀座 個室 蟹しき','東京 京橋 蟹ひで','銀座 蟹 あかつき','銀座 きた福','しゃぶ葉 マロニエゲート銀座2店（松葉蟹放題）','東品川海上公園 ミッフィーはなのひろば イルミネーション']},
   {iso:'2027-01-04',date:'1/4 (一)',city:'⚡ 上野 → 讀賣樂園',theme:'⚡ PokéPark KANTO 全日',steps:[
     {tm:'09:30',tp:'transport',ti:'上野 → 新宿 → 京王よみうりランド',sub:'山手線去新宿，轉京王線約 25–35 分鐘（可能要喺調布轉車）+ Sky Shuttle 吊車 10 分鐘｜全程約 75–90 分鐘'},
     {tm:'11:00',tp:'pokemon',ti:'PokéPark KANTO 開門 · Sedge Town',sub:'Pokémon Center、表演、機動遊戲｜園內食午餐',geo:[35.6255,139.5175],ref:'PokéPark KANTO（讀賣樂園）'},
@@ -665,12 +690,13 @@ const ITIN=[
   {iso:'2027-01-05',date:'1/5 (二)',city:'💍 原宿 → 表參道 → 惠比壽',theme:'💍 東郷神社・情侶 Ring・表參道',steps:[
     {tm:'09:00',tp:'shrine',ti:'東郷神社 Sanrio 御守',sub:'新年專櫃去年開到 1/8，越遲款式越少｜每款限 1 個',geo:[35.6707,139.7050],ref:'東郷神社'},
     {tm:'09:45',tp:'shrine',ti:'明治神宮',sub:'1/5 人少好多',fx:true,geo:[35.6764,139.6993],ref:'明治神宮'},
-    {tm:'11:00',tp:'activity',ti:'情侶 Ring workshop',sub:'AIGIS（約 2 小時）或 glänta（約 1 小時）',fx:true,geo:[35.6690,139.7045],ref:'AIGIS 表參道店（情侶 Ring）'},
+    {tm:'11:00',tp:'activity',ti:'情侶 Ring workshop',sub:'建議 glänta（約 1 小時）；AIGIS 要約 2 小時，下晝會好趕',fx:true,geo:[35.6690,139.7045],ref:'glänta 表參道店（情侶 Ring）'},
     {tm:'午餐',tp:'food',ti:'Menchirashi / CHERMSIDE',sub:'兩間都要排隊',fx:true,geo:[35.6665,139.7045],ref:'麺散 MENCHIRASHI'},
-    {tm:'下晝',tp:'shopping',ti:'育てるタオル / HUMAN MADE / 表參道行街',sub:'',fx:true,geo:[35.6680,139.7120],ref:'育てるタオル 表參道 Showroom'},
-    {tm:'晚上',tp:'food',ti:'惠比壽晚餐',sub:'Yoroniku（1/5 起先開）/ Sushi Ebisu Hana / Peter Luger',fx:true,geo:[35.6475,139.7090],ref:'スシエビスHana 恵比寿本店'},
+    {tm:'14:00',tp:'shopping',ti:'另一半 shopping 時間（2 小時）',sub:'育てるタオル / HUMAN MADE / 表參道 / 原宿｜順路 Pokémon Center Shibuya（渋谷 PARCO 6F）',fx:true,geo:[35.6680,139.7120],ref:'育てるタオル 表參道 Showroom'},
+    {tm:'晚上',tp:'food',ti:'Peter Luger 惠比壽（一定要食）',sub:'1/3 17:00 重開，1/5 平日冇午市，要訂晚市｜後備：Yoroniku / Sushi Ebisu Hana',geo:[35.6475,139.7090],ref:'Peter Luger Steak House Tokyo'},
     {tm:'夜',tp:'food',ti:'（可選）Tokyo Confidential bar',sub:'麻布十番',fx:true,geo:[35.6555,139.7365],ref:'TOKYO CONFIDENTIAL（Bar）'},
-  ],pick:['鮨國（築地 海膽專門）','築地場外市場','東郷神社','明治神宮','Pokémon Center Shibuya','AIGIS 表參道店（情侶 Ring）','glänta 表參道店（情侶 Ring）','櫻井焙茶研究所','ADERERROR Tokyo Space','DICE&DICE 東京','nanamica DAIKANYAMA','MASONO','Hakki Matcha','HASUMI TOKYO（Tokyo Matcha Club）','Wasachi','AFURI 原宿','AFURI 恵比寿','炭焼 TORI8','豐洲市場 壽司大','豐洲市場 大和壽司','麺散 MENCHIRASHI','CHERMSIDE SANDWICH 原宿竹下通り店','育てるタオル 表參道 Showroom','HUMAN MADE TOKYO','スシエビスHana 恵比寿本店','えびす よろにく Yoroniku','Peter Luger Steak House Tokyo','麻布 kumasan','焼肉割烹 ノ音 No-Oto','広尾小野木 Hiroo Onogi','USHIGORO S.（西麻布）','TOKYO CONFIDENTIAL（Bar）']},
+  ],opt:'⚠️ 築地鮨國同東郷神社都要朝早去，二揀一｜Sanrio 守越遲款式越少，建議揀東郷神社',
+  pick:['鮨國（築地 海膽專門）','築地場外市場','東郷神社','明治神宮','Pokémon Center Shibuya','AIGIS 表參道店（情侶 Ring）','glänta 表參道店（情侶 Ring）','櫻井焙茶研究所','ADERERROR Tokyo Space','DICE&DICE 東京','nanamica DAIKANYAMA','MASONO','Hakki Matcha','HASUMI TOKYO（Tokyo Matcha Club）','Wasachi','AFURI 原宿','AFURI 恵比寿','炭焼 TORI8','豐洲市場 壽司大','豐洲市場 大和壽司','麺散 MENCHIRASHI','CHERMSIDE SANDWICH 原宿竹下通り店','育てるタオル 表參道 Showroom','HUMAN MADE TOKYO','スシエビスHana 恵比寿本店','えびす よろにく Yoroniku','Peter Luger Steak House Tokyo','麻布 kumasan','焼肉割烹 ノ音 No-Oto','広尾小野木 Hiroo Onogi','USHIGORO S.（西麻布）','TOKYO CONFIDENTIAL（Bar）']},
   {iso:'2027-01-06',date:'1/6 (三)',city:'🏮 晴空塔 → 淺草 → 上野 → 成田',theme:'🛫 最後一日・手信',steps:[
     {tm:'09:30',tp:'hotel',ti:'Check-out，寄存行李',sub:'',geo:HOTEL},
     {tm:'09:30',tp:'activity',ti:'（可選）不忍池踩天鵝船',sub:'hotel 隔籬｜9:30 開｜踩 30 分鐘就夠，之後去晴空塔',fx:true,geo:[35.7135,139.7705],ref:'上野 不忍池ボート場（天鵝船 / 踩鴨仔）'},
@@ -678,7 +704,7 @@ const ITIN=[
     {tm:'12:00',tp:'shrine',ti:'淺草寺 + 午餐',sub:'さゝや 牛鍋（要訂）',fx:true,geo:[35.7148,139.7967],ref:'淺草寺'},
     {tm:'14:30',tp:'shopping',ti:'阿美橫町 藥妝 + 手信',sub:'',fx:true,geo:[35.7101,139.7745],ref:'阿美橫町（藥妝 + 手信）'},
     {tm:'17:00',tp:'hotel',ti:'攞行李 → 京成上野站',sub:'行 5 分鐘',geo:HOTEL},
-    {tm:'17:30',tp:'transport',ti:'Skyliner → 成田',sub:'約 41 分鐘｜窗口 / 售票機買飛'},
+    {tm:'17:30',tp:'transport',ti:'Skyliner → 成田',sub:'約 41 分鐘｜窗口 / 售票機買飛｜成田出境要辦退稅（2026-11 新制），唔好遲過呢班'},
     {tm:'20:55',tp:'transport',ti:'UO693 起飛',sub:'NRT → HKG',bk:true},
   ],pick:['上野 不忍池ボート場（天鵝船 / 踩鴨仔）','Pokémon Center SKYTREE TOWN','淺草寺','神田明神','築地場外市場','月島もんじゃ もへじ 上野分店','CU（淺草）','江戸肉割烹 さゝや 淺草','一頭買焼肉 玄 浅草本店','牛たん日和 淺草橋','焼肉一心たん助 上野本店（牛舌放題）','阿美橫町（藥妝 + 手信）','HARBS 上野 PARCO_ya','炭焼 TORI8','豐洲市場 壽司大']},
 ];
@@ -882,6 +908,7 @@ function renderItin(){
         <div class="main"><div class="t${s.ref?' lk':''}"${s.ref?` data-open="${encodeURIComponent(s.ref)}"`:''}>${esc(t)}${s.ref?ic('chev'):''}</div>
         ${s.sub?`<div class="s">${esc(clean(s.sub))}</div>`:''}${s.bk?'<div class="tags"><span class="tag ok">已確認</span></div>':''}</div>
         <button class="ck${done?' on':''}" data-sk="${k}" aria-label="完成">${ic('check')}</button></div>`;}).join('')}</div></div>
+    ${(()=>{const its=shopItems().filter(x=>x.day===d.iso);return its.length?`<div class="sec"><h2>今日要買 · 未買 ${its.filter(x=>!x.done).length} 件</h2><div class="box">${its.map(shopRow).join('')}</div></div>`:''})()}
     ${picks.length?`<div class="sec"><h2>附近可以揀${wn?` · 想去 ${wn}`:''}</h2></div>
       <div class="chips">${catChips(picks,optCat,'ocat')}</div>
       <div class="sec" style="margin-top:0"><div class="box">${shown.map(optRow).join('')}</div></div>`:''}`;
@@ -1151,6 +1178,7 @@ function goto(p){
   if(p==='map'){initFullMap();applyMapFilter()}
   if(p==='itin')renderItin();
   if(p==='todo')renderTodo();
+  if(p==='shop'){renderShop();shopSync()}
   if(p==='luggage')renderLug();
   if(p==='home')renderHome();
   if(p==='near'){if(nearSrc==='gps'&&!nearAt)locateNear();else renderNear()}
@@ -1182,12 +1210,173 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// 想買清單：Google Sheet（Apps Script web app，見 shop-sync.gs）兩部機同步
+// 本機先改即時顯示，再排隊送去 Sheet；斷網就留喺 queue，返線 / 再開 page 先送
+// shortcut: 逐件 last-write-wins，兩個人同時改同一件以後者為準；旅行用夠
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+const WHO=['自己','另一半','手信'];
+const IDEAS=[ // 2026 日本流行：日經 Trendy Top 30／@cosme Best Cosme 2026／Gransta 新作排名
+  {name:'目印チャーム（掛袋 charm）',shop:'扭蛋店 / Loft',day:'2027-01-02',note:'日經 Trendy 2026 第 1 位'},
+  {name:'ボンボンドロップシール（立體貼紙）',shop:'Loft / PLAZA',day:'2027-01-02',note:'日經 Trendy 第 3 位，成日賣斷'},
+  {name:'水感スクイーズ',shop:'Loft / PLAZA',day:'2027-01-02',note:'日經 Trendy 第 27 位'},
+  {name:'ギルティ炭酸 NOPE',shop:'便利店',day:'',note:'日經 Trendy 第 4 位，飲品，隨時試'},
+  {name:'RMK デューイーメルト リップカラー',shop:'百貨店 RMK 專櫃',day:'2027-01-03',note:'@cosme 2026 總合大賞'},
+  {name:'Decorte スキンシャドウ デザイニング パレット',shop:'百貨店 Decorte 專櫃',day:'2027-01-03',note:'@cosme 總合 TOP10'},
+  {name:'Orbis ザ クレンジング オイル',shop:'藥妝 / Orbis',day:'2027-01-06',note:'@cosme 總合第 3 位'},
+  {name:'d program モイストケア ローション EX',shop:'藥妝',day:'2027-01-06',note:'@cosme 總合 TOP10'},
+  {name:'Fancl マイルドクレンジング オイル',shop:'藥妝 / Fancl',day:'2027-01-06',note:'@cosme 下半期新人賞'},
+  {name:'Biore おうちdeエステ ディープクレイ洗顔',shop:'藥妝',day:'2027-01-06',note:'日經 Trendy 第 7 位'},
+  {name:'COCORIS ガレット ジャンドゥーヤ',shop:'東京站 Gransta',day:'2027-01-03',budget:1500,note:'Gransta 2026 新作第 1 位｜10 個 ¥1,500｜朝早去'},
+  {name:'ザ・メープルマニア 曲奇缶',shop:'東京站 Gransta',day:'2027-01-03',budget:2500,note:'新作第 2 位｜14 塊 ¥2,500'},
+  {name:'じゃがボルダ 龍宮のり味',shop:'東京站 Gransta',day:'2027-01-03',note:'新作第 3 位（Calbee＋×東京ばな奈）'},
+  {name:'ヒトツブカンロ グミッツェル缶',shop:'東京站 Gransta',day:'2027-01-03',note:'新作第 5 位'},
+];
+const SK=P+'shop',SQ=P+'shopq',SU=P+'shopurl';
+let shopF='todo',syncSt='',syncBusy=false;
+const shopItems=()=>lsg(SK).items||[];
+const shopUrl=()=>{try{return localStorage.getItem(SU)||''}catch{return''}};
+const yen=n=>'¥'+Number(n).toLocaleString();
+// Sheet 一律存文字，返嚟要轉返數字 / boolean
+const normItem=x=>({...x,id:String(x.id),done:x.done===true||x.done==='1',budget:+x.budget||0,price:+x.price||0});
+function renderShopAll(){if(curPage==='shop')renderShop();if(curPage==='itin')renderItin()}
+function shopOp(op){
+  let items=shopItems();
+  if(op.op==='del')items=items.filter(x=>x.id!==op.id);
+  else{const i=items.findIndex(x=>x.id===op.item.id);if(i>=0)items[i]=op.item;else items.push(op.item)}
+  lss(SK,{items});
+  const wire=op.op==='put'?{op:'put',item:{...op.item,done:op.item.done?'1':''}}:op;
+  lss(SQ,{q:(lsg(SQ).q||[]).concat([wire])});
+  renderShopAll();shopSync();
+}
+// 送晒 queue，再用 server 最新清單覆蓋本機
+async function shopSync(){
+  const url=shopUrl();if(!url||syncBusy)return;syncBusy=true;
+  try{
+    let res;
+    for(let q=lsg(SQ).q||[];q.length;q=lsg(SQ).q||[]){
+      res=await (await fetch(url,{method:'POST',body:JSON.stringify(q[0])})).json();
+      if(!res.items)throw 0;
+      lss(SQ,{q:(lsg(SQ).q||[]).slice(1)});
+    }
+    if(!res)res=await (await fetch(url)).json();
+    if(!res.items)throw 0;
+    lss(SK,{items:res.items.map(normItem)});syncSt='ok';
+  }catch{syncSt='err'}
+  syncBusy=false;renderShopAll();
+  if((lsg(SQ).q||[]).length&&syncSt==='ok')shopSync(); // sync 期間有新改動
+}
+function shopRow(x){
+  const amt=x.done&&x.price?'實際 '+yen(x.price):x.budget?yen(x.budget):'';
+  const meta=[x.who,x.shop,amt].filter(Boolean).join(' · ');
+  const lk=/^https?:\/\//i.test(x.link||'')?x.link:''; // 只准 http(s)，防 javascript: link
+  return`<div class="td${x.done?' ok':''}"><button class="ck${x.done?' on':''}" data-shck="${esc(x.id)}" aria-label="買咗">${ic('check')}</button>
+    <div class="main" data-shed="${esc(x.id)}" style="cursor:pointer"><div class="t">${esc(x.name)}</div>${meta?`<div class="n">${esc(meta)}</div>`:''}${x.note?`<div class="n">${esc(x.note)}</div>`:''}</div>
+    ${lk?`<a class="lk" href="${esc(lk)}" target="_blank" rel="noopener" aria-label="開連結">${ic('ext')}</a>`:''}</div>`;
+}
+function dayLbl(iso){const d=ITIN.find(d=>d.iso===iso);return d?`${md(d)}（${wk(d)}）${stations(d.city).to}`:'未定日子'}
+function renderShop(){
+  const items=shopItems(),url=shopUrl(),bought=items.filter(x=>x.done);
+  const spent=bought.reduce((s,x)=>s+(x.price||x.budget),0),pend=(lsg(SQ).q||[]).length;
+  const st=!url?'未設同步，只存喺呢部機':syncBusy?'同步緊…':syncSt==='err'?`同步失敗${pend?`，${pend} 個改動等緊送`:''}`:'已同步';
+  document.getElementById('shop-sub').textContent=`${bought.length} / ${items.length} 已買 · 已用 ${yen(spent)} · ${st}`;
+  const f=items.filter(x=>shopF==='all'||(shopF==='todo'?!x.done:x.who===shopF));
+  const days=ITIN.map(d=>d.iso).concat(['']);
+  const groups=days.map(iso=>({iso,its:f.filter(x=>(days.includes(x.day)?x.day:'')===iso)})).filter(g=>g.its.length);
+  const chips=[['todo','未買'],['all','全部']].concat(WHO.map(w=>[w,w])).map(([k,l])=>`<button class="chip${shopF===k?' on':''}" data-shf="${k}">${l}</button>`).join('');
+  const names=new Set(items.map(x=>x.name));
+  const ideas=IDEAS.map((x,i)=>[x,i]).filter(([x])=>!names.has(x.name));
+  document.getElementById('shop-content').innerHTML=`
+    ${url?'':`<div class="warn">未設同步：而家只存喺呢部機。撳「同步設定」貼 Google Sheet 嘅 Web app URL，兩部機就會睇到同一張清單。</div>`}
+    <div class="chips" style="padding-top:12px">${chips}</div>
+    ${groups.length?groups.map(g=>{
+      const tot={};items.filter(x=>x.day===g.iso&&x.shop).forEach(x=>{tot[x.shop]=(tot[x.shop]||0)+(x.price||x.budget)});
+      const tf=Object.entries(tot).filter(([,v])=>v>=5000).map(([s,v])=>`${s} ${yen(v)}`);
+      return`<div class="sec"><h2>${esc(dayLbl(g.iso))}</h2>${tf.length&&g.iso?`<div class="tf">同店合共過 ¥5,000 可辦退稅（帶護照）：${esc(tf.join('、'))}</div>`:''}<div class="box">${g.its.map(shopRow).join('')}</div></div>`;
+    }).join(''):`<div class="empty">${items.length?'呢個分類冇嘢':'未有想買嘅嘢，撳「＋ 加想買」或者喺下面流行推介加'}</div>`}
+    ${ideas.length?`<div class="sec"><h2>日本 2026 流行推介 · 撳 ＋ 加入</h2><div class="box">${ideas.map(([x,i])=>`<div class="row"><div class="main"><div class="t">${esc(x.name)}</div><div class="d">${esc(x.shop)} · ${esc(x.note)}</div></div><button class="addb" data-shadd="${i}" aria-label="加入">${ic('plus')}</button></div>`).join('')}</div></div>`:''}`;
+}
+// 加 / 改表格（用返詳情 sheet）
+function shopForm(id){
+  const x=shopItems().find(x=>x.id===id)||{who:'自己',day:ITIN[curDay]?ITIN[curDay].iso:''};
+  const opts=ITIN.map(d=>`<option value="${d.iso}"${x.day===d.iso?' selected':''}>${esc(dayLbl(d.iso))}</option>`).join('')+`<option value=""${x.day?'':' selected'}>未定</option>`;
+  const shops=[...new Set(SPOTS.map(s=>s.it[0]).concat(IDEAS.map(i=>i.shop)))];
+  closeSheet();
+  document.getElementById('sheet-body').innerHTML=`<div class="sh-t">${id?'改想買':'加想買'}</div>
+    <form class="shf" id="shf" data-id="${esc(id||'')}">
+      <label class="f">名<input name="name" required maxlength="120" value="${esc(x.name||'')}" placeholder="例：RMK 唇膏 #03"></label>
+      <div class="f">買俾邊個<div class="seg">${WHO.map(w=>`<label><input type="radio" name="who" value="${w}"${x.who===w?' checked':''}><span>${w}</span></label>`).join('')}</div></div>
+      <label class="f">喺邊度買<input name="shop" list="shop-dl" maxlength="80" value="${esc(x.shop||'')}" placeholder="店名，可以揀 page 入面嘅地方"></label>
+      <datalist id="shop-dl">${shops.map(s=>`<option value="${esc(clean(s))}">`).join('')}</datalist>
+      <label class="f">邊日買<select name="day">${opts}</select></label>
+      <div class="two"><label class="f">預算 ¥<input name="budget" inputmode="numeric" pattern="[0-9]*" value="${x.budget||''}"></label><label class="f">實際價錢 ¥<input name="price" inputmode="numeric" pattern="[0-9]*" value="${x.price||''}"></label></div>
+      <label class="f">連結（IG / 官網）<input name="link" type="url" maxlength="400" value="${esc(x.link||'')}" placeholder="https://"></label>
+      <label class="f">備註<input name="note" maxlength="200" value="${esc(x.note||'')}" placeholder="色號、尺碼、限定款…"></label>
+      <div class="sh-acts"><button type="submit" class="btn pri">儲存</button>${id?`<button type="button" class="btn" data-shdel="${esc(id)}">刪除</button>`:'<button type="button" class="btn" id="sheet-x2">取消</button>'}</div>
+    </form>`;
+  document.getElementById('sheet').classList.add('show');document.getElementById('scrim').classList.add('show');
+}
+function shopSetup(){
+  const url=shopUrl();
+  closeSheet();
+  document.getElementById('sheet-body').innerHTML=`<div class="sh-t">同步設定</div>
+    <div class="sh-lines">
+      <div>1. Google Drive 開一個新 Google Sheet</div>
+      <div>2. 擴充功能 → Apps Script，貼入 <a href="shop-sync.gs" target="_blank" style="color:var(--ac);font-weight:600">shop-sync.gs</a> 全部內容，儲存</div>
+      <div>3. 部署 → 新增部署 → 類型「網頁應用程式」；執行身分「我」；存取權「任何人」→ 授權</div>
+      <div>4. 複製 Web app URL（https://script.google.com/macros/s/…/exec）貼落下面</div>
+      <div class="w">URL 等於鎖匙，有 URL 嘅人都改到張清單，唔好公開貼</div>
+    </div>
+    <form class="shf" id="shset"><label class="f">Web app URL<input name="url" type="url" value="${esc(url)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <div class="sh-acts"><button type="submit" class="btn pri">儲存</button><button type="button" class="btn" data-shcopy${url?'':' disabled'}>複製連結俾另一半</button></div></form>`;
+  document.getElementById('sheet').classList.add('show');document.getElementById('scrim').classList.add('show');
+}
+document.addEventListener('submit',e=>{
+  const fm=e.target;
+  if(fm.id==='shf'){
+    e.preventDefault();
+    const g=k=>String(new FormData(fm).get(k)||'').trim(),id=fm.dataset.id;
+    const old=shopItems().find(x=>x.id===id);
+    if(!g('name'))return;
+    shopOp({op:'put',item:{id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:g('name'),who:g('who'),shop:g('shop'),day:g('day'),
+      budget:+g('budget').replace(/\D/g,'')||0,price:+g('price').replace(/\D/g,'')||0,link:/^https?:\/\//i.test(g('link'))?g('link'):'',note:g('note'),done:old?old.done:false}});
+    closeSheet();
+  }
+  if(fm.id==='shset'){
+    e.preventDefault();
+    const u=String(new FormData(fm).get('url')||'').trim();
+    if(u&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){alert('URL 格式唔啱，要係 https://script.google.com/macros/s/…/exec');return}
+    try{u?localStorage.setItem(SU,u):localStorage.removeItem(SU)}catch{}
+    syncSt='';closeSheet();renderShopAll();shopSync();
+  }
+});
+document.addEventListener('click',e=>{
+  const T=sel=>e.target.closest(sel);let x;
+  if(x=T('[data-shck]')){const it=shopItems().find(i=>i.id===x.dataset.shck);if(it)shopOp({op:'put',item:{...it,done:!it.done}});return}
+  if(x=T('[data-shed]')){shopForm(x.dataset.shed);return}
+  if(T('[data-shnew]')){shopForm('');return}
+  if(x=T('[data-shadd]')){const i=IDEAS[+x.dataset.shadd];shopOp({op:'put',item:{id:Date.now().toString(36)+x.dataset.shadd,name:i.name,who:'自己',shop:i.shop,day:i.day,budget:i.budget||0,price:0,link:'',note:i.note,done:false}});return}
+  if(x=T('[data-shdel]')){if(confirm('刪除呢件？')){shopOp({op:'del',id:x.dataset.shdel});closeSheet()}return}
+  if(x=T('[data-shf]')){shopF=x.dataset.shf;renderShop();return}
+  if(T('[data-shset]')){shopSetup();return}
+  if(T('#sheet-x2')){closeSheet();return}
+  if(T('[data-shcopy]')){const l=location.origin+location.pathname+'#sync='+encodeURIComponent(shopUrl());(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>alert('已複製，send 俾另一半，佢開一次就會自動設好'),()=>prompt('複製呢條連結',l));return}
+});
+// 另一半開「#sync=URL」連結：自動存 URL，再清走 hash
+if(location.hash.startsWith('#sync=')){
+  const u=decodeURIComponent(location.hash.slice(6));
+  if(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u))try{localStorage.setItem(SU,u)}catch{}
+  history.replaceState(null,'',location.pathname);
+}
+addEventListener('online',shopSync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)shopSync()});
+
 // ── init ──
 curDay=Math.max(0,TRIP.indexOf(fmtD(new Date())));
 buildAreaPages();
 renderHome();
 renderCredits();
-loadWX();loadFX();
+loadWX();loadFX();shopSync();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>

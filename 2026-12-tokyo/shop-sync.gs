@@ -2,10 +2,12 @@
 // 每件一行；page 逐件 put / del，用 LockService 防兩部機同時寫撞
 const SHEET = '想買';
 const COLS = ['id', 'name', 'who', 'shop', 'day', 'budget', 'price', 'link', 'note', 'done', 'ts'];
+// Web app 入面 getActive() 可能係 null（script 冇綁定 Sheet），要填 Sheet ID（網址 /d/ 後面嗰段）
+const SHEET_ID = '';
 
 // 攞（冇就開）工作表；全表設純文字，防 Sheets 將日期 / 數字自動轉格式
 function sheet_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = SpreadsheetApp.getActive() || SpreadsheetApp.openById(SHEET_ID);
   let s = ss.getSheetByName(SHEET);
   if (!s) {
     s = ss.insertSheet(SHEET);
@@ -47,8 +49,9 @@ function doPost(e) {
       const it = b.item;
       it.ts = new Date().toISOString();
       const row = COLS.map(c => String(it[c] == null ? '' : it[c]).slice(0, 500));
-      if (i > 0) s.getRange(i + 1, 1, 1, COLS.length).setValues([row]);
-      else s.appendRow(row);
+      // 寫入前逐行設純文字：appendRow 會無視欄格式，將 2027-01-03 轉做日期
+      if (i > 0) s.getRange(i + 1, 1, 1, COLS.length).setNumberFormat('@').setValues([row]);
+      else s.getRange(s.getLastRow() + 1, 1, 1, COLS.length).setNumberFormat('@').setValues([row]);
     }
     return out_({ items: rows_(s) });
   } finally {

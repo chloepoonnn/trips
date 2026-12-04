@@ -241,6 +241,15 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
 .addb{width:34px;height:34px;border-radius:50%;background:var(--acbg);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .addb svg{width:18px;height:18px}
 .tf{font-size:12.5px;color:var(--ok);margin:-2px 4px 8px}
+.shimg{width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--sf2);cursor:zoom-in;margin-top:-2px}
+.shimg.big{width:72px;height:72px;cursor:default}
+.phrow{display:flex;gap:8px;align-items:center}
+.phrow .btn{flex:1;height:40px;font-size:14px}
+.lb{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px calc(20px + var(--sb))}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:72dvh;border-radius:12px;background:#fff}
+.lb-n{color:#fff;font-size:20px;font-weight:700;margin-top:14px;text-align:center;line-height:1.35}
+.lb-h{color:rgba(255,255,255,.6);font-size:13px;margin-top:10px}
 
 .empty{text-align:center;color:var(--mt);padding:28px 16px;font-size:14px}
 @media (hover:hover) and (pointer:fine){.row:hover{background:#FAF9F7}.chip:hover{border-color:#CFCAC4}}
@@ -332,6 +341,7 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
   <div id="lug-content"></div>
 </div>
 
+<div class="lb" id="lb" hidden role="dialog" aria-label="相片"><img id="lb-img" alt=""><div class="lb-n" id="lb-n"></div><div class="lb-h">撳任何位置關閉</div></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><button class="sh-x" id="sheet-x" aria-label="關閉"><svg class="i"><use href="#i-x"/></svg></button><div id="sheet-body"></div></div>
 
@@ -1238,7 +1248,18 @@ const shopItems=()=>lsg(SK).items||[];
 const shopUrl=()=>{try{return localStorage.getItem(SU)||''}catch{return''}};
 const yen=n=>'¥'+Number(n).toLocaleString();
 // Sheet 一律存文字，返嚟要轉返數字 / boolean
-const normItem=x=>({...x,id:String(x.id),done:x.done===true||x.done==='1',budget:+x.budget||0,price:+x.price||0});
+const IMGOK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/; // 只准自己縮過嘅 dataURL
+const normItem=x=>({...x,id:String(x.id),done:x.done===true||x.done==='1',budget:+x.budget||0,price:+x.price||0,img:IMGOK.test(x.img||'')?x.img:''});
+// 相片縮到長邊 320px JPEG，控制喺 Sheet 一格（50,000 字元）以內
+function shrinkImg(file){return new Promise((ok,ng)=>{
+  const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{URL.revokeObjectURL(u);
+    const s=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    let q=.75,d;do{d=c.toDataURL('image/jpeg',q);q-=.1}while(d.length>45000&&q>.25);
+    d.length>45000?ng():ok(d)};
+  im.onerror=()=>{URL.revokeObjectURL(u);ng()};im.src=u})}
 function renderShopAll(){if(curPage==='shop')renderShop();if(curPage==='itin')renderItin()}
 function shopOp(op){
   let items=shopItems();
@@ -1253,13 +1274,12 @@ function shopOp(op){
 async function shopSync(){
   const url=shopUrl();if(!url||syncBusy)return;syncBusy=true;
   try{
-    let res;
     for(let q=lsg(SQ).q||[];q.length;q=lsg(SQ).q||[]){
-      res=await (await fetch(url,{method:'POST',body:JSON.stringify(q[0])})).json();
-      if(!res.items)throw 0;
+      const r=await (await fetch(url,{method:'POST',body:JSON.stringify(q[0])})).json();
+      if(!r.ok&&!r.items)throw 0;
       lss(SQ,{q:(lsg(SQ).q||[]).slice(1)});
     }
-    if(!res)res=await (await fetch(url)).json();
+    const res=await (await fetch(url)).json(); // 送完 queue 先攞一次最新清單（有相，唔好每個改動都攞）
     if(!res.items)throw 0;
     lss(SK,{items:res.items.map(normItem)});syncSt='ok';
   }catch{syncSt='err'}
@@ -1271,6 +1291,7 @@ function shopRow(x){
   const meta=[x.who,x.shop,amt].filter(Boolean).join(' · ');
   const lk=/^https?:\/\//i.test(x.link||'')?x.link:''; // 只准 http(s)，防 javascript: link
   return`<div class="td${x.done?' ok':''}"><button class="ck${x.done?' on':''}" data-shck="${esc(x.id)}" aria-label="買咗">${ic('check')}</button>
+    ${x.img?`<img class="shimg" src="${x.img}" data-shimg="${esc(x.id)}" alt="${esc(x.name)}">`:''}
     <div class="main" data-shed="${esc(x.id)}" style="cursor:pointer"><div class="t">${esc(x.name)}</div>${meta?`<div class="n">${esc(meta)}</div>`:''}${x.note?`<div class="n">${esc(x.note)}</div>`:''}</div>
     ${lk?`<a class="lk" href="${esc(lk)}" target="_blank" rel="noopener" aria-label="開連結">${ic('ext')}</a>`:''}</div>`;
 }
@@ -1310,6 +1331,10 @@ function shopForm(id){
       <datalist id="shop-dl">${shops.map(s=>`<option value="${esc(clean(s))}">`).join('')}</datalist>
       <label class="f">邊日買<select name="day">${opts}</select></label>
       <div class="two"><label class="f">預算 ¥<input name="budget" inputmode="numeric" pattern="[0-9]*" value="${x.budget||''}"></label><label class="f">實際價錢 ¥<input name="price" inputmode="numeric" pattern="[0-9]*" value="${x.price||''}"></label></div>
+      <div class="f">相片（喺店撳開俾店員睇）<div class="phrow"><img id="shf-prev" class="shimg big" alt=""${x.img?` src="${x.img}"`:' hidden'}>
+        <label class="btn"><input type="file" accept="image/*" id="shf-file" hidden>${x.img?'換相':'揀相 / 影相'}</label>
+        <button type="button" class="btn" id="shf-rm"${x.img?'':' hidden'}>刪相</button></div>
+        <input type="hidden" name="img" value="${x.img||''}"></div>
       <label class="f">連結（IG / 官網）<input name="link" type="url" maxlength="400" value="${esc(x.link||'')}" placeholder="https://"></label>
       <label class="f">備註<input name="note" maxlength="200" value="${esc(x.note||'')}" placeholder="色號、尺碼、限定款…"></label>
       <div class="sh-acts"><button type="submit" class="btn pri">儲存</button>${id?`<button type="button" class="btn" data-shdel="${esc(id)}">刪除</button>`:'<button type="button" class="btn" id="sheet-x2">取消</button>'}</div>
@@ -1339,7 +1364,7 @@ document.addEventListener('submit',e=>{
     const old=shopItems().find(x=>x.id===id);
     if(!g('name'))return;
     shopOp({op:'put',item:{id:id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:g('name'),who:g('who'),shop:g('shop'),day:g('day'),
-      budget:+g('budget').replace(/\D/g,'')||0,price:+g('price').replace(/\D/g,'')||0,link:/^https?:\/\//i.test(g('link'))?g('link'):'',note:g('note'),done:old?old.done:false}});
+      budget:+g('budget').replace(/\D/g,'')||0,price:+g('price').replace(/\D/g,'')||0,link:/^https?:\/\//i.test(g('link'))?g('link'):'',note:g('note'),img:IMGOK.test(g('img'))?g('img'):'',done:old?old.done:false}});
     closeSheet();
   }
   if(fm.id==='shset'){
@@ -1352,6 +1377,9 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('click',e=>{
   const T=sel=>e.target.closest(sel);let x;
+  if(x=T('[data-shimg]')){const it=shopItems().find(i=>i.id===x.dataset.shimg);if(it&&it.img){document.getElementById('lb-img').src=it.img;document.getElementById('lb-n').textContent=it.name;document.getElementById('lb').hidden=false}return}
+  if(T('#lb')){document.getElementById('lb').hidden=true;return}
+  if(T('#shf-rm')){const f=document.getElementById('shf');f.img.value='';const p=document.getElementById('shf-prev');p.hidden=true;p.removeAttribute('src');T('#shf-rm').hidden=true;return}
   if(x=T('[data-shck]')){const it=shopItems().find(i=>i.id===x.dataset.shck);if(it)shopOp({op:'put',item:{...it,done:!it.done}});return}
   if(x=T('[data-shed]')){shopForm(x.dataset.shed);return}
   if(T('[data-shnew]')){shopForm('');return}
@@ -1362,6 +1390,14 @@ document.addEventListener('click',e=>{
   if(T('#sheet-x2')){closeSheet();return}
   if(T('[data-shcopy]')){const l=location.origin+location.pathname+'#sync='+encodeURIComponent(shopUrl());(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>alert('已複製，send 俾另一半，佢開一次就會自動設好'),()=>prompt('複製呢條連結',l));return}
 });
+document.addEventListener('change',e=>{
+  if(e.target.id!=='shf-file'||!e.target.files[0])return;
+  shrinkImg(e.target.files[0]).then(d=>{
+    const f=document.getElementById('shf'),p=document.getElementById('shf-prev');if(!f)return;
+    f.img.value=d;p.src=d;p.hidden=false;document.getElementById('shf-rm').hidden=false;
+  }).catch(()=>alert('張相讀唔到，試另一張'));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').hidden=true});
 // 另一半開「#sync=URL」連結：自動存 URL，再清走 hash
 if(location.hash.startsWith('#sync=')){
   const u=decodeURIComponent(location.hash.slice(6));

@@ -1,7 +1,7 @@
 // 東京行程「想買」清單同步：貼入 Google Sheet 嘅 Apps Script，部署做 Web app（存取權：任何人）
 // 每件一行；page 逐件 put / del，用 LockService 防兩部機同時寫撞
 const SHEET = '想買';
-const COLS = ['id', 'name', 'who', 'shop', 'day', 'budget', 'price', 'link', 'note', 'done', 'ts'];
+const COLS = ['id', 'name', 'who', 'shop', 'day', 'budget', 'price', 'link', 'note', 'done', 'ts', 'img'];
 // Web app 入面 getActive() 可能係 null（script 冇綁定 Sheet），要填 Sheet ID（網址 /d/ 後面嗰段）
 const SHEET_ID = '';
 
@@ -33,7 +33,7 @@ function doGet() {
   return out_({ items: rows_(sheet_()) });
 }
 
-// POST {op:'put', item} 或 {op:'del', id}；回傳最新成張清單
+// POST {op:'put', item} 或 {op:'del', id}
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -48,12 +48,13 @@ function doPost(e) {
     } else if (b.op === 'put') {
       const it = b.item;
       it.ts = new Date().toISOString();
-      const row = COLS.map(c => String(it[c] == null ? '' : it[c]).slice(0, 500));
+      // img 係縮細咗嘅 JPEG dataURL，Sheet 一格上限 50,000 字元
+      const row = COLS.map(c => String(it[c] == null ? '' : it[c]).slice(0, c === 'img' ? 49000 : 500));
       // 寫入前逐行設純文字：appendRow 會無視欄格式，將 2027-01-03 轉做日期
       if (i > 0) s.getRange(i + 1, 1, 1, COLS.length).setNumberFormat('@').setValues([row]);
       else s.getRange(s.getLastRow() + 1, 1, 1, COLS.length).setNumberFormat('@').setValues([row]);
     }
-    return out_({ items: rows_(s) });
+    return out_({ ok: 1 }); // 唔回傳成張清單（有相好大），page 送完 queue 再 GET 一次
   } finally {
     lock.releaseLock();
   }

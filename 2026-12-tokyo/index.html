@@ -611,7 +611,8 @@ const TODO=[
   {g:'🔴 最急',items:[
     {id:'sky',t:'Shibuya Sky 日落時段（1/2）',dl:'12/19',n:'官網：「2週間先の日付まで販売」→ 1/2 嘅飛 12/19 開賣（開賣時間官網冇寫，網上講日本 0:00＝香港 12/18 23:00）。1/2 官網短縮營業 11:20–22:30，日落約 16:40 唔受影響。日落時段幾分鐘爆，一開就買',lk:'https://www.shibuya-scramble-square.com/sky/'},
     {id:'cafe',t:'Pokémon Café（1/3 場）',dl:'12/3 18:00 JST（香港 17:00）',n:'31 日前開放，一開即搶｜只可網上預約',lk:'https://reserve.pokemon-cafe.jp'},
-    {id:'mohe',t:'💕 1/1 晚 もへじ 文字燒（anniversary）',dl:'而家',n:'打 03-6803-0083：問 1/1 有冇開、幾點閂，訂 20:00 兩位（有包廂）｜網上訂位未搵到',lk:'https://gh04604.gorp.jp/'},
+    {id:'here',t:'問 &Here 12/31 提早 check-in / 用大浴場',dl:'而家',n:'官網冇 email，用查詢表格或打 03-6240-1161｜唔得就落機去泉天空の湯',lk:'https://andherehotels.jp/tokyoueno/en/contact/?id=Contact'},
+    {id:'mohe',t:'💕 1/1 晚 もへじ 文字燒（anniversary）',dl:'而家',n:'打 03-6803-0083：問 1/1 有冇開、幾點閂，訂 20:30 兩位（有包廂）｜網上訂位未搵到',lk:'https://gh04604.gorp.jp/'},
     {id:'kanimitsu',t:'🦀 1/5 晚 銀座 蟹みつ（活毛蟹 course）',dl:'而家',n:'一休揀 1/5，揀到即係有開｜冇位就 book 銀座 わだつみ（03-5962-8726）',lk:'https://restaurant.ikyu.com/105637/'},
     {id:'sakurai',t:'櫻井焙茶研究所（1/5）',dl:'而家',n:'Spiral 大廈 12/30–1/3 休，只可 1/5｜8 席，約一個月前爆',lk:'https://www.tablecheck.com/en/sakurai-tea/reserve'},
   ]},
@@ -653,15 +654,16 @@ const LUGGAGE={
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const HOTEL=[35.7090,139.7713];
 const ITIN=[
-  {iso:'2026-12-31',date:'12/31 (四)',city:'⛩️ 羽田 → 神田 → 駒込 → 池袋',theme:'🛬 抵達・神社・Mega Tokyo・倒數',steps:[
-    {tm:'清晨',tp:'transport',ti:'抵達羽田 HND',sub:'UO624｜京急直通都營淺草線 / 單軌 + JR 去上野，約 45 分鐘'},
-    {tm:'早上',tp:'hotel',ti:'&Here TOKYO UENO 寄存行李',sub:'未 check-in 先寄存',geo:HOTEL},
-    {tm:'09:00',tp:'shrine',ti:'神田明神',sub:'hotel 行約 20 分鐘｜大晦日日間未算多人',geo:[35.7020,139.7680],ref:'神田明神'},
-    {tm:'10:30',tp:'shrine',ti:'駒込妙義神社',sub:'勝守、黑貓御守｜授與所 12/31 9:00–16:00',geo:[35.7365,139.7465],ref:'駒込妙義神社'},
+  {iso:'2026-12-31',date:'12/31 (四)',city:'⛩️ 羽田 → 駒込 → 池袋 → 神田 → 上野',theme:'🛬 抵達・神社・Mega Tokyo・倒數',steps:[
+    {tm:'05:00',tp:'transport',ti:'抵達羽田 T3',sub:'UO624｜&Here 准提早 check-in 就直接返 hotel 瞓，跳過下一步'},
+    {tm:'06:00',tp:'hotel',ti:'泉天空の湯 沖涼、浸溫泉、瞓一陣',sub:'羽田 Airport Garden，同 T3 連住｜¥4,800／位，唔使預約｜浴場 10:00 閂，09:00 走'},
+    {tm:'10:00',tp:'hotel',ti:'&Here TOKYO UENO 寄存行李',sub:'官網 FAQ：check-in 前可寄存｜羽田去上野約 45–50 分鐘',geo:HOTEL},
+    {tm:'11:00',tp:'shrine',ti:'駒込妙義神社',sub:'勝守、黑貓御守｜授與所 12/31 9:00–16:00',geo:[35.7365,139.7465],ref:'駒込妙義神社'},
     {tm:'12:00',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'山手線去池袋｜去年 12/31 10:00–18:00｜Sunshine City 食午餐',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
     {tm:'下晝',tp:'shopping',ti:'（可選）#Workman Girl 池袋',sub:'同 Mega Tokyo 同一個商場',fx:true,geo:[35.7290,139.7190],ref:'#Workman Girl 池袋'},
-    {tm:'15:00',tp:'hotel',ti:'返 hotel check-in，瞓一陣',sub:'紅眼機 + 夜晚倒數，要叉電',fx:true,geo:HOTEL},
-    {tm:'晚上',tp:'food',ti:'上野 / 淺草食晚餐',sub:'燒肉玄全年無休｜阿美橫町',fx:true},
+    {tm:'15:00',tp:'shrine',ti:'神田明神',sub:'池袋搭丸ノ内線直達御茶ノ水約 15 分鐘，行 5 分鐘｜12/31 授與所時間未確認（另一 AI 話 9:00–18:00，官網搵唔到）',geo:[35.7020,139.7680],ref:'神田明神'},
+    {tm:'16:30',tp:'hotel',ti:'行返 &Here check-in',sub:'神田明神行約 15 分鐘｜擺低戰利品、換衫',geo:HOTEL},
+    {tm:'17:30',tp:'food',ti:'阿美橫町 + 上野晚餐',sub:'年尾年貨市場｜燒肉玄全年無休',fx:true},
     {tm:'23:00',tp:'shrine',ti:'🎆 湯島天滿宮倒數',sub:'hotel 行 5 分鐘｜0 時前後最多人，排 2–3 小時｜有屋台',bk:true,geo:[35.7078,139.7680],ref:'湯島天滿宮'},
   ],opt:'⚠️ 12/31 好多店提早閂門｜倒數排完隊可能 2–3 點先返 hotel，1/1 唔使早起',
   pick:['神田明神','駒込妙義神社','Pokémon Center MEGA TOKYO','#Workman Girl 池袋','鶏の穴','阿美橫町（藥妝 + 手信）','月島もんじゃ もへじ 上野分店','一頭買焼肉 玄 浅草本店','HARBS 上野 PARCO_ya','湯島天滿宮']},
@@ -669,7 +671,7 @@ const ITIN=[
     {tm:'11:00',tp:'transport',ti:'上野 → 東京站八重洲，搭高速巴士',sub:'倒數夜瞓得遲，揀 11:00 左右班次｜約 1 小時 40 分鐘｜元旦班次要預早訂座'},
     {tm:'12:45',tp:'shopping',ti:'御殿場 Premium Outlets 初賣',sub:'去年 1/1 9:00–20:00｜福袋 + NEW YEAR SALE｜天晴望富士山',geo:[35.3069,138.9660],ref:'御殿場 Premium Outlets'},
     {tm:'17:00',tp:'transport',ti:'回程巴士',sub:'初賣日東名高速可能塞車，預鬆時間'},
-    {tm:'20:00',tp:'food',ti:'💕 5 個月 anniversary：もへじ 文字燒',sub:'東京站 JR 去上野 7 分鐘｜打 03-6803-0083 訂位 + 問 1/1 營業｜後備：燒肉玄（全年無休）',geo:[35.7108,139.7752],ref:'月島もんじゃ もへじ 上野分店'},
+    {tm:'20:30',tp:'food',ti:'💕 5 個月 anniversary：もへじ 文字燒',sub:'巴士塞車可能 19:30 後先返到，訂 20:30｜東京站 JR 去上野 7 分鐘｜打 03-6803-0083 訂位 + 問 1/1 營業｜後備：燒肉玄（全年無休）',geo:[35.7108,139.7752],ref:'月島もんじゃ もへじ 上野分店'},
   ],opt:'⚠️ 初賣日好多人，熱門福袋朝早已經排長龍；倒數完晏啲起身，唔使搶頭位',
   pick:['御殿場 Premium Outlets','月島もんじゃ もへじ 上野分店','一頭買焼肉 玄 浅草本店']},
   {iso:'2027-01-02',date:'1/2 (六)',city:'🏙️ 新宿 → 澀谷',theme:'🛍️ BEAMS 新年 sale・Shibuya Sky 日落',steps:[
@@ -687,14 +689,14 @@ const ITIN=[
     {tm:'下晝',tp:'shopping',ti:'銀座：Hermès / Chanel / 三越 / GINZA SIX',sub:'帶護照 tax-free',fx:true,geo:[35.6716,139.7637],ref:'Maison Hermès 銀座'},
     {tm:'17:00+',tp:'food',ti:'銀座晚餐（未定）',sub:'蟹改咗 1/5 蟹みつ｜可選しゃぶ葉、十二天、Chikamitsu',fx:true},
     {tm:'18:30',tp:'activity',ti:'（可選）東品川 Miffy 燈飾',sub:'21:00 熄燈，所以排喺鐵塔之前｜去之前睇 IG 實景先決定｜銀座 → 濱松町（山手線）→ 單軌電車 天王洲アイル，約 20 分鐘｜海邊凍',fx:true,geo:[35.6169,139.7491],ref:'東品川海上公園 ミッフィーはなのひろば イルミネーション'},
-    {tm:'20:00',tp:'activity',ti:'🗼 東京鐵塔夜景',sub:'銀座 → 日比谷線神谷町 / 淺草線大門約 15 分鐘；由 Miffy 燈飾返濱松町行 15 分鐘｜平時 9:00–23:00（新年時間未公布）',geo:[35.6586,139.7454],ref:'東京タワー（東京鐵塔）'},
+    {tm:'20:00',tp:'activity',ti:'🗼 東京鐵塔夜景（主）',sub:'銀座 → 日比谷線神谷町 / 淺草線大門約 15 分鐘；由 Miffy 燈飾返濱松町行 15 分鐘｜平時 9:00–23:00、22:30 最後入場（新年時間未公布）｜攰或者凍就 skip Miffy 直接嚟',geo:[35.6586,139.7454],ref:'東京タワー（東京鐵塔）'},
   ],pick:['Pokémon Center TOKYO DX + Pokémon Café','Pokémon Store 東京站','Maison Hermès 銀座','CHANEL 銀座','銀座三越 / GINZA SIX','UNIQLO TOKYO / 銀座（Uniqlo U 全系列）','Workman Colors 銀座','小網神社','IPPUKU & MATCHA 日本橋','MATCHAMON TOFROM 八重洲','BONGEN COFFEE 日本橋','DOLCE TACUBO GINZA','QUOLOFUNE 銀座蜂蜜カステラ（黒船）','Mixology Salon（GINZA SIX 13F）','焼肉やっちゃん 神田店','すき焼き十二天 丸の内','AUXAMIS TOKYO','HARBS 丸の內大廈','銀座 ちかみつ Chikamitsu','銀座 個室 蟹料理 わだつみ','銀座 個室 蟹しき','東京 京橋 蟹ひで','銀座 蟹 あかつき','銀座 きた福','しゃぶ葉 マロニエゲート銀座2店（松葉蟹放題）','東品川海上公園 ミッフィーはなのひろば イルミネーション','東京タワー（東京鐵塔）']},
   {iso:'2027-01-04',date:'1/4 (一)',city:'⚡ 上野 → 讀賣樂園',theme:'⚡ PokéPark KANTO 全日',steps:[
     {tm:'09:30',tp:'transport',ti:'上野 → 新宿 → 京王よみうりランド',sub:'山手線去新宿，轉京王線約 25–35 分鐘（可能要喺調布轉車）+ Sky Shuttle 吊車 10 分鐘｜全程約 75–90 分鐘'},
     {tm:'11:00',tp:'pokemon',ti:'PokéPark KANTO 開門 · Sedge Town',sub:'Pokémon Center、表演、機動遊戲｜園內食午餐',geo:[35.6255,139.5175],ref:'PokéPark KANTO（讀賣樂園）'},
     {tm:'15:00',tp:'pokemon',ti:'Pokémon Forest',sub:'入場時段內要入，唔可以再入｜行 60–90 分鐘，後半段天開始黑',bk:true,geo:[35.6255,139.5175],ref:'PokéPark KANTO（讀賣樂園）'},
     {tm:'17:00',tp:'pokemon',ti:'Sedge Town 再行 / 買手信',sub:'19:00 閂',fx:true},
-    {tm:'晚上',tp:'food',ti:'晚餐（新宿或者返上野）',sub:'新宿：牛たん 荒、陽ノ鳥、蟹料理｜上野：もへじ、燒肉玄',fx:true},
+    {tm:'晚上',tp:'food',ti:'晚餐（喺新宿食）',sub:'回程經新宿，唔好返到上野先搵｜牛たん 荒、陽ノ鳥、AFURI',fx:true},
   ],opt:'⚠️ 星期一休：ノ音、育てるタオル',
   pick:['PokéPark KANTO（讀賣樂園）','牛たん 荒 新宿西口店','陽ノ鳥 Hinotori','風雲児 新宿本店','AFURI 新宿 LUMINE 1','新宿 かに月','新宿 個室 蟹でら','焼肉やっちゃん 神田店','月島もんじゃ もへじ 上野分店','一頭買焼肉 玄 浅草本店']},
   {iso:'2027-01-05',date:'1/5 (二)',city:'💍 原宿 → 表參道 → 銀座',theme:'💍 東郷神社・情侶 Ring・表參道',steps:[
@@ -702,7 +704,7 @@ const ITIN=[
     {tm:'09:30',tp:'shrine',ti:'東郷神社 Sanrio 御守',sub:'新年專櫃去年開到 1/8，越遲款式越少｜每款限 1 個｜行去 ringram 約 5 分鐘',geo:[35.6707,139.7050],ref:'東郷神社'},
     {tm:'10:30',tp:'activity',ti:'✅ 情侶 Ring｜ringram 表參道店（已訂）',sub:'約 2 小時，即日攞走｜神宮前 4-26-3 原宿 MITTE A 棟｜明治神宮前站行 5 分鐘｜03-6427-9192',geo:[35.6697,139.7072],ref:'ringram 表參道店（情侶 Ring）'},
     {tm:'12:30',tp:'food',ti:'午餐：Menchirashi / CHERMSIDE',sub:'兩間都要排隊',fx:true,geo:[35.6665,139.7045],ref:'麺散 MENCHIRASHI'},
-    {tm:'14:00',tp:'shopping',ti:'另一半 shopping 時間（2 小時）',sub:'育てるタオル / HUMAN MADE / 表參道 / 原宿｜順路 Pokémon Center Shibuya（渋谷 PARCO 6F）',fx:true,geo:[35.6680,139.7120],ref:'育てるタオル 表參道 Showroom'},
+    {tm:'14:00',tp:'shopping',ti:'另一半 shopping 時間（2 小時）',sub:'育てるタオル / HUMAN MADE / 表參道 / 原宿｜（可選）Pokémon Center Shibuya：表參道去澀谷銀座線 1 個站，再由澀谷搭銀座線直落銀座食晚飯',fx:true,geo:[35.6680,139.7120],ref:'育てるタオル 表參道 Showroom'},
     {tm:'晚上',tp:'food',ti:'🦀 銀座 蟹みつ（活毛蟹 course）',sub:'表參道搭銀座線直達銀座約 15 分鐘｜一休訂，揀「活毛蟹」course｜冇位就 book 銀座 わだつみ｜Peter Luger 改做可選',geo:[35.6720,139.7620],ref:'銀座 蟹みつ（活毛蟹）'},
     {tm:'夜',tp:'food',ti:'（可選）Tokyo Confidential bar',sub:'麻布十番',fx:true,geo:[35.6555,139.7365],ref:'TOKYO CONFIDENTIAL（Bar）'},
   ],opt:'築地改咗 1/6 朝早去｜想食鮨國（逢三休）先要今日 07:30 去築地再趕 09:30 東郷神社，會好趕',

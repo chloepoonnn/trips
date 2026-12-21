@@ -657,15 +657,14 @@ const LUGGAGE={
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const HOTEL=[35.7090,139.7713];
 const ITIN=[
-  {iso:'2026-12-31',date:'12/31 (四)',city:'⛩️ 羽田 → 駒込 → 池袋 → 神田 → 上野',theme:'🛬 抵達・神社・Mega Tokyo・倒數',steps:[
+  {iso:'2026-12-31',date:'12/31 (四)',city:'⛩️ 羽田 → 池袋 → 駒込 → 上野',theme:'🛬 抵達・Mega Tokyo・神社・倒數',steps:[
     {tm:'05:00',tp:'transport',ti:'抵達羽田 T3',sub:'UO624｜&Here 准提早 check-in 就直接返 hotel 瞓，跳過下一步'},
     {tm:'06:00',tp:'hotel',ti:'泉天空の湯 沖涼、浸溫泉、瞓一陣',sub:'羽田 Airport Garden，同 T3 連住｜¥4,800／位，唔使預約（人多會限入場）｜01:00–05:00 在館加深夜費 ¥4,000，過埋關 05:00 後先入應該唔使俾，入場時問清楚｜浴場 10:00 閂，09:00 走'},
     {tm:'10:00',tp:'hotel',ti:'&Here TOKYO UENO 寄存行李',sub:'官網 FAQ：check-in 前可寄存｜羽田去上野約 45–50 分鐘',geo:HOTEL},
-    {tm:'11:00',tp:'shrine',ti:'駒込妙義神社',sub:'勝守、黑貓御守｜授與所 12/31 9:00–16:00',geo:[35.7365,139.7465],ref:'駒込妙義神社'},
-    {tm:'12:00',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'山手線去池袋｜去年 12/31 10:00–18:00｜Sunshine City 食午餐',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
-    {tm:'下晝',tp:'shopping',ti:'（可選）#Workman Girl 池袋',sub:'同 Mega Tokyo 同一個商場',fx:true,geo:[35.7290,139.7190],ref:'#Workman Girl 池袋'},
-    {tm:'15:00',tp:'shrine',ti:'神田明神',sub:'池袋搭丸ノ内線直達御茶ノ水約 15 分鐘，行 5 分鐘｜12/31 授與所時間未確認（另一 AI 話 9:00–18:00，官網搵唔到）',geo:[35.7020,139.7680],ref:'神田明神'},
-    {tm:'16:30',tp:'hotel',ti:'行返 &Here check-in',sub:'神田明神行約 15 分鐘｜擺低戰利品、換衫',geo:HOTEL},
+    {tm:'10:30',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'上野搭山手線去池袋約 17 分鐘｜去年 12/31 10:00–18:00｜Sunshine City 食午餐',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
+    {tm:'下晝',tp:'shopping',ti:'#Workman Girl 池袋（有男裝）',sub:'Sunshine City アルパ 2F，同 Workman Shoes 打通｜品牌講大約 4 成女裝、4 成男裝、2 成男女都啱｜⚠️ 15:00 一定要離開池袋',fx:true,geo:[35.7290,139.7190],ref:'#Workman Girl 池袋'},
+    {tm:'15:15',tp:'shrine',ti:'（可選）駒込妙義神社',sub:'回程順路：池袋搭山手線 3 個站約 7 分鐘｜勝守、黑貓御守｜授與所 12/31 開到 16:00，15:30 前要到｜池袋行過龍就唔去，直接返上野',fx:true,geo:[35.7365,139.7465],ref:'駒込妙義神社'},
+    {tm:'16:00',tp:'hotel',ti:'返 &Here check-in',sub:'駒込搭山手線返上野約 10 分鐘，再行約 10 分鐘｜擺低戰利品、換衫｜神田明神改做 1/6 可選',geo:HOTEL},
     {tm:'16:45',tp:'shopping',ti:'🦀 阿美橫町買熟蟹（ボイル蟹）',sub:'年貨市場，蟹同三文魚籽最多｜叫檔主幫手剪開，hotel 冇工具｜平時約 19:00–20:00 收，12/31 時間未確認｜買完擺返 hotel',geo:[35.7100,139.7745],ref:'阿美橫町（藥妝 + 手信）'},
     {tm:'18:00',tp:'food',ti:'💕 もへじ 文字燒（anniversary 前夕）',sub:'mm 最鍾意｜打 03-6803-0083 訂 18:00 兩位（有包廂），網上訂位未搵到｜23:00 收（所以唔排 1/1 晚）',geo:[35.7108,139.7752],ref:'月島もんじゃ もへじ 上野分店'},
     {tm:'19:30',tp:'hotel',ti:'返 hotel 食蟹、瞓一陣',sub:'22:45 出發去湯島',geo:HOTEL},

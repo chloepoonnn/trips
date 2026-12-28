@@ -490,7 +490,7 @@ shinjuku:[
   ['新宿 かに月','新宿站附近','新宿站行 2 分鐘',
    '🦀 活蟹會席，¥4,980 起｜地址同新年營業未核實，揀咗再 check','crab','food',null,null,''],
   ['新宿 個室 蟹でら','新宿区西新宿1-4-5 明広ビル 3F-1','新宿西口站行 1 分鐘',
-   '🦀 個室蟹會席，¥7,900 起｜排咗 1/2 晚 19:30｜17:00–23:30，冇定休｜1/2 有冇開未見公告，一休揀到日子就得｜03-5989-0224','book crab ny','food',null,null,'https://restaurant.ikyu.com/155376/'],
+   '🦀 個室蟹會席，¥7,900 起｜✅ 已訂 1/2 晚 20:00｜17:00–23:30，冇定休｜03-5989-0224','book crab ny','food',null,null,'https://restaurant.ikyu.com/155376/'],
   ['陽ノ鳥 Hinotori','新宿区西新宿7-22-48','新宿站西口行 5 分鐘',
    '🐔 燒鳥居酒屋（前身「焼鳥けいじ」）｜約 ¥4–5k｜33 席，TableCheck 或打 03-5338-2207 訂｜只收 cashless，繁忙時限坐 2 小時｜丸ノ内線西新宿站 2 番口行 4 分鐘｜平日 17:00–23:00｜新年：官網公告 12/31–1/1 休、1/2 起營業，冇寫 1/4 休（TableCheck 揀到 1/4 即係有開）','igreel book ny','food',35.6960,139.6965,'https://www.tablecheck.com/shops/yakitorri-hinotori/reserve'],
   ['風雲児 新宿本店','渋谷区代々木2-14-3 1F','新宿站南口行 6 分鐘',
@@ -611,13 +611,13 @@ const TODO=[
   {g:'🔴 最急',items:[
     {id:'sky',t:'✅ SHIBUYA SKY（1/5 15:00）',dl:'已訂',n:'1/5 15:00–15:19 入場，留到日落約 16:40｜1/4 或之前可免費取消',lk:'https://shibuyasky-ticket.triplabo.jp'},
     {id:'cafe',t:'Pokémon Café（1/3 場）',dl:'12/3 18:00 JST（香港 17:00）',n:'31 日前開放，一開即搶｜只可網上預約',lk:'https://reserve.pokemon-cafe.jp'},
-    {id:'airporter',t:'🧳 Airporter 寄行李（羽田 T3 → &Here）',dl:'12/30 23:00 前（日本時間）',n:'網上訂 12/31、羽田 → &Here TOKYO UENO，揀到先俾錢｜大喼（三邊合計 160cm、30kg 內）¥2,200／件｜揀唔到就用 ecbo（T3 站 2 樓，7:00 開，¥2,100／件）',lk:'https://airporter.co.jp/order/create/order/?city=tokyo'},
+    {id:'airporter',t:'✅ Airporter 寄行李（羽田 T3 → &Here）',dl:'已訂',n:'已付款，2 件大喼 ¥4,400｜12/31 朝早 T3 2 樓 JAL ABC 櫃位交，20:00 後 hotel 攞',lk:''},
     {id:'sushikuni',t:'🍣 12/31 朝 鮨國（海膽丼）：唔使訂，直接去',dl:'12/30 睇 IG',n:'今年 12/31 未有公告｜賣完就收｜冇開就直接去池袋食ひもかわ桐生（闊烏冬）',lk:'https://www.instagram.com/tsukiji_sushikuni/'},
     {id:'here',t:'問 &Here 12/31 代收行李 / 提早 check-in / 用大浴場',dl:'而家',n:'官網冇 email，用查詢表格或打 03-6240-1161｜話俾佢知 Airporter 會送喼到｜提早 check-in 唔得就落機去泉天空の湯',lk:'https://andherehotels.jp/tokyoueno/en/contact/?id=Contact'},
     {id:'mohe19',t:'💕 12/31 晚 もへじ（文字燒）19:00',dl:'而家',n:'用 AutoReserve 訂 19:00 兩位，唔使打電話｜23:00 收',lk:'https://autoreserve.com/'},
     {id:'gonbei',t:'👅 1/1 晚 権兵衛 上野本店（牛舌）：唔 book，睇開唔開',dl:'12/31',n:'ぐるなび 揀 1/1、2 位，22:45／23:00 有 ◯ 即係大機會開｜冇 ◯ 就睇旬蔵（炭燒牛舌）｜唔好 book：前一日或即日取消每位 ¥3,000',lk:'https://r.gnavi.co.jp/ghes400/'},
     {id:'namaiki',t:'🥩 1/5 晚 生粋（燒肉）：唔 book，即日睇',dl:'1/5 當日',n:'TableCheck 睇 20:15 兩位有冇位｜¥9,380／位 + 10%，限 2 小時｜冇位就去房家（燒肉，上野六丁目）',lk:'https://www.tablecheck.com/ja/shops/namaiki/reserve?start_date=2027-01-05&pax=2'},
-    {id:'crab12',t:'🦀 1/2 晚 蟹でら（蟹會席，新宿）19:30',dl:'而家',n:'一休訂 19:30 兩位，竹 ¥10,900／位｜竹 course 冇寫明蟹種，備註欄寫想要松葉蟹或毛蟹｜book 前睇取消條款',lk:'https://restaurant.ikyu.com/155376/'},
+    {id:'crab12',t:'✅ 1/2 晚 蟹でら（蟹會席，新宿）20:00',dl:'已訂',n:'兩位，松 ¥13,900／位，連 10% 服務費共 ¥30,580，到店付款｜而家取消要收 100%',lk:'https://restaurant.ikyu.com/155376/'},
     {id:'sakurai',t:'櫻井焙茶研究所（1/5）',dl:'而家',n:'Spiral 大廈 12/30–1/3 休，只可 1/5｜8 席，約一個月前爆',lk:'https://www.tablecheck.com/en/sakurai-tea/reserve'},
   ]},
   {g:'🟠 12 月第二個星期前',items:[
@@ -660,7 +660,7 @@ const HOTEL=[35.7090,139.7713];
 const ITIN=[
   {iso:'2026-12-31',date:'12/31 (四)',city:'⛩️ 羽田 → 築地 → 池袋 → 上野',theme:'🛬 抵達・鮨國・Mega Tokyo・食蟹・倒數',steps:[
     {tm:'05:00',tp:'transport',ti:'抵達羽田 T3',sub:'UO624'},
-    {tm:'05:45',tp:'transport',ti:'🧳 Airporter 寄行李去 &Here',sub:'T3 2 樓到着大堂 JAL ABC 櫃位，收件 4:00–14:00｜要 12/30 23:00 前網上訂好，大喼 ¥2,200／件｜喼 20:00 後先到 hotel：護照、藥、尿袋、當晚換洗衫自己揹'},
+    {tm:'05:45',tp:'transport',ti:'✅ Airporter 寄行李去 &Here（已訂）',sub:'T3 2 樓到着大堂 JAL ABC 櫃位，收件 4:00–14:00｜已訂已付款，2 件大喼｜喼 20:00 後先到 hotel：護照、藥、尿袋、當晚換洗衫自己揹'},
     {tm:'06:15',tp:'hotel',ti:'泉天空の湯 沖涼、浸溫泉、瞓一陣',sub:'羽田 Airport Garden，同 T3 連住｜¥4,800／位，唔使預約（人多會限入場）｜01:00–05:00 在館加深夜費 ¥4,000，過埋關 05:00 後先入應該唔使俾，入場時問清楚｜浴場 10:00 閂，08:40 走'},
     {tm:'09:40',tp:'food',ti:'🍣 鮨國 海膽丼（待確認有冇開）',sub:'羽田搭京急線去東銀座約 35 分鐘，再行約 10 分鐘｜賣完就收，早啲去排隊｜今年 12/31 未有公告｜冇開就直接去池袋，11:00 食ひもかわ桐生（闊烏冬，12/31 未確認），後備とんかつ丸七（炸豬扒）',geo:[35.6652,139.7703],ref:'鮨國（築地 海膽專門）'},
     {tm:'11:50',tp:'pokemon',ti:'Pokémon Center MEGA TOKYO',sub:'新富町搭有楽町線直去池袋約 25 分鐘｜Sunshine City アルパ官方：12/31 開到 18:00（餐廳都係）',geo:[35.7290,139.7193],ref:'Pokémon Center MEGA TOKYO'},
@@ -687,8 +687,8 @@ const ITIN=[
     {tm:'上午',tp:'shopping',ti:'澀谷行街',sub:'SHIBUYA109 / MIYASHITA PARK，新年營業要 check｜SHIBUYA SKY 係 1/5 15:00',geo:[35.6595,139.6987],ref:'SHIBUYA109 渋谷'},
     {tm:'午餐',tp:'food',ti:'澀谷食午餐（餐廳未定）',sub:'即場揀，唔使訂｜ねぎし 留返 1/4 晚食',fx:true},
     {tm:'下晝',tp:'shopping',ti:'新宿：BEAMS JAPAN / 伊勢丹',sub:'澀谷搭山手線去新宿約 7 分鐘｜BEAMS 去年 1/2 開始冬季 sale｜伊勢丹 1/2 幾點閂要 check｜🎯 飛鏢用品：DARTSHIVE 新宿東口店＋靖国通り店（1/2 照常 12:00–23:00）',geo:[35.6906,139.7019],ref:'BEAMS JAPAN 新宿'},
-    {tm:'19:30',tp:'food',ti:'🦀 蟹でら（蟹會席，新宿西口）',sub:'要訂（一休）｜竹 course ¥10,900／位｜全部包房，2 小時，食到 21:30｜備註欄寫想要松葉蟹或毛蟹',ref:'新宿 個室 蟹でら'},
-    {tm:'21:30',tp:'activity',ti:'🎯 TAITO STATION 新宿歌舞伎町店',sub:'1–4 樓夾公仔，8–9 樓 darts｜平時 10:00–01:00，新年未核實｜00:00 前走，搭 00:12 山手線返上野（之後嗰幾班只到池袋）',fx:true},
+    {tm:'20:00',tp:'food',ti:'✅ 蟹でら（蟹會席，新宿西口，已訂）',sub:'松 course ¥13,900／位，7 道菜｜全部包房，2 小時，食到 22:00｜連 10% 服務費共 ¥30,580，到店付款｜而家取消要收 100%',bk:true,ref:'新宿 個室 蟹でら'},
+    {tm:'22:00',tp:'activity',ti:'🎯 TAITO STATION 新宿歌舞伎町店',sub:'1–4 樓夾公仔，8–9 樓 darts｜平時 10:00–01:00，新年未核實｜00:00 前走，搭 00:12 山手線返上野（之後嗰幾班只到池袋）',fx:true},
   ],opt:'⚠️ 渋谷 PARCO 1/1–1/2 休館（未完全確認），Pokémon Center Shibuya / Nintendo TOKYO 改 1/5 順路',
   pick:['DARTSHIVE 新宿東口店','DARTSHIVE 新宿靖国通り店','ダーツショップ Natural-9 新宿店','DARTSHIVE 渋谷店','BEAMS JAPAN 新宿','LUMINE EST 新宿','伊勢丹 新宿店','SHIBUYA109 渋谷','HARBS LUMINE EST 新宿','MIYASHITA PARK','しゃぶ禅 渋谷店 Shabu-Zen','FREAK\'S STORE 渋谷','Matcha Passport','COVERT COFFEE ROASTERY','しゃぶしゃぶつかだ 渋谷スクランブルスクエア店','風雲児 新宿本店','AFURI 新宿 LUMINE 1','牛たん 荒 新宿西口店','新宿 かに月','新宿 個室 蟹でら']},
   {iso:'2027-01-03',date:'1/3 (日)',city:'⚡ 橫濱 → 東京鐵塔 → 日本橋 → 晴空塔',theme:'🗼 橫濱 Pokémon・東京鐵塔・Skytree',steps:[

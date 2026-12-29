@@ -239,7 +239,9 @@ details.info summary svg{transition:transform 150ms var(--ease);color:#B9B4AE}
 .seg input:checked+span{background:var(--tx);color:#fff;border-color:var(--tx)}
 .seg input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
 .addb{width:34px;height:34px;border-radius:50%;background:var(--acbg);color:var(--ac);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.addb{position:relative;transition:transform 120ms var(--ease)}.addb:active{transform:scale(.92)}.addb::after{content:'';position:absolute;inset:-5px}
 .addb svg{width:18px;height:18px}
+.ideas .d{white-space:normal}
 .tf{font-size:12.5px;color:var(--ok);margin:-2px 4px 8px}
 .shimg{width:48px;height:48px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--sf2);cursor:zoom-in;margin-top:-2px}
 .shimg.big{width:72px;height:72px;cursor:default}
@@ -1293,6 +1295,40 @@ const IDEAS=[ // 2026 日本流行：日經 Trendy Top 30／@cosme Best Cosme 20
   {name:'ザ・メープルマニア 曲奇缶',shop:'東京站 Gransta',day:'2027-01-03',budget:2500,note:'新作第 2 位｜14 塊 ¥2,500'},
   {name:'じゃがボルダ 龍宮のり味',shop:'東京站 Gransta',day:'2027-01-03',note:'新作第 3 位（Calbee＋×東京ばな奈）'},
   {name:'ヒトツブカンロ グミッツェル缶',shop:'東京站 Gransta',day:'2027-01-03',note:'新作第 5 位'},
+  // 必買清單（Chloe 嘅 tokyo-must-buy.xlsx）；mb = 固定 id，兩部機都加都唔會重複
+  {mb:'mb2',name:'曼秀雷敦 Riflare 除臭霜、Yunth 生PDRN面膜、小林製藥喉嚨痛顆粒',shop:'唐吉訶德 / 松本清 / 大國藥妝',day:'2027-01-06',note:'大國、Sugi 較平｜12/31、1/2 見到都可以買｜IG @skin.by.mina.tw'},
+  {mb:'mb3',name:'Soft99 眼鏡清潔液 除菌EX',shop:'藥妝店',day:'2027-01-06',note:'IG @itspeachi_'},
+  {mb:'mb4',name:'大正感冒丸、EVE Quick、大正漢方胃腸藥、睡眠改善藥',shop:'藥妝店',day:'2027-01-06',note:'感冒 / 腸胃 / 瞓覺藥｜IG @chocodream_jpn'},
+  {mb:'mb5',name:'Diane 直順感造型噴霧 / 瀏海蓬蓬粉',shop:'藥妝店',day:'2027-01-06',note:'落雨天頭髮唔毛躁｜IG @kart_wang'},
+  {mb:'mb6',name:'漱口水（吐出嚟有渣嗰款）、喉糖片',shop:'藥妝店',day:'2027-01-06',note:'IG @foodie_siulok / @lai__in3'},
+  {mb:'mb7',name:'舒緩疲勞藥妝 6 選、腸胃藥',shop:'藥妝店',day:'2027-01-06',note:'名要開原帖睇｜IG @rion.daily / @pharma.hua_note'},
+  {mb:'mb8',name:'Takumi Half Cushion 鞋墊、高機能鞋墊',shop:'HANDS',day:'2027-01-02',note:'橫足弓支撐，行萬步唔腳痛｜IG @chris770620 / @yuna__injp'},
+  {mb:'mb9',name:'HANDS 必買 5 大 / 8 款實用神器',shop:'HANDS',day:'2027-01-02',note:'清單要開原帖睇｜IG @yuna__injp / @its.sui41 / @fishstop1213'},
+  {mb:'mb10',name:'3COINS 9 款必買好物',shop:'3COINS',day:'',note:'¥300 均一價，見到就入｜清單要開原帖睇｜IG @uucaiqq / @japan796'},
+  {mb:'mb11',name:'無印良品 2026 必買限定好物',shop:'MUJI 大型店',day:'2027-01-02',note:'清單睇原帖第 2 集｜IG @wamazingjp'},
+  {mb:'mb12',name:'Workman Outlast 調溫機能服',shop:'#Workman Girl 池袋',day:'2026-12-31',note:'微膠囊調溫｜IG @lilianwang_tw'},
+  {mb:'mb13',name:'Workman 疲勞回復睡衣',shop:'#Workman Girl 池袋',day:'2026-12-31',note:'冬天款｜Threads @itsv.k / @fafa_travellife'},
+  {mb:'mb14',name:'HUMAN MADE TOKYO 旗艦店',shop:'原宿 神宮前 6-25-10',day:'2027-01-05',note:'平日 11:00–19:00｜巨型獅子裝置｜IG @summerlovejp / @mm.jp.tw'},
+  {mb:'mb15',name:'Buffer（HUMAN MADE × WTAPS 西山徹）',shop:'原宿 / 澀谷一帶',day:'2027-01-05',note:'成日 sold out｜IG @heavenravenofficial'},
+  {mb:'mb16',name:'潮牌散步：HUMAN MADE → NEIGHBORHOOD → Cat Street → 澀谷',shop:'原宿 → 澀谷',day:'2027-01-05',note:'Threads @hookaaai.studio'},
+  {mb:'mb17',name:'BEAMS JAPAN（獨棟大店）',shop:'BEAMS JAPAN 新宿',day:'2027-01-02',note:'IG @yyvesl'},
+  {mb:'mb18',name:'BEAMS JAPAN 淺草快閃店（淺草限定）',shop:'淺草雷門行入去到底左邊',day:'2027-01-06',note:'9:00–18:00，做到 2027/2/28｜IG @hhs_foodie'},
+  {mb:'mb19',name:'LOCUST+ 名牌折扣',shop:'LOCUST+ 新宿',day:'2027-01-02',note:'去年 1/4 先開，去之前 check｜IG @jumpjumpcat222'},
+  {mb:'mb20',name:'Kinetics 波鞋',shop:'Kinetics 神宮前 1-12-7',day:'2027-01-05',note:'IG @chuuunhsi / @leo_ayee'},
+  {mb:'mb21',name:'STUDIOUS、H BEAUTY & YOUTH',shop:'原宿 / 南青山',day:'2027-01-05',note:'日牌選物店｜IG @arvanndch'},
+  {mb:'mb22',name:'2nd Street 中古名牌（Celine vintage 等）',shop:'2nd Street 新宿 / 澀谷',day:'2027-01-02',note:'IG @davewong_hair'},
+  {mb:'mb23',name:'glänta 純銀戒指（可刻字）',shop:'glänta 表參道',day:'2027-01-05',note:'¥2,900 起，即場做｜嗰日 ringram 已整情侶戒指｜IG @flower_eatt'},
+  {mb:'mb24',name:'Sodateru Towel「越洗越蓬」毛巾',shop:'育てるタオル 表參道 Showroom',day:'2027-01-05',note:'19:00 閂｜IG @pumdiary_'},
+  {mb:'mb25',name:'浴室三寶：吸水墊、防霉貼、渠口頭髮塞',shop:'HANDS / 藥妝 / 家品店',day:'2027-01-02',note:'吸水墊可機洗｜IG @irischungkw'},
+  {mb:'mb26',name:'飯田屋專利筷子',shop:'飯田屋（田原町站）',day:'2027-01-06',who:'手信',note:'連蒟蒻都夾到｜IG @ryan.food / Threads @hwan321321'},
+  {mb:'mb27',name:'銀座限定蜂蜜蛋糕',shop:'銀座',day:'',who:'手信',note:'銀座唔喺行程，1/6 築地行過去最近｜Threads @cxa_7'},
+  {mb:'mb28',name:'7-11 大型免稅店手信',shop:'有免稅標誌嘅大型 7-11',day:'',who:'手信',note:'一次過買齊｜IG @mimichelle815'},
+  {mb:'mb29',name:'草莓：越後姬、栃木縣蓮見誠種',shop:'超市 / 百貨地下食品層',day:'',note:'細粒、淡雪、富士山產唔好買｜Threads @rj.staytrue'},
+  {mb:'mb30',name:'Pokémon Center 散包卡',shop:'Pokémon Center TOKYO DX',day:'2027-01-03',note:'排名：Tokyo DX > 澀谷 > 晴空塔｜IG @anson_cracker'},
+  {mb:'mb31',name:'Kiddy Land：Miffy、Chiikawa、Kirby、Snoopy',shop:'Kiddy Land 新宿 1–4 樓',day:'2027-01-02',note:'Miffy 專區喺入面｜IG @linlin_japan'},
+  {mb:'mb32',name:'Chiikawa 東京 10 間必去店舖',shop:'澀谷 PARCO 等',day:'2027-01-05',note:'PARCO 1/2 可能休館，所以排 1/5｜店名開原帖睇｜IG @minacatch'},
+  {mb:'mb34',name:'GU / UNIQLO 會員價',shop:'GU / UNIQLO',day:'2027-01-02',note:'1/5 原宿都得｜Threads @bmluoo1104'},
+  {mb:'mb35',name:'遊客專屬優惠券',shop:'各大商場 / 藥妝店',day:'',note:'出發前 save 低，結帳出示｜Threads @liliangliang369 / @jiangyuxuan766'},
 ];
 const SK=P+'shop',SQ=P+'shopq',SU=P+'shopurl';
 let shopF='todo',syncSt='',syncBusy=false;
@@ -1348,6 +1384,9 @@ function shopRow(x){
     ${lk?`<a class="lk" href="${esc(lk)}" target="_blank" rel="noopener" aria-label="開連結">${ic('ext')}</a>`:''}</div>`;
 }
 function dayLbl(iso){const d=ITIN.find(d=>d.iso===iso);return d?`${md(d)}（${wk(d)}）${stations(d.city).to}`:'未定日子'}
+// 未加入清單嘅推介：必買清單對 id，其他對名
+function ideasLeft(){const its=shopItems(),names=new Set(its.map(x=>x.name)),ids=new Set(its.map(x=>x.id));return IDEAS.map((x,i)=>[x,i]).filter(([x])=>!names.has(x.name)&&!ids.has(x.mb))}
+const ideaItem=(x,i)=>({id:x.mb||Date.now().toString(36)+i,name:x.name,who:x.who||'自己',shop:x.shop,day:x.day,budget:x.budget||0,price:0,link:'',note:x.note,done:false});
 function renderShop(){
   const items=shopItems(),url=shopUrl(),bought=items.filter(x=>x.done);
   const spent=bought.reduce((s,x)=>s+(x.price||x.budget),0),pend=(lsg(SQ).q||[]).length;
@@ -1357,8 +1396,8 @@ function renderShop(){
   const days=ITIN.map(d=>d.iso).concat(['']);
   const groups=days.map(iso=>({iso,its:f.filter(x=>(days.includes(x.day)?x.day:'')===iso)})).filter(g=>g.its.length);
   const chips=[['todo','未買'],['all','全部']].concat(WHO.map(w=>[w,w])).map(([k,l])=>`<button class="chip${shopF===k?' on':''}" data-shf="${k}">${l}</button>`).join('');
-  const names=new Set(items.map(x=>x.name));
-  const ideas=IDEAS.map((x,i)=>[x,i]).filter(([x])=>!names.has(x.name));
+  const ideas=ideasLeft(),must=ideas.filter(([x])=>x.mb),trend=ideas.filter(([x])=>!x.mb);
+  const ideaBox=l=>`<div class="box ideas">${l.map(([x,i])=>`<div class="row"><div class="main"><div class="t">${esc(x.name)}</div><div class="d">${esc(x.shop)} · ${esc(x.note)}</div></div><button class="addb" data-shadd="${i}" aria-label="加入">${ic('plus')}</button></div>`).join('')}</div>`;
   document.getElementById('shop-content').innerHTML=`
     ${url?'':`<div class="warn">未設同步：而家只存喺呢部機。撳「同步設定」貼 Google Sheet 嘅 Web app URL，兩部機就會睇到同一張清單。</div>`}
     <div class="chips" style="padding-top:12px">${chips}</div>
@@ -1367,7 +1406,8 @@ function renderShop(){
       const tf=Object.entries(tot).filter(([,v])=>v>=5000).map(([s,v])=>`${s} ${yen(v)}`);
       return`<div class="sec"><h2>${esc(dayLbl(g.iso))}</h2>${tf.length&&g.iso?`<div class="tf">同店合共過 ¥5,000 可辦退稅（帶護照）：${esc(tf.join('、'))}</div>`:''}<div class="box">${g.its.map(shopRow).join('')}</div></div>`;
     }).join(''):`<div class="empty">${items.length?'呢個分類冇嘢':'未有想買嘅嘢，撳「＋ 加想買」或者喺下面流行推介加'}</div>`}
-    ${ideas.length?`<div class="sec"><h2>日本 2026 流行推介 · 撳 ＋ 加入</h2><div class="box">${ideas.map(([x,i])=>`<div class="row"><div class="main"><div class="t">${esc(x.name)}</div><div class="d">${esc(x.shop)} · ${esc(x.note)}</div></div><button class="addb" data-shadd="${i}" aria-label="加入">${ic('plus')}</button></div>`).join('')}</div></div>`:''}`;
+    ${must.length?`<div class="sec"><h2>必買清單 · 未加 ${must.length} 件</h2><button class="btn" data-shaddall style="margin-bottom:10px">全部加入</button>${ideaBox(must)}</div>`:''}
+    ${trend.length?`<div class="sec"><h2>日本 2026 流行推介 · 撳 ＋ 加入</h2>${ideaBox(trend)}</div>`:''}`;
 }
 // 加 / 改表格（用返詳情 sheet）
 function shopForm(id){
@@ -1435,7 +1475,8 @@ document.addEventListener('click',e=>{
   if(x=T('[data-shck]')){const it=shopItems().find(i=>i.id===x.dataset.shck);if(it)shopOp({op:'put',item:{...it,done:!it.done}});return}
   if(x=T('[data-shed]')){shopForm(x.dataset.shed);return}
   if(T('[data-shnew]')){shopForm('');return}
-  if(x=T('[data-shadd]')){const i=IDEAS[+x.dataset.shadd];shopOp({op:'put',item:{id:Date.now().toString(36)+x.dataset.shadd,name:i.name,who:'自己',shop:i.shop,day:i.day,budget:i.budget||0,price:0,link:'',note:i.note,done:false}});return}
+  if(x=T('[data-shadd]')){const i=+x.dataset.shadd;shopOp({op:'put',item:ideaItem(IDEAS[i],i)});return}
+  if(T('[data-shaddall]')){ideasLeft().filter(([x])=>x.mb).forEach(([x,i])=>shopOp({op:'put',item:ideaItem(x,i)}));return}
   if(x=T('[data-shdel]')){if(confirm('刪除呢件？')){shopOp({op:'del',id:x.dataset.shdel});closeSheet()}return}
   if(x=T('[data-shf]')){shopF=x.dataset.shf;renderShop();return}
   if(T('[data-shset]')){shopSetup();return}
